@@ -422,13 +422,31 @@
 
     .drawer-scroll {
       flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
-      padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 20px;
+      padding: 16px 24px 22px; display: flex; flex-direction: column; gap: 14px;
     }
-    .drawer-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--on-surface); }
+    .drawer-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--on-surface); }
+    .drawer-collapse {
+      border: 1px solid var(--outline); border-radius: 11px;
+      background: var(--surface-dim); overflow: hidden; flex-shrink: 0;
+    }
+    .drawer-collapse-head {
+      width: 100%; border: none; background: transparent;
+      padding: 9px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; font-family: inherit; text-align: left; color: var(--on-surface);
+      transition: background 130ms;
+    }
+    .drawer-collapse-head:hover { background: var(--surface-container); }
+    .drawer-collapse-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .drawer-collapse-summary {
+      font-size: 12px; color: var(--on-surface-variant); font-weight: 500;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .drawer-collapse-body {
+      padding: 12px 14px 14px; border-top: 1px solid var(--outline);
+      background: var(--surface); display: flex; flex-direction: column; gap: 14px;
+    }
     .drawer-props-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px;
-      padding: 14px 16px; border-radius: 12px;
-      background: var(--surface-dim); border: 1px solid var(--outline);
     }
     @media (max-width: 600px) { .drawer-props-grid { grid-template-columns: 1fr; } }
     .drawer-prop { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -1057,8 +1075,21 @@
       const p = db.projects.find(x => x.id === projId);
       const t = p && p.tasks.find(x => x.id === taskId);
       if (!t) return;
-      state.drawerTask = { projId, taskId, expanded: !!(state.drawerTask && state.drawerTask.expanded), folderPath: null };
+      const isTodo = t.status === 'todo';
+      state.drawerTask = {
+        projId, taskId,
+        expanded: !!(state.drawerTask && state.drawerTask.expanded),
+        folderPath: null,
+        showDetails: isTodo,
+        showFiles: isTodo
+      };
       renderWorkspace();
+    }
+
+    function toggleDrawerSection(key) {
+      if (!state.drawerTask) return;
+      state.drawerTask[key] = !state.drawerTask[key];
+      renderTaskDrawer();
     }
 
     function closeTaskDrawer() {
@@ -1241,28 +1272,34 @@
         </div>
 
         <div class="home-grid">
-          <!-- FOCO DO DIA: ZERO POLUIÇÃO, SÓ TÍTULO + PROJETO + PRAZO + AVATARES -->
+          <!-- MEUS PROJETOS COM CONTAGEM DE TAREFAS ATRIBUÍDAS A MIM -->
           <div class="home-panel">
             <div class="home-panel-head">
-              <div class="home-panel-title">Foco do Dia</div>
-              <span style="font-size:12px; color:var(--on-surface-variant);">${myOpen.length} pendentes</span>
+              <div class="home-panel-title">Meus Projetos</div>
+              <span style="font-size:12px; color:var(--on-surface-variant);">${myOpen.length} tarefas atribuídas a mim</span>
             </div>
-            ${myOpen.length ? myOpen.map(({ proj, task }) => `
-              <div class="focus-row ${isTaskOpenInTab(proj.id, task.id) ? 'is-open-tab' : ''}" onclick="openTaskInTab(${proj.id}, ${task.id})">
-                <div style="min-width:0; flex:1;">
-                  <div class="focus-proj-tag">
-                    <span class="proj-color-bar" style="background:${proj.color};"></span>
-                    <span>${proj.name}</span>
-                    ${task.paused ? `<span class="pill pause" style="padding:1px 7px; font-size:10.5px;">⏸</span>` : ''}
+            ${visibleProjects().map(proj => {
+              const myTasksInProj = proj.tasks.filter(t => t.team.includes('Matheus Fernandes') && t.status !== 'done');
+              const myReviewCount = myTasksInProj.filter(t => t.status === 'review').length;
+              return `
+                <div class="focus-row" onclick="openProject(${proj.id}, 'tarefas')">
+                  <div style="min-width:0; flex:1;">
+                    <div class="focus-proj-tag" style="margin-bottom:4px;">
+                      <span class="proj-color-bar" style="background:${proj.color};"></span>
+                      <span>${proj.code} · ${PHASES[proj.phase]}</span>
+                    </div>
+                    <div class="focus-task-title">${proj.name}</div>
                   </div>
-                  <div class="focus-task-title">${task.title}</div>
+                  <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                    ${myReviewCount ? `<span class="pill warn">${myReviewCount} em revisão</span>` : ''}
+                    ${myTasksInProj.length
+                      ? `<span class="pill primary">${myTasksInProj.length} ${myTasksInProj.length === 1 ? 'tarefa' : 'tarefas'}</span>`
+                      : `<span class="pill ok">Em dia ✓</span>`}
+                    <span style="font-size:13px; color:var(--on-surface-variant);">→</span>
+                  </div>
                 </div>
-                <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
-                  <span style="font-size:12px; color:var(--on-surface-variant); font-weight:600;">${task.due}</span>
-                  ${renderAvatarStack(task.team)}
-                </div>
-              </div>
-            `).join('') : `<div style="padding:36px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Tudo em dia por hoje!</div>`}
+              `;
+            }).join('')}
           </div>
 
           <!-- AGENDA OUTLOOK + PENDÊNCIA PMO -->
@@ -1701,65 +1738,81 @@
         <div class="drawer-scroll" id="drawerScrollBody" onclick="const m=document.getElementById('drawerMoreMenu'); if(m) m.classList.remove('open');">
           <h2 class="drawer-title">${t.title}</h2>
 
-          <!-- FICHA COMPACTA DE PROPRIEDADES -->
-          <div class="drawer-props-grid">
-            <div class="drawer-prop">
-              <span class="drawer-prop-lbl">Responsável</span>
-              <div class="drawer-prop-val">
-                ${canManage ? `
-                  <select class="select" style="padding:4px 8px; font-size:12.5px;" onchange="updateTaskOwner(${p.id}, ${t.id}, this.value)">
-                    ${TEAM_DIRECTORY.map(m => `<option value="${m.name}" ${m.name===t.owner?'selected':''}>${m.name}</option>`).join('')}
-                  </select>` : `${renderAvatarStack([t.owner])}<span>${t.owner}</span>`}
-                ${t.status === 'review' ? '<span class="pill warn" style="font-size:10px;">RACI</span>' : ''}
-              </div>
-            </div>
-            <div class="drawer-prop">
-              <span class="drawer-prop-lbl">Prazo</span>
-              <div class="drawer-prop-val">
-                ${canManage ? `<input class="input" style="padding:4px 8px; width:110px; font-size:12.5px;" value="${t.due}" onchange="updateTaskDue(${p.id}, ${t.id}, this.value)">` : `<span>${t.due}</span>`}
-              </div>
-            </div>
-            <div class="drawer-prop">
-              <span class="drawer-prop-lbl">Fase do Projeto</span>
-              <div class="drawer-prop-val"><span class="pill">${PHASES[p.phase]}</span></div>
-            </div>
-            <div class="drawer-prop">
-              <span class="drawer-prop-lbl">Envolvidos (${t.team.length})</span>
-              <div class="drawer-prop-val">
-                ${t.team.map(nm => {
-                  const m = TEAM_DIRECTORY.find(x => x.name === nm) || { initials: nm.slice(0,2).toUpperCase(), color: '#64748b' };
-                  return `<span class="team-chip"><span class="av-circle" style="background:${m.color}; width:18px; height:18px; font-size:8.5px; margin:0; border:none;">${m.initials}</span><span>${nm.split(' ')[0]}</span></span>`;
-                }).join('')}
-              </div>
-            </div>
+          <!-- BLOCO RECOLHÍVEL: DETALHES + DESCRIÇÃO -->
+          <div class="drawer-collapse">
+            <button class="drawer-collapse-head" onclick="toggleDrawerSection('showDetails')">
+              <span class="drawer-collapse-left">
+                <span style="font-size:11px; opacity:0.75;">${state.drawerTask.showDetails ? '▾' : '▸'}</span>
+                <span class="insp-section-lbl" style="color:var(--on-surface);">Informações</span>
+                ${!state.drawerTask.showDetails ? `<span class="drawer-collapse-summary">· Resp.: ${t.owner.split(' ')[0]} · Prazo ${t.due} · ${t.team.length} envolvidos</span>` : ''}
+              </span>
+              ${!state.drawerTask.showDetails ? renderAvatarStack(t.team) : ''}
+            </button>
+            ${state.drawerTask.showDetails ? `
+              <div class="drawer-collapse-body">
+                <div class="drawer-props-grid">
+                  <div class="drawer-prop">
+                    <span class="drawer-prop-lbl">Responsável</span>
+                    <div class="drawer-prop-val">
+                      ${canManage ? `
+                        <select class="select" style="padding:4px 8px; font-size:12.5px;" onchange="updateTaskOwner(${p.id}, ${t.id}, this.value)">
+                          ${TEAM_DIRECTORY.map(m => `<option value="${m.name}" ${m.name===t.owner?'selected':''}>${m.name}</option>`).join('')}
+                        </select>` : `${renderAvatarStack([t.owner])}<span>${t.owner}</span>`}
+                      ${t.status === 'review' ? '<span class="pill warn" style="font-size:10px;">RACI</span>' : ''}
+                    </div>
+                  </div>
+                  <div class="drawer-prop">
+                    <span class="drawer-prop-lbl">Prazo</span>
+                    <div class="drawer-prop-val">
+                      ${canManage ? `<input class="input" style="padding:4px 8px; width:110px; font-size:12.5px;" value="${t.due}" onchange="updateTaskDue(${p.id}, ${t.id}, this.value)">` : `<span>${t.due}</span>`}
+                    </div>
+                  </div>
+                  <div class="drawer-prop">
+                    <span class="drawer-prop-lbl">Fase do Projeto</span>
+                    <div class="drawer-prop-val"><span class="pill">${PHASES[p.phase]}</span></div>
+                  </div>
+                  <div class="drawer-prop">
+                    <span class="drawer-prop-lbl">Envolvidos (${t.team.length})</span>
+                    <div class="drawer-prop-val">
+                      ${t.team.map(nm => {
+                        const m = TEAM_DIRECTORY.find(x => x.name === nm) || { initials: nm.slice(0,2).toUpperCase(), color: '#64748b' };
+                        return `<span class="team-chip"><span class="av-circle" style="background:${m.color}; width:18px; height:18px; font-size:8.5px; margin:0; border:none;">${m.initials}</span><span>${nm.split(' ')[0]}</span></span>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="drawer-section-head">
+                    <span class="insp-section-lbl">Descrição</span>
+                  </div>
+                  ${canManage ? `
+                    <textarea class="textarea" id="taskDescInput" rows="3" style="width:100%; line-height:1.55;">${t.desc || ''}</textarea>
+                    <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                      <button class="btn btn-tonal btn-sm" onclick="updateTaskDesc(${p.id}, ${t.id})">Salvar descrição</button>
+                    </div>` : `<p style="font-size:13.5px; line-height:1.6; color:var(--on-surface);">${t.desc || '—'}</p>`}
+                </div>
+              </div>` : ''}
           </div>
 
-          <!-- DESCRIÇÃO -->
-          <div>
-            <div class="drawer-section-head">
-              <span class="insp-section-lbl">Descrição</span>
-            </div>
-            ${canManage ? `
-              <textarea class="textarea" id="taskDescInput" rows="3" style="width:100%; line-height:1.55;">${t.desc || ''}</textarea>
-              <div style="display:flex; justify-content:flex-end; margin-top:6px;">
-                <button class="btn btn-tonal btn-sm" onclick="updateTaskDesc(${p.id}, ${t.id})">Salvar descrição</button>
-              </div>` : `<p style="font-size:13.5px; line-height:1.6; color:var(--on-surface);">${t.desc || '—'}</p>`}
-          </div>
-
-          <!-- ARQUIVOS E PASTAS -->
-          <div>
-            <div class="drawer-section-head">
-              <span class="insp-section-lbl">Arquivos e Pastas (${filesCount})</span>
-              ${!isTodo ? `<button class="btn btn-text btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="addTaskFileLink(${p.id}, ${t.id})">＋ Vincular</button>` : ''}
-            </div>
-            ${renderDrawerFilesSection(p, t)}
+          <!-- BLOCO RECOLHÍVEL: ARQUIVOS E PASTAS -->
+          <div class="drawer-collapse">
+            <button class="drawer-collapse-head" onclick="toggleDrawerSection('showFiles')">
+              <span class="drawer-collapse-left">
+                <span style="font-size:11px; opacity:0.75;">${state.drawerTask.showFiles ? '▾' : '▸'}</span>
+                <span class="insp-section-lbl" style="color:var(--on-surface);">Arquivos e Pastas (${filesCount})</span>
+              </span>
+              ${!isTodo && state.drawerTask.showFiles ? `<span class="btn btn-text btn-sm" style="padding:2px 8px; font-size:11.5px;" onclick="event.stopPropagation(); addTaskFileLink(${p.id}, ${t.id})">＋ Vincular</span>` : ''}
+            </button>
+            ${state.drawerTask.showFiles ? `
+              <div class="drawer-collapse-body">
+                ${renderDrawerFilesSection(p, t)}
+              </div>` : ''}
           </div>
 
           ${!isTodo ? `
-            <div class="drawer-divider"></div>
-            <div>
+            <div style="flex:1; display:flex; flex-direction:column;">
               <div class="drawer-section-head">
-                <span class="insp-section-lbl">Atividade (${count})</span>
+                <span class="insp-section-lbl">Atividade e Chat (${count})</span>
                 <span style="font-size:11px; color:var(--on-surface-variant);">Use @ para incluir envolvidos</span>
               </div>
               <div class="chat-feed" id="taskChatFeed">
@@ -1870,6 +1923,11 @@
         logTaskEvent(t, `👑 Responsabilidade transferida de ${oldOwner} para ${p.gp} (líder do projeto) para validação`);
       }
 
+      if (next.k === 'doing' && state.drawerTask) {
+        state.drawerTask.showDetails = false;
+        state.drawerTask.showFiles = false;
+      }
+
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify(next.k === 'doing' ? 'Tarefa iniciada!' : (next.k === 'done' ? 'Tarefa concluída!' : `Enviada para ${next.lbl}`));
@@ -1906,6 +1964,11 @@
       if (!prev) return;
       t.status = prev.k;
       logTaskEvent(t, `↩ Fase retornada de ${curr.lbl} para ${prev.lbl} por Matheus Fernandes`);
+      if (next.k === 'doing' && state.drawerTask) {
+        state.drawerTask.showDetails = false;
+        state.drawerTask.showFiles = false;
+      }
+
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify(`Retornada para ${prev.lbl}`);
@@ -2034,6 +2097,11 @@
       const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
       t.paused = true; t.pauseReason = reason;
       logTaskEvent(t, `⏸ Paralisada em ${TASK_COLS.find(c=>c.k===t.status).lbl}: ${reason}`, 'pause');
+      if (next.k === 'doing' && state.drawerTask) {
+        state.drawerTask.showDetails = false;
+        state.drawerTask.showFiles = false;
+      }
+
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify('Tarefa paralisada');
@@ -2064,6 +2132,11 @@
       const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
       t.status = 'done'; t.paused = false;
       logTaskEvent(t, '✓ Tarefa concluída oficialmente por Matheus Fernandes');
+      if (next.k === 'doing' && state.drawerTask) {
+        state.drawerTask.showDetails = false;
+        state.drawerTask.showFiles = false;
+      }
+
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify('Tarefa concluída!');
