@@ -107,45 +107,56 @@
     /* BARRA DO SISTEMA */
     .studio-bar {
       background: var(--surface); border-bottom: 1px solid var(--outline);
-      padding: 8px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .studio-brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: var(--on-primary);
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #5b46e8, #7c3aed, #2563eb);
+      background-size: 200% 200%;
+      animation: brandShift 6s ease infinite;
+      color: #fff; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
+      box-shadow: 0 3px 10px rgba(91, 70, 232, 0.28);
     }
-    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+    @keyframes brandShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 8px 14px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 10.5px; font-weight: 600; color: var(--on-surface-variant); }
     .mode-switch { display: inline-flex; background: var(--surface-container); padding: 3px; border-radius: var(--radius-pill); gap: 3px; }
     .mode-btn { border: none; background: transparent; color: var(--on-surface-variant); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer; }
     .mode-btn.active { background: var(--surface); color: var(--on-surface); box-shadow: 0 1px 4px rgba(15,23,42,0.1); }
     .studio-right { display: flex; align-items: center; gap: 8px; }
     .role-select { appearance: none; background: var(--primary-container); color: var(--on-primary-container); border: none; border-radius: var(--radius-pill); padding: 6px 13px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; outline: none; }
-    .icon-toggle { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .icon-toggle { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 150ms; }
+    .icon-toggle:hover { background: var(--surface-container); }
 
     /* SHELL */
     body.task-island-open { height: 100vh; overflow: hidden; }
-    .workspace-shell { display: flex; flex: 1; width: 100%; min-height: calc(100vh - 94px); }
+    .workspace-shell { display: flex; flex: 1; width: 100%; min-height: calc(100vh - 50px); }
     body.task-island-open .workspace-shell { min-height: 0; overflow: hidden; }
     body.task-island-open .right-column { min-height: 0; overflow: hidden; }
-    .short-rail { width: 66px; flex-shrink: 0; background: #141828; display: none; flex-direction: column; align-items: center; padding: 14px 6px; gap: 8px; }
-    body.proto-2 .short-rail { display: flex; }
-    body.sidebar-collapsed .context-sidebar { display: none !important; }
-    body.sidebar-collapsed.proto-2 .short-rail { display: none !important; }
-    .short-rail-btn {
-      width: 48px; height: 48px; border-radius: 12px; border: none; background: transparent;
-      color: #94a3b8; font-size: 18px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    }
-    .short-rail-btn span.sr-lbl { font-size: 9px; font-weight: 700; }
-    .short-rail-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .short-rail-btn.active { background: var(--primary); color: #fff; }
 
     .context-sidebar {
-      width: 240px; flex-shrink: 0; background: var(--surface);
-      border-right: 1px solid var(--outline); padding: 16px 12px;
+      width: 244px; flex-shrink: 0; background: var(--surface);
+      border-right: 1px solid var(--outline); padding: 14px 12px;
       display: flex; flex-direction: column; gap: 3px;
+      overflow: hidden;
+      transition: width 240ms cubic-bezier(0.2, 0.8, 0.2, 1), padding 240ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease;
     }
-    .context-sidebar.collapsed-empty { display: none; }
+    body.sidebar-collapsed .context-sidebar {
+      width: 0; padding-left: 0; padding-right: 0; opacity: 0;
+      border-right-width: 0; pointer-events: none;
+    }
     .side-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--on-surface-variant); padding: 4px 10px 10px; }
     .side-item {
       display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 9px;
@@ -663,24 +674,12 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body class="light proto-1">
-
-  <!-- COMPARADOR DOS 2 PROTÓTIPOS -->
-  <div class="proto-bar">
-    <div class="proto-tabs">
-      <span style="font-size:11px; font-weight:800; color:#94a3b8; letter-spacing:0.06em; margin-right:4px;">PROTÓTIPOS:</span>
-      <button class="proto-tab active" id="pTab-1" onclick="setPrototype(1, true)">Protótipo 1 · Guias + Abas</button>
-      <button class="proto-tab" id="pTab-2" onclick="setPrototype(2, true)">Protótipo 2 · Dupla Guia</button>
-    </div>
-    <button class="btn-swot" onclick="openSwotModal()">📊 Justificativa &amp; SWOT</button>
-  </div>
+<body class="light">
 
   <!-- BARRA DO SISTEMA -->
   <header class="studio-bar">
     <div class="studio-brand">
       <button class="icon-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Recolher / expandir menu lateral">☰</button>
-      <div class="brand-mark">LI</div>
-      <div class="brand-name">Espaço LIEA · IEA</div>
     </div>
     <div class="mode-switch">
       <button class="mode-btn active" id="tabMainWorkspace" onclick="setMainMode('workspace')">💻 Área de Trabalho</button>
@@ -698,13 +697,6 @@
 
   <!-- WORKSPACE -->
   <div class="workspace-shell" id="viewWorkspace">
-    <aside class="short-rail" id="shortRail">
-      <button class="short-rail-btn active" id="sr-meu-espaco" onclick="selectSpace('meu-espaco')"><span>🏠</span><span class="sr-lbl">Início</span></button>
-      <button class="short-rail-btn" id="sr-projetos" onclick="selectSpace('projetos')"><span>📁</span><span class="sr-lbl">Projetos</span></button>
-      <button class="short-rail-btn" id="sr-iniciativas" onclick="selectSpace('iniciativas')"><span>💡</span><span class="sr-lbl">Ideias</span></button>
-      <button class="short-rail-btn" id="sr-institucional" onclick="selectSpace('institucional')"><span>🏛️</span><span class="sr-lbl">Inst.</span></button>
-    </aside>
-
     <nav class="context-sidebar" id="contextSidebar"></nav>
 
     <div class="right-column">
@@ -1156,49 +1148,27 @@
     function renderNavigation() {
       const projs = visibleProjects();
       const openMine = db.projects.flatMap(p => p.tasks).filter(t => t.team.includes('Matheus Fernandes') && t.status !== 'done').length;
-      ['meu-espaco', 'projetos', 'iniciativas', 'institucional'].forEach(sp => {
-        const b = document.getElementById('sr-' + sp); if (b) b.classList.toggle('active', state.space === sp);
-      });
 
       const side = document.getElementById('contextSidebar');
       const sticky = document.getElementById('stickyHead');
 
-      if (state.proto === 1) {
-        side.classList.remove('collapsed-empty');
-        side.innerHTML = `
-          <div class="side-title">Espaços LIEA</div>
-          <button class="side-item ${state.space==='meu-espaco'?'active':''}" onclick="selectSpace('meu-espaco')"><span>🏠</span><span class="s-name">Meu Espaço</span><span class="side-count">${openMine}</span></button>
-          <div class="expand-row">
-            <button class="side-item ${state.space==='projetos' && !state.activeProjectId ?'active':''}" style="flex:1;" onclick="selectSpace('projetos'); state.projectsExpanded=true; renderNavigation();"><span>📁</span><span class="s-name">Projetos</span><span class="side-count">${projs.length}</span></button>
-            <button class="expand-caret" onclick="state.projectsExpanded=!state.projectsExpanded; renderNavigation();">${state.projectsExpanded ? '▾' : '▸'}</button>
+      side.innerHTML = `
+        <div class="sidebar-brand">
+          <div class="brand-mark">LI</div>
+          <div>
+            <div class="brand-name">Espaço LIEA</div>
+            <div class="brand-sub">IEA · Gestão Integrada</div>
           </div>
-          ${state.projectsExpanded ? `<div class="sub-tree">${projs.map(p => `<button class="sub-tree-item ${state.space==='projetos' && state.activeProjectId===p.id ? 'active' : ''}" onclick="openProject(${p.id})"><span class="proj-color-bar" style="background:${p.color};"></span><span class="s-name">${p.name}</span></button>`).join('')}</div>` : ''}
-          <button class="side-item ${state.space==='iniciativas'?'active':''}" onclick="selectSpace('iniciativas')"><span>💡</span><span class="s-name">Iniciativas</span><span class="side-count">${db.initiatives.length}</span></button>
-          <button class="side-item ${state.space==='institucional'?'active':''}" onclick="selectSpace('institucional')"><span>🏛️</span><span class="s-name">Institucional</span></button>
-        `;
-      } else {
-        if (state.space === 'projetos') {
-          side.classList.remove('collapsed-empty');
-          side.innerHTML = `
-            <div class="side-title">Projetos</div>
-            <button class="side-item ${!state.activeProjectId?'active':''}" onclick="selectSpace('projetos')"><span>📊</span><span class="s-name">Tabela Geral</span><span class="side-count">${projs.length}</span></button>
-            <div class="side-divider"></div>
-            <div style="display:flex; flex-direction:column; gap:2px; overflow-y:auto;">${projs.map(p => `<button class="side-item ${state.activeProjectId===p.id ? 'active' : ''}" style="padding:7px 10px; font-size:12.5px;" onclick="openProject(${p.id})"><span class="proj-color-bar" style="background:${p.color};"></span><span class="s-name">${p.name}</span></button>`).join('')}</div>
-            ${state.role !== 'equipe' ? `<button class="btn btn-tonal btn-sm" style="margin-top:auto;" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
-          `;
-        } else if (state.space === 'institucional') {
-          side.classList.remove('collapsed-empty');
-          side.innerHTML = `
-            <div class="side-title">Institucional</div>
-            <button class="side-item ${state.instTab==='okrs'?'active':''}" onclick="state.instTab='okrs'; renderWorkspace();"><span>🎯</span><span class="s-name">OKRs</span></button>
-            <button class="side-item ${state.instTab==='playbook'?'active':''}" onclick="state.instTab='playbook'; renderWorkspace();"><span>📘</span><span class="s-name">Playbook PMO</span></button>
-            <button class="side-item ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderWorkspace();"><span>🧠</span><span class="s-name">Lições Aprendidas</span></button>
-          `;
-        } else {
-          side.classList.add('collapsed-empty');
-          side.innerHTML = '';
-        }
-      }
+        </div>
+        <button class="side-item ${state.space==='meu-espaco'?'active':''}" onclick="selectSpace('meu-espaco')"><span>🏠</span><span class="s-name">Meu Espaço</span><span class="side-count">${openMine}</span></button>
+        <div class="expand-row">
+          <button class="side-item ${state.space==='projetos' && !state.activeProjectId ?'active':''}" style="flex:1;" onclick="selectSpace('projetos'); state.projectsExpanded=true; renderNavigation();"><span>📁</span><span class="s-name">Projetos</span><span class="side-count">${projs.length}</span></button>
+          <button class="expand-caret" onclick="state.projectsExpanded=!state.projectsExpanded; renderNavigation();">${state.projectsExpanded ? '▾' : '▸'}</button>
+        </div>
+        ${state.projectsExpanded ? `<div class="sub-tree">${projs.map(p => `<button class="sub-tree-item ${state.space==='projetos' && state.activeProjectId===p.id ? 'active' : ''}" onclick="openProject(${p.id})"><span class="proj-color-bar" style="background:${p.color};"></span><span class="s-name">${p.name}</span></button>`).join('')}</div>` : ''}
+        <button class="side-item ${state.space==='iniciativas'?'active':''}" onclick="selectSpace('iniciativas')"><span>💡</span><span class="s-name">Iniciativas</span><span class="side-count">${db.initiatives.length}</span></button>
+        <button class="side-item ${state.space==='institucional'?'active':''}" onclick="selectSpace('institucional')"><span>🏛️</span><span class="s-name">Institucional</span></button>
+      `;
 
       // CABEÇALHO FIXO ACIMA DAS ABAS (NOME DO PROJETO FIXO + ABAS FIXAS E DINÂMICAS DE TAREFAS/ARQUIVOS!)
       if (state.space === 'projetos' && state.activeProjectId) {
@@ -1755,8 +1725,11 @@
       const canManage = state.role !== 'equipe';
       const stColor = t.paused ? 'var(--pause)' : (t.status === 'done' ? 'var(--ok)' : (t.status === 'review' ? 'var(--warn)' : 'var(--primary)'));
 
+      const isTodo = t.status === 'todo';
+      const activeSection = isTodo ? 'info' : island.section;
+
       let bodyHtml = '';
-      if (island.section === 'comments') {
+      if (activeSection === 'comments') {
         bodyHtml = `
           <div class="task-stream">
             <div class="chat-feed" id="taskChatFeed">
@@ -1807,7 +1780,7 @@
               </div>
             </div>
           </div>`;
-      } else if (island.section === 'info') {
+      } else if (activeSection === 'info') {
         bodyHtml = `
           <div class="island-info-view">
             <div>
@@ -1882,20 +1855,22 @@
         bodyHtml = renderTaskIslandFiles(p, t, island);
       }
 
-      // BOTÕES DE FLUXO (RACI + VOLTAR FASE P/ LÍDERES + CONFIRMAÇÃO "CONCLUÍDO")
+      // BOTÕES DE FLUXO COM NOMES CLAROS + DUPLA CONFIRMAÇÃO
       let actionBtnHtml = '';
       if (t.status === 'done') {
         actionBtnHtml = `<span class="pill ok" style="padding:6px 12px;">✓ Concluída</span>`;
+      } else if (t.status === 'todo') {
+        actionBtnHtml = `<button class="btn btn-primary btn-sm" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">▶ Iniciar tarefa</button>`;
+      } else if (t.status === 'doing') {
+        actionBtnHtml = `<button class="btn btn-primary btn-sm" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">Mandar para revisão →</button>`;
       } else if (t.status === 'review') {
         actionBtnHtml = canManage
           ? `<button class="btn btn-ok btn-sm" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">✓ Concluir Tarefa</button>`
           : `<span class="pill warn" style="padding:6px 12px;">🔒 Validação do líder (${p.gp})</span>`;
-      } else if (nextCol) {
-        actionBtnHtml = `<button class="btn btn-primary btn-sm" title="Avançar para ${nextCol.lbl}" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">Encaminhar para próxima fase →</button>`;
       }
 
       const stepBackHtml = (canManage && prevCol)
-        ? `<button class="btn btn-text btn-sm" title="Voltar para ${prevCol.lbl}" onclick="stepBackTaskPhase(${p.id}, ${t.id})">← Voltar fase</button>`
+        ? `<button class="btn btn-text btn-sm" title="Voltar para ${prevCol.lbl}" onclick="openStepBackModal(${p.id}, ${t.id})">← Voltar fase</button>`
         : '';
 
       box.innerHTML = `
@@ -1917,32 +1892,33 @@
               </div>
               <div class="task-actions">
                 ${stepBackHtml}
-                ${t.paused
+                ${!isTodo ? (t.paused
                   ? `<button class="btn btn-tonal btn-sm" onclick="resumeTask(${p.id}, ${t.id})">▶ Retomar</button>`
-                  : (t.status !== 'done' ? `<button class="btn btn-pause btn-sm" onclick="openPauseModal(${p.id}, ${t.id})">⏸ Paralisar</button>` : '')}
+                  : (t.status !== 'done' ? `<button class="btn btn-pause btn-sm" onclick="openPauseModal(${p.id}, ${t.id})">⏸ Paralisar</button>` : '')) : ''}
                 ${actionBtnHtml}
               </div>
             </div>
           </header>
 
-          <!-- CORPO DA ILHA: GUIA LATERAL INTERNA (3 GUIAS LIMPAS) + CONTEÚDO -->
+          <!-- CORPO DA ILHA: EM "A FAZER" EXIBE APENAS INFORMAÇÕES; APÓS INICIADA EXIBE A GUIA LATERAL COMPLETA -->
           <div class="task-island-split">
-            <nav class="island-rail" aria-label="Navegação da tarefa">
-              <button class="island-rail-btn ${island.section==='comments'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'comments')" title="Comentários e Atividade">
-                <span class="island-rail-ico">💬</span>
-                <span class="island-rail-lbl">Atividade</span>
-                ${count ? `<span class="island-rail-badge">${count}</span>` : ''}
-              </button>
-              <button class="island-rail-btn ${island.section==='info'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'info')" title="Informações da Tarefa">
-                <span class="island-rail-ico">ℹ️</span>
-                <span class="island-rail-lbl">Info</span>
-              </button>
-              <button class="island-rail-btn ${island.section==='files'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'files')" title="Arquivos e Pastas">
-                <span class="island-rail-ico">📂</span>
-                <span class="island-rail-lbl">Arquivos</span>
-                ${filesCount ? `<span class="island-rail-badge" style="background:var(--on-surface-variant);">${filesCount}</span>` : ''}
-              </button>
-            </nav>
+            ${!isTodo ? `
+              <nav class="island-rail" aria-label="Navegação da tarefa">
+                <button class="island-rail-btn ${activeSection==='comments'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'comments')" title="Comentários e Atividade">
+                  <span class="island-rail-ico">💬</span>
+                  <span class="island-rail-lbl">Atividade</span>
+                  ${count ? `<span class="island-rail-badge">${count}</span>` : ''}
+                </button>
+                <button class="island-rail-btn ${activeSection==='info'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'info')" title="Informações da Tarefa">
+                  <span class="island-rail-ico">ℹ️</span>
+                  <span class="island-rail-lbl">Info</span>
+                </button>
+                <button class="island-rail-btn ${activeSection==='files'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'files')" title="Arquivos e Pastas">
+                  <span class="island-rail-ico">📂</span>
+                  <span class="island-rail-lbl">Arquivos</span>
+                  ${filesCount ? `<span class="island-rail-badge" style="background:var(--on-surface-variant);">${filesCount}</span>` : ''}
+                </button>
+              </nav>` : ''}
 
             <div class="island-body">
               ${bodyHtml}
@@ -1960,33 +1936,40 @@
       const idx = TASK_COLS.findIndex(c => c.k === t.status);
       const next = TASK_COLS[idx + 1];
       if (!next) return;
-      const isFinal = next.k === 'done';
-      const isReview = next.k === 'review';
+
+      let title = '', question = '', confirmLbl = '', btnCls = 'btn-primary', extraHtml = '';
+      if (next.k === 'doing') {
+        title = '▶ Iniciar tarefa';
+        question = `Tem certeza que deseja iniciar <strong>${t.title}</strong>?`;
+        confirmLbl = 'Sim, iniciar tarefa';
+      } else if (next.k === 'review') {
+        title = 'Mandar para revisão';
+        question = `Tem certeza que deseja mandar <strong>${t.title}</strong> para revisão?`;
+        confirmLbl = 'Sim, mandar para revisão';
+        extraHtml = `<div style="padding:10px 12px; border-radius:9px; background:var(--warn-bg); color:var(--warn); font-size:12.5px; font-weight:600; margin-bottom:14px;">👑 A responsabilidade será transferida automaticamente para o líder do projeto (<strong>${p.gp}</strong>) para validação.</div>`;
+      } else {
+        title = '✓ Concluir Tarefa';
+        question = `Tem certeza que deseja concluir oficialmente <strong>${t.title}</strong>?`;
+        confirmLbl = 'Sim, concluir tarefa';
+        btnCls = 'btn-ok';
+      }
 
       document.getElementById('actionConfirmBody').innerHTML = `
         <div class="section-head">
-          <div class="section-title">${isFinal ? '✓ Concluir Tarefa' : `→ Encaminhar para ${next.lbl}`}</div>
+          <div class="section-title">${title}</div>
           <button class="btn btn-text btn-sm" onclick="closeModal('actionConfirmModal')">✕</button>
         </div>
-        ${isReview ? `<div style="padding:10px 12px; border-radius:9px; background:var(--warn-bg); color:var(--warn); font-size:12.5px; font-weight:600; margin-bottom:12px;">👑 Regra RACI: ao avançar para <strong>Em Revisão</strong>, a responsabilidade será transferida automaticamente para o líder do projeto (<strong>${p.gp}</strong>) para validação.</div>` : ''}
-        <p style="font-size:13px; color:var(--on-surface-variant); margin-bottom:12px;">Para evitar avanços acidentais, digite <strong>CONCLUÍDO</strong> abaixo:</p>
-        <div class="form-group"><input class="input" id="advanceWordInput" placeholder="Digite CONCLUÍDO" style="font-family:'JetBrains Mono', monospace; text-transform:uppercase;" onkeydown="if(event.key==='Enter') confirmAdvanceTaskPhase(${pid}, ${tid})"></div>
+        ${extraHtml}
+        <p style="font-size:13.5px; color:var(--on-surface); line-height:1.55; margin-bottom:18px;">${question}</p>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
           <button class="btn btn-text" onclick="closeModal('actionConfirmModal')">Cancelar</button>
-          <button class="btn ${isFinal ? 'btn-ok' : 'btn-primary'}" onclick="confirmAdvanceTaskPhase(${pid}, ${tid})">${isFinal ? 'Confirmar Conclusão' : 'Confirmar Avanço'}</button>
+          <button class="btn ${btnCls}" onclick="confirmAdvanceTaskPhase(${pid}, ${tid})">${confirmLbl}</button>
         </div>
       `;
       openModal('actionConfirmModal');
-      setTimeout(() => { const el = document.getElementById('advanceWordInput'); if (el) el.focus(); }, 40);
     }
 
     function confirmAdvanceTaskPhase(pid, tid) {
-      const raw = (document.getElementById('advanceWordInput').value || '').trim().toUpperCase();
-      const normalized = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (normalized !== 'CONCLUIDO') {
-        notify('Digite CONCLUÍDO para confirmar');
-        return;
-      }
       const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
       if (!t) return;
       const idx = TASK_COLS.findIndex(c => c.k === t.status);
@@ -1995,7 +1978,9 @@
 
       t.status = next.k;
       if (next.k === 'done') t.paused = false;
-      logTaskEvent(t, `Status alterado de ${curr.lbl} para ${next.lbl} por Matheus Fernandes`);
+      logTaskEvent(t, next.k === 'doing'
+        ? `▶ Tarefa iniciada por Matheus Fernandes`
+        : `Status alterado de ${curr.lbl} para ${next.lbl} por Matheus Fernandes`);
 
       // REGRA RACI: AO ENTRAR EM REVISÃO, PASSA AUTOMATICAMENTE PARA O LÍDER DO PROJETO
       if (next.k === 'review' && t.owner !== p.gp) {
@@ -2005,12 +1990,39 @@
         logTaskEvent(t, `👑 Responsabilidade transferida de ${oldOwner} para ${p.gp} (líder do projeto) para validação`);
       }
 
+      if (next.k === 'doing') {
+        const st = getTaskIslandState(tid);
+        st.section = 'comments';
+      }
+
       closeModal('actionConfirmModal');
       renderWorkspace();
-      notify(next.k === 'done' ? 'Tarefa concluída!' : `Encaminhada para ${next.lbl}`);
+      notify(next.k === 'doing' ? 'Tarefa iniciada!' : (next.k === 'done' ? 'Tarefa concluída!' : `Enviada para ${next.lbl}`));
     }
 
-    function stepBackTaskPhase(pid, tid) {
+    function openStepBackModal(pid, tid) {
+      if (state.role === 'equipe') return;
+      const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
+      if (!t) return;
+      const idx = TASK_COLS.findIndex(c => c.k === t.status);
+      const prev = TASK_COLS[idx - 1];
+      if (!prev) return;
+
+      document.getElementById('actionConfirmBody').innerHTML = `
+        <div class="section-head">
+          <div class="section-title">← Voltar fase</div>
+          <button class="btn btn-text btn-sm" onclick="closeModal('actionConfirmModal')">✕</button>
+        </div>
+        <p style="font-size:13.5px; color:var(--on-surface); line-height:1.55; margin-bottom:18px;">Tem certeza que deseja retornar <strong>${t.title}</strong> para <strong>${prev.lbl}</strong>?</p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-text" onclick="closeModal('actionConfirmModal')">Cancelar</button>
+          <button class="btn btn-primary" onclick="confirmStepBackTaskPhase(${pid}, ${tid})">Sim, voltar fase</button>
+        </div>
+      `;
+      openModal('actionConfirmModal');
+    }
+
+    function confirmStepBackTaskPhase(pid, tid) {
       if (state.role === 'equipe') return;
       const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
       if (!t) return;
@@ -2019,6 +2031,7 @@
       if (!prev) return;
       t.status = prev.k;
       logTaskEvent(t, `↩ Fase retornada de ${curr.lbl} para ${prev.lbl} por Matheus Fernandes`);
+      closeModal('actionConfirmModal');
       renderWorkspace();
       notify(`Retornada para ${prev.lbl}`);
     }
