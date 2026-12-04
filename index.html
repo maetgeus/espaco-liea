@@ -1964,11 +1964,6 @@
       if (!prev) return;
       t.status = prev.k;
       logTaskEvent(t, `↩ Fase retornada de ${curr.lbl} para ${prev.lbl} por Matheus Fernandes`);
-      if (next.k === 'doing' && state.drawerTask) {
-        state.drawerTask.showDetails = false;
-        state.drawerTask.showFiles = false;
-      }
-
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify(`Retornada para ${prev.lbl}`);
@@ -2097,11 +2092,6 @@
       const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
       t.paused = true; t.pauseReason = reason;
       logTaskEvent(t, `⏸ Paralisada em ${TASK_COLS.find(c=>c.k===t.status).lbl}: ${reason}`, 'pause');
-      if (next.k === 'doing' && state.drawerTask) {
-        state.drawerTask.showDetails = false;
-        state.drawerTask.showFiles = false;
-      }
-
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify('Tarefa paralisada');
@@ -2132,11 +2122,6 @@
       const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
       t.status = 'done'; t.paused = false;
       logTaskEvent(t, '✓ Tarefa concluída oficialmente por Matheus Fernandes');
-      if (next.k === 'doing' && state.drawerTask) {
-        state.drawerTask.showDetails = false;
-        state.drawerTask.showFiles = false;
-      }
-
       closeModal('actionConfirmModal');
       renderWorkspace();
       notify('Tarefa concluída!');
