@@ -375,123 +375,122 @@
     .eisen-quad { background: var(--surface); border: 1px solid var(--outline); border-radius: 14px; padding: 15px; }
     .eisen-head { font-size: 12.5px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* ILHA DA TAREFA (CABEÇALHO NO TOPO + GUIA LATERAL INTERNA + ZERO ROLAGEM EXTERNA) */
-    .task-island {
-      display: flex; flex-direction: column; flex: 1;
-      width: 100%; height: 100%; min-height: 0; overflow: hidden;
-      background: var(--surface);
+    /* GAVETA LATERAL DA TAREFA (OPÇÃO A + C: NOTION / LINEAR) */
+    .task-drawer-bg {
+      position: fixed; inset: 0; z-index: 320;
+      background: rgba(15, 23, 42, 0.28); backdrop-filter: blur(2px);
+      display: none; justify-content: flex-end;
     }
-    .task-head {
-      padding: 14px 24px; border-bottom: 1px solid var(--outline);
-      background: var(--surface); flex-shrink: 0;
+    .task-drawer-bg.open { display: flex; }
+    .task-drawer {
+      width: min(760px, 94vw); height: 100vh;
+      background: var(--surface); border-left: 1px solid var(--outline);
+      box-shadow: -14px 0 42px rgba(15, 23, 42, 0.16);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: width 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .task-head-row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; flex-wrap: wrap;
-    }
-    .task-title-main { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--on-surface); }
-    .task-meta-inline {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin-top: 5px; font-size: 12.5px; color: var(--on-surface-variant);
-    }
-    .task-status-text {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-weight: 700; color: var(--on-surface);
-    }
-    .task-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+    .task-drawer.expanded { width: min(1160px, 96vw); }
 
-    .task-island-split {
-      display: flex; flex: 1; min-height: 0; width: 100%; overflow: hidden;
+    .drawer-head {
+      padding: 12px 20px; border-bottom: 1px solid var(--outline);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-shrink: 0; background: var(--surface);
     }
-    .island-rail {
-      width: 78px; flex-shrink: 0;
-      background: rgba(250, 204, 21, 0.08);
-      border-right: 1px solid rgba(234, 179, 8, 0.25);
-      border-left: 3px solid #eab308;
-      padding: 12px 6px;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      overflow-y: auto; overflow-x: hidden;
-    }
-    body.dark .island-rail {
-      background: rgba(250, 204, 21, 0.05);
-      border-right-color: rgba(250, 204, 21, 0.18);
-    }
-    .island-rail-divider { width: 38px; height: 1px; background: rgba(234, 179, 8, 0.35); margin: 4px 0; flex-shrink: 0; }
-    .island-rail-btn {
-      width: 62px; padding: 8px 4px; border-radius: 10px; border: none;
+    .drawer-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .drawer-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
+    .drawer-icon-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid transparent;
       background: transparent; color: var(--on-surface-variant);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      cursor: pointer; font-family: inherit; transition: 140ms ease; position: relative; flex-shrink: 0;
-    }
-    .island-rail-btn:hover { background: rgba(234, 179, 8, 0.14); color: var(--on-surface); }
-    .island-rail-btn.active {
-      background: var(--open-yellow-bg); color: #854d0e; font-weight: 700;
-      box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.45);
-    }
-    body.dark .island-rail-btn.active { color: #fde047; }
-    .island-rail-ico { font-size: 17px; line-height: 1; }
-    .island-rail-lbl {
-      font-size: 9.5px; font-weight: 700; letter-spacing: -0.01em;
-      max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .island-rail-badge {
-      position: absolute; top: 3px; right: 5px;
-      min-width: 15px; height: 15px; padding: 0 4px; border-radius: 99px;
-      background: var(--primary); color: #fff; font-size: 9px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: 130ms;
     }
-    .island-rail-close {
-      position: absolute; top: 2px; right: 3px;
-      width: 15px; height: 15px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 9px; opacity: 0.65;
-    }
-    .island-rail-close:hover { opacity: 1; background: rgba(0,0,0,0.12); }
+    .drawer-icon-btn:hover { background: var(--surface-container); color: var(--on-surface); }
 
-    .island-body { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-
-    /* SEÇÃO 1: COMENTÁRIOS & ATIVIDADE (ROLAGEM SOMENTE DENTRO DO CHAT) */
-    .task-stream { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .chat-feed {
-      flex: 1; min-height: 0; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px;
-      overflow-y: auto; overflow-x: hidden;
+    .drawer-more-menu {
+      position: absolute; top: calc(100% + 6px); right: 64px; min-width: 190px;
+      background: var(--surface); border: 1px solid var(--outline-strong);
+      border-radius: 11px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      padding: 5px; display: none; z-index: 40;
     }
-    .chat-item { display: flex; align-items: flex-start; gap: 11px; }
+    .drawer-more-menu.open { display: block; }
+    .drawer-more-item {
+      width: 100%; border: none; background: transparent; padding: 8px 11px; border-radius: 7px;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--on-surface);
+      display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
+    }
+    .drawer-more-item:hover { background: var(--surface-container); }
+
+    .drawer-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 20px;
+    }
+    .drawer-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--on-surface); }
+    .drawer-props-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px;
+      padding: 14px 16px; border-radius: 12px;
+      background: var(--surface-dim); border: 1px solid var(--outline);
+    }
+    @media (max-width: 600px) { .drawer-props-grid { grid-template-columns: 1fr; } }
+    .drawer-prop { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .drawer-prop-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--on-surface-variant); }
+    .drawer-prop-val { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--on-surface); }
+    .drawer-divider { height: 1px; background: var(--outline); flex-shrink: 0; }
+    .drawer-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .insp-section-lbl {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--on-surface-variant);
+    }
+    .team-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 8px 2px 3px; border-radius: 99px;
+      background: var(--surface-container); font-size: 12px; font-weight: 600;
+    }
+    .insp-file-list { display: flex; flex-direction: column; gap: 6px; }
+    .insp-file-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 9px;
+      background: var(--surface-dim); border: 1px solid var(--outline);
+      font-size: 12.5px; font-weight: 600; color: var(--on-surface);
+      cursor: pointer; transition: 140ms ease;
+    }
+    .insp-file-row:hover { border-color: var(--primary); color: var(--primary); background: var(--surface); }
+    .insp-file-arrow { font-size: 11.5px; color: var(--on-surface-variant); opacity: 0.75; flex-shrink: 0; }
+    .insp-file-row:hover .insp-file-arrow { color: var(--primary); opacity: 1; }
+
+    /* FEED DE ATIVIDADE & COMPOSER FIXO NA BASE DA GAVETA */
+    .chat-feed { display: flex; flex-direction: column; gap: 13px; }
+    .chat-item { display: flex; align-items: flex-start; gap: 10px; }
     .chat-item-body { flex: 1; min-width: 0; }
-    .chat-item-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
-    .chat-author { font-size: 13px; font-weight: 700; color: var(--on-surface); }
-    .chat-time { font-size: 11.5px; color: var(--on-surface-variant); }
-    .chat-text { font-size: 13.5px; line-height: 1.55; color: var(--on-surface); word-break: break-word; }
+    .chat-item-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+    .chat-author { font-size: 12.5px; font-weight: 700; color: var(--on-surface); }
+    .chat-time { font-size: 11px; color: var(--on-surface-variant); }
+    .chat-text { font-size: 13px; line-height: 1.55; color: var(--on-surface); word-break: break-word; }
     .mention-tag {
       display: inline-block; padding: 0 6px; border-radius: 5px;
       background: var(--primary-container); color: var(--on-primary-container);
-      font-weight: 600; font-size: 12.5px;
+      font-weight: 600; font-size: 12px;
     }
     .chat-attach-pill {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 2px;
-      padding: 6px 11px; border-radius: 9px;
+      padding: 5px 10px; border-radius: 8px;
       background: var(--surface-dim); border: 1px solid var(--outline);
-      font-size: 12.5px; font-weight: 600; color: var(--on-surface);
+      font-size: 12px; font-weight: 600; color: var(--on-surface);
     }
     .chat-event {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      font-size: 12px; color: var(--on-surface-variant);
-      padding: 5px 12px; border-radius: 8px; background: var(--surface-dim);
+      font-size: 11.5px; color: var(--on-surface-variant);
+      padding: 5px 11px; border-radius: 8px; background: var(--surface-dim);
     }
     .chat-event.pause {
-      padding: 8px 12px; border-radius: 9px;
+      padding: 7px 11px; border-radius: 8px;
       background: var(--pause-bg); color: var(--pause); font-weight: 600;
     }
-    .chat-event-time { font-size: 11px; opacity: 0.78; white-space: nowrap; flex-shrink: 0; }
-    .chat-empty {
-      margin: auto; text-align: center; padding: 36px 20px;
-      font-size: 13px; color: var(--on-surface-variant);
-    }
+    .chat-event-time { font-size: 10.5px; opacity: 0.78; white-space: nowrap; flex-shrink: 0; }
+    .chat-empty { text-align: center; padding: 18px 12px; font-size: 12.5px; color: var(--on-surface-variant); }
 
-    /* COMPOSER UNIFICADO MODERNO */
-    .chat-composer-wrap { padding: 12px 26px 18px; border-top: 1px solid var(--outline); position: relative; background: var(--surface); }
+    .chat-composer-wrap { padding: 11px 20px 14px; border-top: 1px solid var(--outline); position: relative; background: var(--surface); flex-shrink: 0; }
     .chat-composer-box {
-      border: 1px solid var(--outline-strong); border-radius: 12px;
+      border: 1px solid var(--outline-strong); border-radius: 11px;
       background: var(--surface); transition: border-color 150ms, box-shadow 150ms;
     }
     .chat-composer-box:focus-within {
@@ -500,22 +499,22 @@
     }
     .chat-input-clean {
       width: 100%; border: none; outline: none; background: transparent;
-      padding: 11px 14px 6px; font-family: inherit; font-size: 13.5px; color: var(--on-surface);
+      padding: 10px 13px 4px; font-family: inherit; font-size: 13px; color: var(--on-surface);
     }
     .chat-composer-bar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 8px 8px 10px;
+      padding: 4px 8px 7px 9px;
     }
     .chat-tools { display: flex; align-items: center; gap: 2px; }
     .chat-icon-btn {
-      width: 30px; height: 30px; border-radius: 8px; border: none;
+      width: 28px; height: 28px; border-radius: 7px; border: none;
       background: transparent; color: var(--on-surface-variant);
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 14px; font-weight: 700; cursor: pointer; transition: 130ms;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; transition: 130ms;
     }
     .chat-icon-btn:hover { background: var(--surface-container); color: var(--primary); }
     .mention-popover {
-      position: absolute; bottom: calc(100% + 4px); left: 26px; width: 256px;
+      position: absolute; bottom: calc(100% + 4px); left: 20px; width: 252px;
       background: var(--surface); border: 1px solid var(--outline-strong); border-radius: 12px;
       box-shadow: 0 12px 28px rgba(15,23,42,0.14); padding: 6px; display: none; z-index: 40;
     }
@@ -526,48 +525,6 @@
       font-size: 12.5px; font-weight: 600; color: var(--on-surface); text-align: left;
     }
     .mention-opt:hover { background: var(--primary-container); color: var(--on-primary-container); }
-
-    /* SEÇÃO 2: INFORMAÇÕES EDITÁVEIS DA TAREFA */
-    .island-info-view {
-      padding: 24px 28px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px;
-      align-items: start; flex: 1; overflow-y: auto;
-    }
-    @media (max-width: 900px) { .island-info-view { grid-template-columns: 1fr; } }
-    .insp-section-lbl {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--on-surface-variant); margin-bottom: 12px;
-    }
-    .insp-props { display: flex; flex-direction: column; gap: 14px; }
-    .insp-row {
-      display: grid; grid-template-columns: 120px 1fr; align-items: center;
-      gap: 12px; font-size: 13px;
-    }
-    .insp-key { font-size: 12.5px; color: var(--on-surface-variant); font-weight: 500; }
-    .insp-val { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; color: var(--on-surface); min-width: 0; }
-    .team-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 8px 3px 4px; border-radius: 99px;
-      background: var(--surface-container); font-size: 12px; font-weight: 600;
-    }
-    .team-chip-x {
-      border: none; background: transparent; color: var(--on-surface-variant);
-      cursor: pointer; font-size: 11px; padding: 0 2px; line-height: 1;
-    }
-    .team-chip-x:hover { color: var(--error); }
-
-    /* SEÇÃO 3: ARQUIVOS INTERNOS DA ILHA */
-    .island-files-view { padding: 22px 26px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-    .insp-file-list { display: flex; flex-direction: column; gap: 8px; }
-    .insp-file-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 14px; border-radius: 10px;
-      background: var(--surface-dim); border: 1px solid var(--outline);
-      font-size: 13px; font-weight: 600; color: var(--on-surface);
-      cursor: pointer; transition: 140ms ease;
-    }
-    .insp-file-row:hover { border-color: var(--primary); color: var(--primary); background: var(--surface); }
-    .insp-file-arrow { font-size: 12px; color: var(--on-surface-variant); opacity: 0.7; flex-shrink: 0; }
-    .insp-file-row:hover .insp-file-arrow { color: var(--primary); opacity: 1; }
 
     /* METRICS, TOOLBAR, PILLS, TABLE, DRIVE */
     .metric-strip { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--outline); }
@@ -735,6 +692,11 @@
     </div>
   </div>
 
+  <!-- GAVETA LATERAL DA TAREFA (OPÇÃO A) -->
+  <div class="task-drawer-bg" id="taskDrawerBg" onclick="if(event.target===this) closeTaskDrawer()">
+    <aside class="task-drawer" id="taskDrawer"></aside>
+  </div>
+
   <!-- MODAL: NOVO PROJETO -->
   <div class="modal-bg" id="tapModal" onclick="if(event.target===this) closeModal('tapModal')">
     <div class="modal-box">
@@ -849,8 +811,8 @@
       activeProjectId: null,
       projectTab: 'sobre',       // 'sobre' | 'tarefas' | 'docs' | 'task:<id>' | 'file:<key>'
       taskMethod: 'kanban',      // 'kanban' | 'lista' | 'gantt' | 'eisenhower'
-      openTabsByProj: {},        // { [projId]: [ { type:'task', id, label } | { type:'file', key, label, path, file, isTap } ] }
-      taskIslandById: {},        // { [taskId]: { section: 'comments'|'info'|'files', openFileIdx: null|number } }
+      openTabsByProj: {},        // { [projId]: [ { type:'file', key, label, path, file, isTap } ] }
+      drawerTask: null,          // { projId, taskId, expanded: false, folderPath: null }
       instTab: 'okrs',
       noticeIdx: 0,
       drivePath: [],
@@ -866,7 +828,7 @@
       return state.openTabsByProj[projId];
     }
     function isTaskOpenInTab(projId, taskId) {
-      return getOpenTabs(projId).some(t => t.type === 'task' && t.id === taskId);
+      return !!(state.drawerTask && state.drawerTask.projId === projId && state.drawerTask.taskId === taskId);
     }
 
     const NOTICE_BANNERS = {
@@ -1090,22 +1052,38 @@
       renderWorkspace(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ABRIR TAREFA EM NOVA ABA (E FICAR AMARELINHA NO ROL DE TAREFAS!)
+    // ABRIR TAREFA NA GAVETA LATERAL (OPÇÃO A — SEM POLUIR ABAS NO TOPO!)
     function openTaskInTab(projId, taskId) {
       const p = db.projects.find(x => x.id === projId);
       const t = p && p.tasks.find(x => x.id === taskId);
       if (!t) return;
-      const tabs = getOpenTabs(projId);
-      if (!tabs.some(x => x.type === 'task' && x.id === taskId)) {
-        tabs.push({ type: 'task', id: taskId, label: t.title });
-      }
-      state.space = 'projetos';
-      state.activeProjectId = projId;
-      state.projectTab = 'task:' + taskId;
-      state.projectsExpanded = true;
+      state.drawerTask = { projId, taskId, expanded: !!(state.drawerTask && state.drawerTask.expanded), folderPath: null };
       renderWorkspace();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function closeTaskDrawer() {
+      state.drawerTask = null;
+      renderWorkspace();
+    }
+
+    function toggleDrawerExpand() {
+      if (!state.drawerTask) return;
+      state.drawerTask.expanded = !state.drawerTask.expanded;
+      renderTaskDrawer();
+    }
+
+    function toggleDrawerMore(e) {
+      if (e) e.stopPropagation();
+      const el = document.getElementById('drawerMoreMenu');
+      if (el) el.classList.toggle('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.drawerTask) {
+        const anyModalOpen = document.querySelector('.modal-bg.open');
+        if (!anyModalOpen) closeTaskDrawer();
+      }
+    });
 
     // ABRIR ARQUIVO/PASTA EM NOVA ABA
     function openResourceInTab(projId, label, path, isTap = false) {
@@ -1216,15 +1194,12 @@
 
     function renderWorkspace() {
       renderNavigation();
-      const box = document.getElementById('workspaceContent');
-      const isTaskIsland = state.space === 'projetos' && state.activeProjectId && String(state.projectTab).startsWith('task:');
-      if (box) box.classList.toggle('is-task-island', !!isTaskIsland);
-      document.body.classList.toggle('task-island-open', !!isTaskIsland && state.mainMode === 'workspace');
       if (state.space === 'meu-espaco') renderMeuEspacoHome();
       else if (state.space === 'projetos' && state.activeProjectId) renderProjetoConteudo();
       else if (state.space === 'projetos') renderProjetosTabela();
       else if (state.space === 'iniciativas') renderIniciativas();
       else renderInstitucional();
+      renderTaskDrawer();
     }
 
     // =========================================================================
@@ -1493,6 +1468,7 @@
 
     function renderProjectTasksSection(p, box) {
       const canManage = state.role !== 'equipe';
+      if (state.taskMethod !== 'kanban' && state.taskMethod !== 'lista') state.taskMethod = 'kanban';
       let viewHtml = '';
 
       if (state.taskMethod === 'kanban') {
@@ -1500,7 +1476,7 @@
           const items = p.tasks.filter(t => t.status === c.k);
           return `<div class="k-col"><div class="k-head"><span>${c.lbl}</span><span>${items.length}</span></div>${items.length ? items.map(t => renderCleanCard(p, t)).join('') : `<div style="font-size:12px; color:var(--on-surface-variant); padding:10px 0; text-align:center;">—</div>`}</div>`;
         }).join('')}</div>`;
-      } else if (state.taskMethod === 'lista') {
+      } else {
         viewHtml = `<div class="table-card"><table>
           <thead><tr><th>Tarefa</th><th>Status</th><th>Prazo</th><th>Envolvidos</th></tr></thead>
           <tbody>${p.tasks.map(t => `
@@ -1511,36 +1487,6 @@
               <td>${renderAvatarStack(t.team)}</td>
             </tr>`).join('')}</tbody>
         </table></div>`;
-      } else if (state.taskMethod === 'gantt') {
-        viewHtml = `<div class="gantt-wrap">
-          <div class="gantt-row" style="background:var(--surface-dim); cursor:default;">
-            <div class="gantt-left" style="font-size:11.5px; color:var(--on-surface-variant);">TAREFA</div>
-            <div style="display:grid; grid-template-columns:repeat(4,1fr); padding:10px 16px; font-size:11.5px; font-weight:700; color:var(--on-surface-variant);"><span>Sem 1 (Dez)</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span></div>
-          </div>
-          ${p.tasks.map(t => {
-            const bg = t.paused ? 'var(--pause)' : (t.status==='done' ? 'var(--ok)' : p.color);
-            return `<div class="gantt-row ${isTaskOpenInTab(p.id, t.id)?'is-open-tab':''}" onclick="openTaskInTab(${p.id}, ${t.id})">
-              <div class="gantt-left" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</span>
-                ${renderAvatarStack(t.team)}
-              </div>
-              <div class="gantt-track">
-                <div class="gantt-bar" style="left:${t.startPct || 10}%; width:${t.widthPct || 30}%; background:${bg};">${t.paused ? '⏸ ' : ''}${t.due}</div>
-              </div>
-            </div>`;
-          }).join('')}
-        </div>`;
-      } else {
-        const quads = [
-          { k: 'q1', title: '🔥 Urgente e Importante · Fazer Agora' },
-          { k: 'q2', title: '📅 Importante · Agendar' },
-          { k: 'q3', title: '🤝 Urgente · Delegar' },
-          { k: 'q4', title: '🗂️ Baixa Prioridade · Monitorar' }
-        ];
-        viewHtml = `<div class="eisen-grid">${quads.map(q => {
-          const items = p.tasks.filter(t => (t.quad || 'q2') === q.k);
-          return `<div class="eisen-quad"><div class="eisen-head"><span>${q.title}</span><span class="pill">${items.length}</span></div>${items.length ? items.map(t => renderCleanCard(p, t)).join('') : `<div style="font-size:12px; color:var(--on-surface-variant); padding:12px 0;">Nenhuma tarefa</div>`}</div>`;
-        }).join('')}</div>`;
       }
 
       box.innerHTML = `
@@ -1548,8 +1494,6 @@
           <div class="method-tabs">
             <button class="method-tab ${state.taskMethod==='kanban'?'active':''}" onclick="state.taskMethod='kanban'; renderWorkspace();">Kanban</button>
             <button class="method-tab ${state.taskMethod==='lista'?'active':''}" onclick="state.taskMethod='lista'; renderWorkspace();">Lista</button>
-            <button class="method-tab ${state.taskMethod==='gantt'?'active':''}" onclick="state.taskMethod='gantt'; renderWorkspace();">Cronograma (Gantt)</button>
-            <button class="method-tab ${state.taskMethod==='eisenhower'?'active':''}" onclick="state.taskMethod='eisenhower'; renderWorkspace();">Matriz Eisenhower</button>
           </div>
           ${canManage ? `<button class="btn btn-primary btn-sm" onclick="openModal('taskModal')">＋ Nova Tarefa</button>` : ''}
         </div>
@@ -1564,18 +1508,6 @@
       const d = new Date();
       const pad = n => String(n).padStart(2, '0');
       return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    function getTaskIslandState(tid) {
-      if (!state.taskIslandById[tid]) state.taskIslandById[tid] = { section: 'comments', folderPath: null };
-      return state.taskIslandById[tid];
-    }
-
-    function setTaskIslandSection(tid, sec) {
-      const st = getTaskIslandState(tid);
-      st.section = sec;
-      if (sec !== 'files') st.folderPath = null;
-      renderWorkspace();
     }
 
     function isFolderResource(f) {
@@ -1599,10 +1531,10 @@
       }
 
       if (isFolderResource(f)) {
-        const st = getTaskIslandState(tid);
-        st.section = 'files';
-        st.folderPath = (f.path && f.path.length) ? [...f.path] : [f.label.replace(/^📁\s*/, '')];
-        renderWorkspace();
+        if (state.drawerTask) {
+          state.drawerTask.folderPath = (f.path && f.path.length) ? [...f.path] : [f.label.replace(/^📁\s*/, '')];
+          renderTaskDrawer();
+        }
         return;
       }
 
@@ -1610,17 +1542,17 @@
       notify(`⬇ Baixando ${cleanName}...`);
     }
 
-    function openIslandSubfolder(tid, folderName) {
-      const st = getTaskIslandState(tid);
-      st.folderPath = [...(st.folderPath || []), folderName];
-      renderWorkspace();
+    function openDrawerSubfolder(folderName) {
+      if (!state.drawerTask) return;
+      state.drawerTask.folderPath = [...(state.drawerTask.folderPath || []), folderName];
+      renderTaskDrawer();
     }
 
-    function setIslandFolderPath(tid, depth) {
-      const st = getTaskIslandState(tid);
-      if (depth < 0) st.folderPath = null;
-      else st.folderPath = (st.folderPath || []).slice(0, depth + 1);
-      renderWorkspace();
+    function setDrawerFolderPath(depth) {
+      if (!state.drawerTask) return;
+      if (depth < 0) state.drawerTask.folderPath = null;
+      else state.drawerTask.folderPath = (state.drawerTask.folderPath || []).slice(0, depth + 1);
+      renderTaskDrawer();
     }
 
     function getDriveNodeByPath(project, pathArr) {
@@ -1649,215 +1581,81 @@
       return out;
     }
 
-    function renderTaskIslandFiles(p, t, island) {
-      // NAVEGANDO DENTRO DE UMA PASTA NA PRÓPRIA GUIA ARQUIVOS
-      if (island.folderPath && island.folderPath.length) {
-        const node = getDriveNodeByPath(p, island.folderPath);
+    function renderDrawerFilesSection(p, t) {
+      const folderPath = state.drawerTask && state.drawerTask.folderPath;
+      if (folderPath && folderPath.length) {
+        const node = getDriveNodeByPath(p, folderPath);
         const crumbs = [
-          `<button class="crumb-btn" onclick="setIslandFolderPath(${t.id}, -1)">📂 Arquivos da Tarefa</button>`,
-          ...island.folderPath.map((seg, i) => `<span>/</span><button class="crumb-btn ${i===island.folderPath.length-1?'current':''}" onclick="setIslandFolderPath(${t.id}, ${i})">${seg}</button>`)
+          `<button class="crumb-btn" onclick="setDrawerFolderPath(-1)">← Arquivos</button>`,
+          ...folderPath.map((seg, i) => `<span>/</span><button class="crumb-btn ${i===folderPath.length-1?'current':''}" onclick="setDrawerFolderPath(${i})">${seg}</button>`)
         ].join('');
         return `
-          <div class="island-files-view">
-            <div class="drive-bar" style="margin-bottom:4px;">
-              <div class="breadcrumbs">${crumbs}</div>
-            </div>
-            ${(node.folders && node.folders.length) ? `
-              <div class="drive-grid" style="margin-bottom:4px;">
-                ${node.folders.map(fl => `
-                  <div class="drive-folder" onclick="openIslandSubfolder(${t.id}, '${fl.name.replace(/'/g,"\\'")}')">
-                    <span style="font-size:20px;">📁</span>
-                    <div style="min-width:0;">
-                      <div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${fl.name}</div>
-                      <div style="font-size:11.5px; color:var(--on-surface-variant);">${(fl.folders?fl.folders.length:0)+(fl.files?fl.files.length:0)} itens</div>
-                    </div>
-                  </div>`).join('')}
-              </div>` : ''}
-            <div class="table-card">
-              ${(node.files && node.files.length) ? node.files.map(f => `
-                <div class="drive-file-row" onclick="notify('⬇ Baixando ${f.name.replace(/'/g,"\\'")}...')">
-                  <div style="display:flex; align-items:center; gap:9px;">
-                    <span>📄</span>
-                    <strong style="font-size:13px;">${f.name}</strong>
-                    ${f.isTap ? '<span class="pill primary">TAP Oficial</span>' : ''}
-                  </div>
-                  <div style="display:flex; gap:16px; align-items:center; font-size:12px; color:var(--on-surface-variant);">
-                    <span>${f.author}</span>
-                    <span>${f.date}</span>
-                    <span>${f.size}</span>
-                    <span style="color:var(--primary); font-weight:700;">⬇ Baixar</span>
-                  </div>
-                </div>`).join('') : `<div style="padding:24px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Pasta vazia</div>`}
+          <div style="border:1px solid var(--outline); border-radius:11px; padding:12px; background:var(--surface-dim);">
+            <div class="breadcrumbs" style="margin-bottom:10px;">${crumbs}</div>
+            <div class="insp-file-list">
+              ${(node.folders || []).map(fl => `
+                <div class="insp-file-row" style="background:var(--surface);" onclick="openDrawerSubfolder('${fl.name.replace(/'/g,"\\'")}')">
+                  <span>📁 ${fl.name}</span>
+                  <span class="insp-file-arrow">Abrir →</span>
+                </div>`).join('')}
+              ${(node.files || []).map(f => `
+                <div class="insp-file-row" style="background:var(--surface);" onclick="notify('⬇ Baixando ${f.name.replace(/'/g,"\\'")}...')">
+                  <span>📄 ${f.name}</span>
+                  <span class="insp-file-arrow">⬇ Baixar</span>
+                </div>`).join('')}
+              ${(!node.folders?.length && !node.files?.length) ? '<div style="font-size:12px; color:var(--on-surface-variant); padding:8px;">Pasta vazia</div>' : ''}
             </div>
           </div>`;
       }
 
       const files = t.files || [];
       return `
-        <div class="island-files-view">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="insp-section-lbl" style="margin:0;">Arquivos e Pastas da Tarefa (${files.length})</div>
-            <button class="btn btn-tonal btn-sm" onclick="addTaskFileLink(${p.id}, ${t.id})">＋ Vincular Arquivo</button>
-          </div>
-          <div class="insp-file-list">
-            ${files.length ? files.map((f, idx) => {
-              const hint = isFolderResource(f) ? 'Abrir pasta →' : (isLinkResource(f) ? 'Abrir link ↗' : '⬇ Baixar');
-              return `<div class="insp-file-row" onclick="handleTaskResourceClick(${p.id}, ${t.id}, ${idx})">
-                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${f.label}</span>
-                <span class="insp-file-arrow">${hint}</span>
-              </div>`;
-            }).join('') : '<div style="font-size:13px; color:var(--on-surface-variant); padding:16px 0;">Nenhum arquivo vinculado a esta tarefa.</div>'}
-          </div>
+        <div class="insp-file-list">
+          ${files.length ? files.map((f, idx) => {
+            const hint = isFolderResource(f) ? 'Abrir pasta →' : (isLinkResource(f) ? 'Abrir link ↗' : '⬇ Baixar');
+            return `<div class="insp-file-row" onclick="handleTaskResourceClick(${p.id}, ${t.id}, ${idx})">
+              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${f.label}</span>
+              <span class="insp-file-arrow">${hint}</span>
+            </div>`;
+          }).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum arquivo vinculado</span>'}
         </div>`;
     }
 
-    function renderTaskTabView(p, tid, box) {
-      const t = p.tasks.find(x => x.id === tid);
-      if (!t) { state.projectTab = 'tarefas'; renderWorkspace(); return; }
-      const stIdx = TASK_COLS.findIndex(c => c.k === t.status);
-      const currCol = TASK_COLS[stIdx] || TASK_COLS[0];
-      const nextCol = TASK_COLS[stIdx + 1] || null;
-      const prevCol = TASK_COLS[stIdx - 1] || null;
-      const island = getTaskIslandState(t.id);
-      const count = (t.comments || []).length;
-      const filesCount = (t.files || []).length;
-      const canManage = state.role !== 'equipe';
-      const stColor = t.paused ? 'var(--pause)' : (t.status === 'done' ? 'var(--ok)' : (t.status === 'review' ? 'var(--warn)' : 'var(--primary)'));
+    function renderTaskDrawer() {
+      const bg = document.getElementById('taskDrawerBg');
+      const drawer = document.getElementById('taskDrawer');
+      if (!bg || !drawer) return;
 
-      const isTodo = t.status === 'todo';
-      const activeSection = isTodo ? 'info' : island.section;
-
-      let bodyHtml = '';
-      if (activeSection === 'comments') {
-        bodyHtml = `
-          <div class="task-stream">
-            <div class="chat-feed" id="taskChatFeed">
-              ${count ? t.comments.map(m => {
-                if (m.type === 'sys') {
-                  return `<div class="chat-event"><span>• ${m.text}</span><span class="chat-event-time">${m.time || ''}</span></div>`;
-                }
-                if (m.type === 'pause') {
-                  return `<div class="chat-event pause"><span>${m.text}</span><span class="chat-event-time">${m.time || ''}</span></div>`;
-                }
-                return `<div class="chat-item">
-                  ${renderAvatarStack([m.author])}
-                  <div class="chat-item-body">
-                    <div class="chat-item-meta">
-                      <span class="chat-author">${m.author}</span>
-                      <span class="chat-time">${m.time || ''}</span>
-                    </div>
-                    <div class="chat-text">${formatChatText(m.text)}</div>
-                  </div>
-                </div>`;
-              }).join('') : `<div class="chat-empty">Nenhum registro ainda. Comente ou digite <strong>@</strong> para mencionar alguém.</div>`}
-            </div>
-
-            <div class="chat-composer-wrap">
-              <div class="mention-popover" id="mentionPopover">
-                ${TEAM_DIRECTORY.map(m => {
-                  const already = t.team.includes(m.name);
-                  return `<button class="mention-opt" onclick="insertMention('${m.name}')">
-                    <span class="av-circle" style="background:${m.color}; width:22px; height:22px; font-size:9px; margin:0;">${m.initials}</span>
-                    <span style="flex:1;">${m.name}</span>
-                    ${!already ? '<span class="pill primary" style="font-size:10px;">＋ atribuir</span>' : ''}
-                  </button>`;
-                }).join('')}
-              </div>
-
-              <div class="chat-composer-box">
-                <input class="chat-input-clean" id="taskCommentInput" placeholder="Comente ou digite @ para mencionar..." oninput="handleMentionTyping(this.value)" onkeydown="if(event.key==='Enter') sendTaskComment(${p.id}, ${t.id})">
-                <div class="chat-composer-bar">
-                  <div class="chat-tools">
-                    <button class="chat-icon-btn" title="Mencionar colega (@)" onclick="toggleMentionMenu()">@</button>
-                    <button class="chat-icon-btn" title="Anexar foto" onclick="sendTaskAttach(${p.id}, ${t.id}, '📷 Evidencia_Campo.jpg')">📷</button>
-                    <button class="chat-icon-btn" title="Anexar vídeo" onclick="sendTaskAttach(${p.id}, ${t.id}, '🎥 Demonstracao_01.mp4')">🎥</button>
-                    <button class="chat-icon-btn" title="Anexar áudio" onclick="sendTaskAttach(${p.id}, ${t.id}, '🎙️ Áudio (0:32)')">🎙️</button>
-                    <button class="chat-icon-btn" title="Anexar link" onclick="sendTaskAttach(${p.id}, ${t.id}, '🔗 iea.sp.gov.br/relatorio')">🔗</button>
-                  </div>
-                  <button class="btn btn-primary btn-sm" onclick="sendTaskComment(${p.id}, ${t.id})">Enviar</button>
-                </div>
-              </div>
-            </div>
-          </div>`;
-      } else if (activeSection === 'info') {
-        bodyHtml = `
-          <div class="island-info-view">
-            <div>
-              <div class="insp-section-lbl">Propriedades</div>
-              <div class="insp-props">
-                <div class="insp-row">
-                  <span class="insp-key">Status atual</span>
-                  <span class="insp-val"><span class="dot" style="background:${stColor};"></span>${t.paused ? `Paralisada (${currCol.lbl})` : currCol.lbl}</span>
-                </div>
-                <div class="insp-row">
-                  <span class="insp-key">Fase do Projeto</span>
-                  <span class="insp-val"><span class="pill">${PHASES[p.phase]}</span></span>
-                </div>
-                <div class="insp-row">
-                  <span class="insp-key">Responsável</span>
-                  <span class="insp-val">
-                    ${canManage ? `
-                      <select class="select" style="padding:5px 9px; font-size:12.5px;" onchange="updateTaskOwner(${p.id}, ${t.id}, this.value)">
-                        ${TEAM_DIRECTORY.map(m => `<option value="${m.name}" ${m.name===t.owner?'selected':''}>${m.name}</option>`).join('')}
-                      </select>` : `${renderAvatarStack([t.owner])}<span>${t.owner}</span>`}
-                    ${t.status === 'review' ? '<span class="pill warn" style="font-size:10.5px;">Validação RACI</span>' : ''}
-                  </span>
-                </div>
-                <div class="insp-row">
-                  <span class="insp-key">Prazo</span>
-                  <span class="insp-val">
-                    ${canManage ? `<input class="input" style="padding:5px 9px; width:120px; font-size:12.5px;" value="${t.due}" onchange="updateTaskDue(${p.id}, ${t.id}, this.value)">` : `<span>${t.due}</span>`}
-                  </span>
-                </div>
-                <div class="insp-row" style="align-items:start;">
-                  <span class="insp-key" style="padding-top:4px;">Envolvidos</span>
-                  <span class="insp-val" style="flex-direction:column; align-items:flex-start; gap:6px;">
-                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                      ${t.team.map(nm => {
-                        const m = TEAM_DIRECTORY.find(x => x.name === nm) || { initials: nm.slice(0,2).toUpperCase(), color: '#64748b' };
-                        return `<span class="team-chip">
-                          <span class="av-circle" style="background:${m.color}; width:20px; height:20px; font-size:9px; margin:0; border:none;">${m.initials}</span>
-                          <span>${nm}</span>
-                        </span>`;
-                      }).join('')}
-                    </div>
-                    <span style="font-size:11.5px; font-weight:500; color:var(--on-surface-variant);">Mencione com <strong>@</strong> em Atividade para incluir novos envolvidos.</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:20px;">
-              <div>
-                <div class="insp-section-lbl">Descrição</div>
-                ${canManage ? `
-                  <textarea class="textarea" id="taskDescInput" rows="4" style="width:100%; line-height:1.55;">${t.desc || ''}</textarea>
-                  <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-                    <button class="btn btn-tonal btn-sm" onclick="updateTaskDesc(${p.id}, ${t.id})">Salvar descrição</button>
-                  </div>` : `<p style="font-size:13.5px; line-height:1.65; color:var(--on-surface);">${t.desc || '—'}</p>`}
-              </div>
-              <div>
-                <div class="insp-section-lbl">Arquivos vinculados (${filesCount})</div>
-                <div class="insp-file-list">
-                  ${filesCount ? t.files.map((f, idx) => {
-                    const hint = isFolderResource(f) ? 'Abrir pasta →' : (isLinkResource(f) ? 'Abrir link ↗' : '⬇ Baixar');
-                    return `<div class="insp-file-row" onclick="handleTaskResourceClick(${p.id}, ${t.id}, ${idx})">
-                      <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${f.label}</span>
-                      <span class="insp-file-arrow">${hint}</span>
-                    </div>`;
-                  }).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum arquivo vinculado</span>'}
-                </div>
-              </div>
-            </div>
-          </div>`;
-      } else {
-        bodyHtml = renderTaskIslandFiles(p, t, island);
+      if (!state.drawerTask) {
+        bg.classList.remove('open');
+        drawer.innerHTML = '';
+        return;
       }
 
-      // BOTÕES DE FLUXO COM NOMES CLAROS + DUPLA CONFIRMAÇÃO
+      const p = db.projects.find(x => x.id === state.drawerTask.projId);
+      const t = p && p.tasks.find(x => x.id === state.drawerTask.taskId);
+      if (!p || !t) {
+        state.drawerTask = null;
+        bg.classList.remove('open');
+        return;
+      }
+
+      bg.classList.add('open');
+      drawer.classList.toggle('expanded', !!state.drawerTask.expanded);
+
+      const stIdx = TASK_COLS.findIndex(c => c.k === t.status);
+      const currCol = TASK_COLS[stIdx] || TASK_COLS[0];
+      const prevCol = TASK_COLS[stIdx - 1] || null;
+      const isTodo = t.status === 'todo';
+      const canManage = state.role !== 'equipe';
+      const count = (t.comments || []).length;
+      const filesCount = (t.files || []).length;
+      const stColor = t.paused ? 'var(--pause)' : (t.status === 'done' ? 'var(--ok)' : (t.status === 'review' ? 'var(--warn)' : 'var(--primary)'));
+
+      // 1 BOTÃO PRINCIPAL EVIDENTE
       let actionBtnHtml = '';
       if (t.status === 'done') {
-        actionBtnHtml = `<span class="pill ok" style="padding:6px 12px;">✓ Concluída</span>`;
+        actionBtnHtml = `<span class="pill ok" style="padding:5px 11px;">✓ Concluída</span>`;
       } else if (t.status === 'todo') {
         actionBtnHtml = `<button class="btn btn-primary btn-sm" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">▶ Iniciar tarefa</button>`;
       } else if (t.status === 'doing') {
@@ -1865,68 +1663,151 @@
       } else if (t.status === 'review') {
         actionBtnHtml = canManage
           ? `<button class="btn btn-ok btn-sm" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">✓ Concluir Tarefa</button>`
-          : `<span class="pill warn" style="padding:6px 12px;">🔒 Validação do líder (${p.gp})</span>`;
+          : `<span class="pill warn" style="padding:5px 11px;">🔒 Validação de ${p.gp}</span>`;
       }
 
-      const stepBackHtml = (canManage && prevCol)
-        ? `<button class="btn btn-text btn-sm" title="Voltar para ${prevCol.lbl}" onclick="openStepBackModal(${p.id}, ${t.id})">← Voltar fase</button>`
-        : '';
+      // MENU ⋯ (AÇÕES SECUNDÁRIAS SEM POLUIR O TOPO)
+      const moreItems = [];
+      if (!isTodo && t.status !== 'done') {
+        moreItems.push(t.paused
+          ? `<button class="drawer-more-item" onclick="resumeTask(${p.id}, ${t.id})">▶ Retomar tarefa</button>`
+          : `<button class="drawer-more-item" onclick="openPauseModal(${p.id}, ${t.id})">⏸ Paralisar tarefa</button>`);
+      }
+      if (canManage && prevCol) {
+        moreItems.push(`<button class="drawer-more-item" onclick="openStepBackModal(${p.id}, ${t.id})">← Voltar para ${prevCol.lbl}</button>`);
+      }
 
-      box.innerHTML = `
-        <div class="task-island">
-          <!-- CABEÇALHO FIXO ACIMA DAS GUIAS INTERNAS -->
-          <header class="task-head">
-            <div class="task-head-row">
-              <div style="min-width:0; flex:1;">
-                <h2 class="task-title-main">${t.title}</h2>
-                <div class="task-meta-inline">
-                  <span class="task-status-text"><span class="dot" style="background:${stColor};"></span>${t.paused ? `Paralisada · ${currCol.lbl}` : currCol.lbl}</span>
-                  <span>·</span>
-                  <span>Resp.: <strong>${t.owner}</strong></span>
-                  <span>·</span>
-                  <span>Prazo ${t.due}</span>
-                  <span>·</span>
-                  <span style="display:inline-flex; align-items:center; gap:6px;" title="${t.team.join(', ')}">${renderAvatarStack(t.team)}</span>
-                </div>
-              </div>
-              <div class="task-actions">
-                ${stepBackHtml}
-                ${!isTodo ? (t.paused
-                  ? `<button class="btn btn-tonal btn-sm" onclick="resumeTask(${p.id}, ${t.id})">▶ Retomar</button>`
-                  : (t.status !== 'done' ? `<button class="btn btn-pause btn-sm" onclick="openPauseModal(${p.id}, ${t.id})">⏸ Paralisar</button>` : '')) : ''}
-                ${actionBtnHtml}
+      drawer.innerHTML = `
+        <header class="drawer-head" onclick="const m=document.getElementById('drawerMoreMenu'); if(m) m.classList.remove('open');">
+          <div class="drawer-head-left">
+            <span class="proj-color-bar" style="background:${p.color}; width:8px; height:8px;"></span>
+            <span style="font-size:12px; font-weight:700; color:var(--on-surface-variant);">${p.name}</span>
+            <span style="color:var(--outline-strong);">/</span>
+            <span style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;">
+              <span class="dot" style="background:${stColor};"></span>
+              ${t.paused ? `Paralisada · ${currCol.lbl}` : currCol.lbl}
+            </span>
+          </div>
+          <div class="drawer-head-right">
+            ${actionBtnHtml}
+            ${moreItems.length ? `
+              <button class="drawer-icon-btn" title="Mais ações" onclick="toggleDrawerMore(event)">⋯</button>
+              <div class="drawer-more-menu" id="drawerMoreMenu" onclick="event.stopPropagation()">${moreItems.join('')}</div>` : ''}
+            <button class="drawer-icon-btn" title="${state.drawerTask.expanded ? 'Reduzir painel' : 'Expandir painel'}" onclick="toggleDrawerExpand()">${state.drawerTask.expanded ? '⤡' : '⤢'}</button>
+            <button class="drawer-icon-btn" title="Fechar (Esc)" onclick="closeTaskDrawer()">✕</button>
+          </div>
+        </header>
+
+        <div class="drawer-scroll" id="drawerScrollBody" onclick="const m=document.getElementById('drawerMoreMenu'); if(m) m.classList.remove('open');">
+          <h2 class="drawer-title">${t.title}</h2>
+
+          <!-- FICHA COMPACTA DE PROPRIEDADES -->
+          <div class="drawer-props-grid">
+            <div class="drawer-prop">
+              <span class="drawer-prop-lbl">Responsável</span>
+              <div class="drawer-prop-val">
+                ${canManage ? `
+                  <select class="select" style="padding:4px 8px; font-size:12.5px;" onchange="updateTaskOwner(${p.id}, ${t.id}, this.value)">
+                    ${TEAM_DIRECTORY.map(m => `<option value="${m.name}" ${m.name===t.owner?'selected':''}>${m.name}</option>`).join('')}
+                  </select>` : `${renderAvatarStack([t.owner])}<span>${t.owner}</span>`}
+                ${t.status === 'review' ? '<span class="pill warn" style="font-size:10px;">RACI</span>' : ''}
               </div>
             </div>
-          </header>
-
-          <!-- CORPO DA ILHA: EM "A FAZER" EXIBE APENAS INFORMAÇÕES; APÓS INICIADA EXIBE A GUIA LATERAL COMPLETA -->
-          <div class="task-island-split">
-            ${!isTodo ? `
-              <nav class="island-rail" aria-label="Navegação da tarefa">
-                <button class="island-rail-btn ${activeSection==='comments'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'comments')" title="Comentários e Atividade">
-                  <span class="island-rail-ico">💬</span>
-                  <span class="island-rail-lbl">Atividade</span>
-                  ${count ? `<span class="island-rail-badge">${count}</span>` : ''}
-                </button>
-                <button class="island-rail-btn ${activeSection==='info'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'info')" title="Informações da Tarefa">
-                  <span class="island-rail-ico">ℹ️</span>
-                  <span class="island-rail-lbl">Info</span>
-                </button>
-                <button class="island-rail-btn ${activeSection==='files'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'files')" title="Arquivos e Pastas">
-                  <span class="island-rail-ico">📂</span>
-                  <span class="island-rail-lbl">Arquivos</span>
-                  ${filesCount ? `<span class="island-rail-badge" style="background:var(--on-surface-variant);">${filesCount}</span>` : ''}
-                </button>
-              </nav>` : ''}
-
-            <div class="island-body">
-              ${bodyHtml}
+            <div class="drawer-prop">
+              <span class="drawer-prop-lbl">Prazo</span>
+              <div class="drawer-prop-val">
+                ${canManage ? `<input class="input" style="padding:4px 8px; width:110px; font-size:12.5px;" value="${t.due}" onchange="updateTaskDue(${p.id}, ${t.id}, this.value)">` : `<span>${t.due}</span>`}
+              </div>
+            </div>
+            <div class="drawer-prop">
+              <span class="drawer-prop-lbl">Fase do Projeto</span>
+              <div class="drawer-prop-val"><span class="pill">${PHASES[p.phase]}</span></div>
+            </div>
+            <div class="drawer-prop">
+              <span class="drawer-prop-lbl">Envolvidos (${t.team.length})</span>
+              <div class="drawer-prop-val">
+                ${t.team.map(nm => {
+                  const m = TEAM_DIRECTORY.find(x => x.name === nm) || { initials: nm.slice(0,2).toUpperCase(), color: '#64748b' };
+                  return `<span class="team-chip"><span class="av-circle" style="background:${m.color}; width:18px; height:18px; font-size:8.5px; margin:0; border:none;">${m.initials}</span><span>${nm.split(' ')[0]}</span></span>`;
+                }).join('')}
+              </div>
             </div>
           </div>
+
+          <!-- DESCRIÇÃO -->
+          <div>
+            <div class="drawer-section-head">
+              <span class="insp-section-lbl">Descrição</span>
+            </div>
+            ${canManage ? `
+              <textarea class="textarea" id="taskDescInput" rows="3" style="width:100%; line-height:1.55;">${t.desc || ''}</textarea>
+              <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                <button class="btn btn-tonal btn-sm" onclick="updateTaskDesc(${p.id}, ${t.id})">Salvar descrição</button>
+              </div>` : `<p style="font-size:13.5px; line-height:1.6; color:var(--on-surface);">${t.desc || '—'}</p>`}
+          </div>
+
+          <!-- ARQUIVOS E PASTAS -->
+          <div>
+            <div class="drawer-section-head">
+              <span class="insp-section-lbl">Arquivos e Pastas (${filesCount})</span>
+              ${!isTodo ? `<button class="btn btn-text btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="addTaskFileLink(${p.id}, ${t.id})">＋ Vincular</button>` : ''}
+            </div>
+            ${renderDrawerFilesSection(p, t)}
+          </div>
+
+          ${!isTodo ? `
+            <div class="drawer-divider"></div>
+            <div>
+              <div class="drawer-section-head">
+                <span class="insp-section-lbl">Atividade (${count})</span>
+                <span style="font-size:11px; color:var(--on-surface-variant);">Use @ para incluir envolvidos</span>
+              </div>
+              <div class="chat-feed" id="taskChatFeed">
+                ${count ? t.comments.map(m => {
+                  if (m.type === 'sys') return `<div class="chat-event"><span>• ${m.text}</span><span class="chat-event-time">${m.time || ''}</span></div>`;
+                  if (m.type === 'pause') return `<div class="chat-event pause"><span>${m.text}</span><span class="chat-event-time">${m.time || ''}</span></div>`;
+                  return `<div class="chat-item">
+                    ${renderAvatarStack([m.author])}
+                    <div class="chat-item-body">
+                      <div class="chat-item-meta">
+                        <span class="chat-author">${m.author}</span>
+                        <span class="chat-time">${m.time || ''}</span>
+                      </div>
+                      <div class="chat-text">${formatChatText(m.text)}</div>
+                    </div>
+                  </div>`;
+                }).join('') : `<div class="chat-empty">Nenhum registro ainda.</div>`}
+              </div>
+            </div>` : ''}
         </div>
+
+        ${!isTodo ? `
+          <div class="chat-composer-wrap">
+            <div class="mention-popover" id="mentionPopover">
+              ${TEAM_DIRECTORY.map(m => {
+                const already = t.team.includes(m.name);
+                return `<button class="mention-opt" onclick="insertMention('${m.name}')">
+                  <span class="av-circle" style="background:${m.color}; width:22px; height:22px; font-size:9px; margin:0;">${m.initials}</span>
+                  <span style="flex:1;">${m.name}</span>
+                  ${!already ? '<span class="pill primary" style="font-size:10px;">＋ atribuir</span>' : ''}
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="chat-composer-box">
+              <input class="chat-input-clean" id="taskCommentInput" placeholder="Escreva um comentário ou digite @ para mencionar..." oninput="handleMentionTyping(this.value)" onkeydown="if(event.key==='Enter') sendTaskComment(${p.id}, ${t.id})">
+              <div class="chat-composer-bar">
+                <div class="chat-tools">
+                  <button class="chat-icon-btn" title="Mencionar colega (@)" onclick="toggleMentionMenu()">@</button>
+                  <button class="chat-icon-btn" title="Anexar foto" onclick="sendTaskAttach(${p.id}, ${t.id}, '📷 Evidencia_Campo.jpg')">📷</button>
+                  <button class="chat-icon-btn" title="Anexar vídeo" onclick="sendTaskAttach(${p.id}, ${t.id}, '🎥 Demonstracao_01.mp4')">🎥</button>
+                  <button class="chat-icon-btn" title="Anexar áudio" onclick="sendTaskAttach(${p.id}, ${t.id}, '🎙️ Áudio (0:32)')">🎙️</button>
+                  <button class="chat-icon-btn" title="Anexar link" onclick="sendTaskAttach(${p.id}, ${t.id}, '🔗 iea.sp.gov.br/relatorio')">🔗</button>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="sendTaskComment(${p.id}, ${t.id})">Enviar</button>
+              </div>
+            </div>
+          </div>` : ''}
       `;
-      const feed = document.getElementById('taskChatFeed');
-      if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
     function openAdvancePhaseModal(pid, tid) {
@@ -1987,11 +1868,6 @@
         t.owner = p.gp;
         if (!t.team.includes(p.gp)) t.team.push(p.gp);
         logTaskEvent(t, `👑 Responsabilidade transferida de ${oldOwner} para ${p.gp} (líder do projeto) para validação`);
-      }
-
-      if (next.k === 'doing') {
-        const st = getTaskIslandState(tid);
-        st.section = 'comments';
       }
 
       closeModal('actionConfirmModal');
