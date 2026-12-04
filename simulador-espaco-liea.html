@@ -336,41 +336,83 @@
     }
     .carousel-arrow:hover { background: rgba(15,23,42,0.78); }
 
-    /* MEU ESPAÇO — BLOCOS LEVES E RESPIRADOS */
-    .home-section-lbl {
+    /* MEU ESPAÇO — PAINEL UNIFICADO DE TAREFAS + TIMELINE OUTLOOK */
+    .home-panel {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .home-panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--outline);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .home-panel-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .seg-mini {
+      display: inline-flex; background: var(--surface-container);
+      padding: 3px; border-radius: 99px; gap: 2px;
+    }
+    .seg-mini-btn {
+      border: none; background: transparent; color: var(--on-surface-variant);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 4px 11px; border-radius: 99px; cursor: pointer;
+    }
+    .seg-mini-btn.active { background: var(--surface); color: var(--on-surface); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
+
+    .task-group-bar {
+      padding: 9px 20px;
+      background: var(--surface-dim);
+      border-top: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
+      cursor: pointer; font-size: 12.5px; font-weight: 700;
     }
-    .home-section-lbl h2 { font-size: 14px; font-weight: 700; color: var(--on-surface); letter-spacing: -0.01em; }
-    .home-proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 640px) { .home-proj-grid { grid-template-columns: 1fr; } }
-    .home-proj-card {
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 12px;
-      padding: 13px 15px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
-      transition: border-color 150ms var(--ease);
-    }
-    .home-proj-card:hover { border-color: var(--primary); }
-    .home-side-panel {
-      background: var(--surface); border: 1px solid var(--outline);
-      border-radius: 16px; padding: 18px 20px;
-    }
+    .task-group-bar:first-child { border-top: none; }
+    .task-group-bar:hover { background: var(--surface-container); }
+
     .tap-alert-strip {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 15px; border-radius: 12px;
+      padding: 12px 16px; border-radius: 12px;
       background: var(--warn-bg); color: var(--warn);
       font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .tap-alert-strip:hover { filter: brightness(0.97); }
 
-    .agenda-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid var(--outline);
+    /* TIMELINE VISUAL OUTLOOK */
+    .cal-day-badge {
+      display: inline-flex; align-items: center; gap: 8px;
     }
-    .agenda-row:last-child { border-bottom: none; }
-    .agenda-time {
+    .cal-day-num {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--outlook-bg); color: var(--outlook);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800;
+    }
+    .timeline-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .cal-event {
+      display: flex; gap: 12px; padding: 11px 13px; border-radius: 11px;
+      background: var(--surface-dim); border: 1px solid var(--outline);
+      border-left: 3.5px solid var(--outline-strong);
+      transition: 150ms;
+    }
+    .cal-event.past { opacity: 0.52; }
+    .cal-event.next {
+      background: var(--outlook-bg);
+      border-color: rgba(0, 120, 212, 0.25);
+      border-left-color: var(--outlook);
+    }
+    .cal-time-col {
       font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
-      color: var(--outlook); background: var(--outlook-bg);
-      padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+      color: var(--on-surface-variant); min-width: 44px; padding-top: 1px;
+    }
+    .cal-event.next .cal-time-col { color: var(--outlook); }
+    .cal-now-line {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 800; color: var(--error); margin: 2px 0;
+    }
+    .cal-now-line::after {
+      content: ''; flex: 1; height: 1.5px; background: var(--error); opacity: 0.45;
     }
 
     .poll-opt {
@@ -784,6 +826,7 @@
       activeProjectId: null,
       projectTab: 'sobre',    // 'sobre' | 'tarefas' | 'docs'
       instTab: 'okrs',        // 'okrs' | 'playbook' | 'licoes'
+      homeTaskTab: 'open',    // 'open' | 'done'
       noticeIdx: 0,
       drivePath: [],
       search: '',
@@ -887,6 +930,12 @@
           fullText: 'A partir de janeiro de 2027, todos os novos projetos do Laboratório de Informações Estratégicas Agroambientais (LIEA) deverão ser formalizados por meio do Termo de Abertura do Projeto (TAP) antes da alocação da equipe.\n\nO objetivo é garantir escopo claro, previsibilidade de orçamento e escalabilidade para tocar dezenas de projetos em paralelo. O modelo oficial do TAP já está disponível diretamente na aba Arquivos de cada projeto.'
         },
         {
+          id: 4, isPoll: true, theme: 'adm', tag: '📊 Enquete Ativa', author: 'Grupo de Estruturação', date: 'Aberta até sexta',
+          title: 'Qual modelo de navegação você prefere para o Espaço LIEA?',
+          teaser: 'Clique aqui para votar e acompanhar o resultado em tempo real com a equipe.',
+          fullText: 'Ajude a escolher a estrutura oficial da nossa nova intranet:'
+        },
+        {
           id: 2, theme: 'agro', tag: 'Operações', author: 'Coordenação de Campo', date: 'Ontem · 16:10',
           title: 'Expansão Rotas Rurais ES alcança 78 municípios',
           teaser: 'Nova fase de validação em campo e sincronização offline entra em operação com os representantes municipais.',
@@ -900,9 +949,9 @@
         }
       ],
       agenda: [
-        { time: '09:30', title: 'Alinhamento Semanal PMO', place: 'Microsoft Teams', tag: 'Outlook' },
-        { time: '14:00', title: 'Revisão dos Protótipos — Espaço LIEA', place: 'Sala 2 / Teams', tag: 'Outlook' },
-        { time: '16:30', title: 'Validação de Escopo — Rotas Rurais ES', place: 'Microsoft Teams', tag: 'Outlook' }
+        { start: '09:30', end: '10:15', title: 'Alinhamento Semanal PMO', place: 'Microsoft Teams', state: 'past' },
+        { start: '14:00', end: '15:00', title: 'Revisão dos Protótipos — Espaço LIEA', place: 'Sala 2 / Teams', state: 'past' },
+        { start: '16:30', end: '17:15', title: 'Validação de Escopo — Rotas Rurais ES', place: 'Microsoft Teams', state: 'next' }
       ],
       poll: {
         question: 'Qual modelo de navegação você prefere para o Espaço LIEA?',
@@ -1247,14 +1296,18 @@
       else renderInstitucional();
     }
 
-    // 1. MEU ESPAÇO — PÁGINA INICIAL LIMPA DA INTRANET (CARROSSEL + TAREFAS + OUTLOOK + ENQUETE)
+    // 1. MEU ESPAÇO — HOME COESA (CARROSSEL AVISOS+ENQUETE | PAINEL UNIFICADO DE TAREFAS | TIMELINE OUTLOOK)
     function renderMeuEspacoHome() {
+      const showDone = state.homeTaskTab === 'done';
       const groupedTasks = db.projects
-        .map(p => ({ project: p, tasks: p.tasks.filter(t => t.owner === 'Matheus Fernandes') }))
+        .map(p => ({
+          project: p,
+          tasks: p.tasks.filter(t => t.owner === 'Matheus Fernandes' && (showDone ? t.status === 'done' : t.status !== 'done'))
+        }))
         .filter(g => g.tasks.length > 0);
-      const myProjs = db.projects.filter(p => p.gp === 'Matheus Fernandes' || p.tasks.some(t => t.owner === 'Matheus Fernandes'));
+      const openTotal = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status !== 'done').length;
+      const doneTotal = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status === 'done').length;
       const pendingTaps = db.projects.filter(p => !p.tapApproved);
-      const totalVotes = db.poll.options.reduce((s, o) => s + o.votes, 0);
       const activeNotice = db.notices[state.noticeIdx % db.notices.length] || db.notices[0];
 
       document.getElementById('workspaceContent').innerHTML = `
@@ -1266,7 +1319,7 @@
           ${state.role === 'pmo' ? `<button class="btn btn-tonal btn-sm" onclick="openModal('noticeModal')">＋ Novo Aviso</button>` : ''}
         </div>
 
-        <!-- CARROSSEL DE AVISOS COM IMAGEM (CLICOU -> ABRE POP-UP COMPLETO) -->
+        <!-- CARROSSEL DE AVISOS & ENQUETES -->
         <div class="notice-carousel" onclick="openNoticeDetail(${activeNotice.id})">
           ${NOTICE_BANNERS[activeNotice.theme] || NOTICE_BANNERS.pmo}
           <div class="notice-scrim"></div>
@@ -1287,66 +1340,44 @@
           </div>
         </div>
 
+        <!-- CORPO EM 2 PAINÉIS COESOS: MINHAS TAREFAS (ESQUERDA) + AGENDA OUTLOOK (DIREITA) -->
         <div class="home-grid">
-          <!-- COLUNA PRINCIPAL: MINHAS TAREFAS + MEUS PROJETOS -->
-          <div style="display:flex; flex-direction:column; gap:28px;">
-            <div>
-              <div class="home-section-lbl"><h2>Minhas Tarefas</h2></div>
-              ${groupedTasks.map(g => `
-                <div class="proj-group">
-                  <div class="proj-group-head" onclick="openProject(${g.project.id})">
-                    <div class="proj-group-title">
-                      <span class="proj-color-bar" style="background:${g.project.color};"></span>
-                      <span>${g.project.name}</span>
-                    </div>
-                    <span class="pill">${PHASES[g.project.phase]}</span>
-                  </div>
-                  <div>
-                    ${g.tasks.map(t => `
-                      <div class="task-row ${t.status === 'done' ? 'is-done' : ''}" onclick="openTaskDetail(${g.project.id}, ${t.id})">
-                        <input type="checkbox" class="task-chk" ${t.status === 'done' ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleTaskDone(${g.project.id}, ${t.id})">
-                        <div style="flex:1; min-width:0;">
-                          <div class="task-row-title">${t.title}</div>
-                          <div class="task-row-meta">
-                            <span>${t.due}</span>
-                            ${t.files && t.files.length ? `<span>· 📎 ${t.files.length}</span>` : ''}
-                            ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : ''}
-                          </div>
-                        </div>
-                        <span class="pill">${TASK_COLS.find(c => c.k === t.status).lbl}</span>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-
-            <div>
-              <div class="home-section-lbl">
-                <h2>Meus Projetos</h2>
-                <button class="btn btn-text btn-sm" onclick="selectSpace('projetos')">Ver todos</button>
+          <div class="home-panel">
+            <div class="home-panel-head">
+              <div class="home-panel-title">Minhas Tarefas</div>
+              <div class="seg-mini">
+                <button class="seg-mini-btn ${!showDone?'active':''}" onclick="state.homeTaskTab='open'; renderMeuEspacoHome();">Abertas (${openTotal})</button>
+                <button class="seg-mini-btn ${showDone?'active':''}" onclick="state.homeTaskTab='done'; renderMeuEspacoHome();">Concluídas (${doneTotal})</button>
               </div>
-              <div class="home-proj-grid">
-                ${myProjs.map(p => `
-                  <div class="home-proj-card" onclick="openProject(${p.id})">
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                      <span style="display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; min-width:0;">
-                        <span class="proj-color-bar" style="background:${p.color};"></span>
-                        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.name}</span>
-                      </span>
+            </div>
+            ${groupedTasks.length ? groupedTasks.map(g => `
+              <div>
+                <div class="task-group-bar" onclick="openProject(${g.project.id})">
+                  <span style="display:inline-flex; align-items:center; gap:8px;">
+                    <span class="proj-color-bar" style="background:${g.project.color};"></span>
+                    <span>${g.project.name}</span>
+                  </span>
+                  <span style="font-size:11.5px; color:var(--on-surface-variant); font-weight:600;">${PHASES[g.project.phase]} · Abrir →</span>
+                </div>
+                ${g.tasks.map(t => `
+                  <div class="task-row ${t.status === 'done' ? 'is-done' : ''}" style="padding:12px 20px;" onclick="openTaskDetail(${g.project.id}, ${t.id})">
+                    <input type="checkbox" class="task-chk" ${t.status === 'done' ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleTaskDone(${g.project.id}, ${t.id})">
+                    <div style="flex:1; min-width:0;">
+                      <div class="task-row-title">${t.title}</div>
+                      <div class="task-row-meta">
+                        <span>Prazo ${t.due}</span>
+                        ${t.files && t.files.length ? `<span>· 📎 ${t.files.length}</span>` : ''}
+                        ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : ''}
+                      </div>
                     </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--on-surface-variant);">
-                      <span>${PHASES[p.phase]}</span>
-                      ${healthDot(p.health)}
-                    </div>
+                    <span class="pill">${TASK_COLS.find(c => c.k === t.status).lbl}</span>
                   </div>
                 `).join('')}
               </div>
-            </div>
+            `).join('') : `<div style="padding:36px 20px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Nenhuma tarefa nesta aba.</div>`}
           </div>
 
-          <!-- COLUNA LATERAL: PENDÊNCIAS PMO + AGENDA OUTLOOK + ENQUETE -->
-          <div style="display:flex; flex-direction:column; gap:20px;">
+          <div style="display:flex; flex-direction:column; gap:16px;">
             ${state.role === 'pmo' && pendingTaps.length ? `
               <div class="tap-alert-strip" onclick="openTapDocumentModal(${pendingTaps[0].id})">
                 <span>📄 ${pendingTaps.length} TAP aguardando aprovação</span>
@@ -1354,41 +1385,41 @@
               </div>
             ` : ''}
 
-            <div class="home-side-panel">
-              <div class="section-head">
-                <div class="section-title">Agenda de Hoje</div>
-                <span class="pill outlook">Outlook</span>
-              </div>
-              ${db.agenda.map(a => `
-                <div class="agenda-row">
-                  <span class="agenda-time">${a.time}</span>
-                  <div style="flex:1; min-width:0;">
-                    <div style="font-size:13px; font-weight:600;">${a.title}</div>
-                    <div style="font-size:11.5px; color:var(--on-surface-variant);">${a.place}</div>
+            <div class="home-panel">
+              <div class="home-panel-head">
+                <div class="cal-day-badge">
+                  <div class="cal-day-num">04</div>
+                  <div>
+                    <div class="home-panel-title" style="font-size:14px;">Agenda de Hoje</div>
+                    <div style="font-size:11.5px; color:var(--on-surface-variant);">Sexta · Dezembro</div>
                   </div>
                 </div>
-              `).join('')}
-            </div>
-
-            <div class="home-side-panel">
-              <div class="section-head">
-                <div class="section-title">Enquete</div>
-                <span style="font-size:11.5px; color:var(--on-surface-variant);">${totalVotes} votos</span>
+                <span class="pill outlook">Outlook</span>
               </div>
-              <div style="font-size:13px; font-weight:600; margin-bottom:12px; line-height:1.45;">${db.poll.question}</div>
-              ${db.poll.options.map((o, idx) => {
-                const pct = totalVotes ? Math.round((o.votes / totalVotes) * 100) : 0;
-                const voted = db.poll.votedIdx === idx;
-                return `
-                  <button class="poll-opt ${voted ? 'voted' : ''}" onclick="votePoll(${idx})">
-                    ${db.poll.votedIdx !== null ? `<div class="poll-fill" style="width:${pct}%;"></div>` : ''}
-                    <div class="poll-content">
-                      <span>${voted ? '✓ ' : ''}${o.label}</span>
-                      ${db.poll.votedIdx !== null ? `<strong>${pct}%</strong>` : ''}
+              <div class="timeline-body">
+                ${db.agenda.filter(a => a.state === 'past').map(a => `
+                  <div class="cal-event past">
+                    <div class="cal-time-col">${a.start}<div style="font-weight:500; opacity:0.7;">${a.end}</div></div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:13px; font-weight:600;">${a.title}</div>
+                      <div style="font-size:11.5px; color:var(--on-surface-variant);">${a.place}</div>
                     </div>
-                  </button>
-                `;
-              }).join('')}
+                  </div>
+                `).join('')}
+
+                <div class="cal-now-line">● 15:15 Agora</div>
+
+                ${db.agenda.filter(a => a.state === 'next').map(a => `
+                  <div class="cal-event next">
+                    <div class="cal-time-col">${a.start}<div style="font-weight:500; opacity:0.8;">${a.end}</div></div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:13px; font-weight:700;">${a.title}</div>
+                      <div style="font-size:11.5px; color:var(--on-surface-variant); margin-bottom:8px;">${a.place}</div>
+                      <button class="btn btn-sm" style="background:var(--outlook); color:#fff;" onclick="notify('Abrindo reunião no Microsoft Teams...')">Entrar no Teams</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -1403,6 +1434,32 @@
     function openNoticeDetail(id) {
       const n = db.notices.find(x => x.id === id);
       if (!n) return;
+      const totalVotes = db.poll.options.reduce((s, o) => s + o.votes, 0);
+
+      const pollBody = n.isPoll ? `
+        <div style="margin:14px 0 18px;">
+          <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:10px;">${totalVotes} votos registrados</div>
+          ${db.poll.options.map((o, idx) => {
+            const pct = totalVotes ? Math.round((o.votes / totalVotes) * 100) : 0;
+            const voted = db.poll.votedIdx === idx;
+            return `
+              <button class="poll-opt ${voted ? 'voted' : ''}" onclick="votePoll(${idx}, ${n.id})">
+                ${db.poll.votedIdx !== null ? `<div class="poll-fill" style="width:${pct}%;"></div>` : ''}
+                <div class="poll-content">
+                  <span>${voted ? '✓ ' : ''}${o.label}</span>
+                  ${db.poll.votedIdx !== null ? `<strong>${pct}%</strong>` : ''}
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div style="font-size:13.5px; line-height:1.68; color:var(--on-surface); white-space:pre-line; margin-bottom:20px;">${n.fullText}</div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Ciência registrada ✓');">Ciente ✓</button>
+        </div>
+      `;
+
       document.getElementById('filePreviewBody').innerHTML = `
         <div style="position:relative; border-radius:12px; overflow:hidden; height:148px; margin:-4px 0 16px;">
           ${NOTICE_BANNERS[n.theme] || NOTICE_BANNERS.pmo}
@@ -1413,20 +1470,17 @@
             <div style="font-size:18px; font-weight:800; line-height:1.25;">${n.title}</div>
           </div>
         </div>
-        <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:12px;">Publicado por <strong>${n.author}</strong></div>
-        <div style="font-size:13.5px; line-height:1.68; color:var(--on-surface); white-space:pre-line; margin-bottom:20px;">${n.fullText}</div>
-        <div style="display:flex; justify-content:flex-end;">
-          <button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Ciência registrada ✓');">Ciente ✓</button>
-        </div>
+        <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:10px;">Publicado por <strong>${n.author}</strong></div>
+        ${pollBody}
       `;
       openModal('filePreviewModal');
     }
 
-    function votePoll(idx) {
+    function votePoll(idx, noticeId) {
       if (db.poll.votedIdx !== null) db.poll.options[db.poll.votedIdx].votes--;
       db.poll.votedIdx = idx;
       db.poll.options[idx].votes++;
-      renderWorkspace();
+      if (noticeId) openNoticeDetail(noticeId);
       notify('Voto registrado');
     }
 
