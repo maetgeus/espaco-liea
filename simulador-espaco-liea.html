@@ -1598,31 +1598,70 @@
     }
 
     function getTaskIslandState(tid) {
-      if (!state.taskIslandById[tid]) state.taskIslandById[tid] = { section: 'comments', openFiles: [] };
+      if (!state.taskIslandById[tid]) state.taskIslandById[tid] = { section: 'comments', folderPath: null };
       return state.taskIslandById[tid];
     }
 
     function setTaskIslandSection(tid, sec) {
       const st = getTaskIslandState(tid);
       st.section = sec;
+      if (sec !== 'files') st.folderPath = null;
       renderWorkspace();
     }
 
-    function openIslandFileTab(tid, fileIdx) {
-      const st = getTaskIslandState(tid);
-      if (!st.openFiles.includes(fileIdx)) st.openFiles.push(fileIdx);
-      st.section = `file:${fileIdx}`;
-      renderWorkspace();
+    function isFolderResource(f) {
+      return f && (f.isFolder || String(f.label || '').trim().startsWith('📁'));
     }
 
-    function closeIslandFileTab(tid, fileIdx, ev) {
-      if (ev) ev.stopPropagation();
-      const st = getTaskIslandState(tid);
-      st.openFiles = st.openFiles.filter(i => i !== fileIdx);
-      if (st.section === `file:${fileIdx}`) {
-        st.section = st.openFiles.length ? `file:${st.openFiles[st.openFiles.length - 1]}` : 'files';
+    function isLinkResource(f) {
+      return f && (f.url || String(f.label || '').trim().startsWith('🔗'));
+    }
+
+    function handleTaskResourceClick(pid, tid, fileIdx) {
+      const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
+      const f = t && t.files && t.files[fileIdx];
+      if (!f) return;
+
+      if (isLinkResource(f)) {
+        const url = f.url || 'https://iea.sp.gov.br';
+        window.open(url, '_blank', 'noopener');
+        notify('Link aberto em nova guia do navegador');
+        return;
       }
+
+      if (isFolderResource(f)) {
+        const st = getTaskIslandState(tid);
+        st.section = 'files';
+        st.folderPath = (f.path && f.path.length) ? [...f.path] : [f.label.replace(/^📁\s*/, '')];
+        renderWorkspace();
+        return;
+      }
+
+      const cleanName = f.label.replace(/^(📄|📊|📑)\s*/, '');
+      notify(`⬇ Baixando ${cleanName}...`);
+    }
+
+    function openIslandSubfolder(tid, folderName) {
+      const st = getTaskIslandState(tid);
+      st.folderPath = [...(st.folderPath || []), folderName];
       renderWorkspace();
+    }
+
+    function setIslandFolderPath(tid, depth) {
+      const st = getTaskIslandState(tid);
+      if (depth < 0) st.folderPath = null;
+      else st.folderPath = (st.folderPath || []).slice(0, depth + 1);
+      renderWorkspace();
+    }
+
+    function getDriveNodeByPath(project, pathArr) {
+      let node = project.drive;
+      for (const name of (pathArr || [])) {
+        const next = (node.folders || []).find(f => f.name === name);
+        if (!next) break;
+        node = next;
+      }
+      return node;
     }
 
     function logTaskEvent(t, text, type = 'sys') {
@@ -1641,49 +1680,49 @@
       return out;
     }
 
-    function renderTaskIslandFileContent(p, t, fileIdx) {
-      const files = t.files || [];
-      const f = files[fileIdx];
-      if (!f) return `<div class="island-files-view"><span style="font-size:13px; color:var(--on-surface-variant);">Arquivo não encontrado.</span></div>`;
-      let contentHtml = '';
-      if (f.isTap) {
-        const tp = p.tap;
-        contentHtml = `
-          <div class="surface-card">
-            <div class="section-head"><div class="section-title">📄 TAP_LIEA_${p.code}.docx</div><span class="pill ${p.tapApproved?'ok':'warn'}">${p.tapApproved?'Aprovado':'Pendente'}</span></div>
-            <div style="display:grid; gap:14px; font-size:13px; line-height:1.55;">
-              <div class="tap-kv-grid" style="padding:12px; border-radius:10px; background:var(--surface-dim); border:1px solid var(--outline);">
-                <div><div class="tap-kv-lbl">Instituição Executora</div>${tp.executora}</div>
-                <div><div class="tap-kv-lbl">Patrocinador</div>${tp.patrocinador}</div>
-                <div><div class="tap-kv-lbl">Municípios Previstos</div>${tp.municipios}</div>
-                <div><div class="tap-kv-lbl">Orçamento / Prazo</div>${tp.orcamento} · ${tp.duracao}</div>
-              </div>
-              <div><div class="tap-kv-lbl">Justificativa &amp; Objetivo</div>${tp.justificativa} ${tp.objetivoGeral}</div>
-              <div class="tap-kv-grid"><div><div class="tap-kv-lbl">4.1 Incluído</div>${tp.escopoIncluido}</div><div><div class="tap-kv-lbl">4.2 Fora do Escopo</div>${tp.escopoExcluido}</div></div>
-              <div><div class="tap-kv-lbl">6. Metodologia</div>${tp.metodologia}</div>
+    function renderTaskIslandFiles(p, t, island) {
+      // NAVEGANDO DENTRO DE UMA PASTA NA PRÓPRIA GUIA ARQUIVOS
+      if (island.folderPath && island.folderPath.length) {
+        const node = getDriveNodeByPath(p, island.folderPath);
+        const crumbs = [
+          `<button class="crumb-btn" onclick="setIslandFolderPath(${t.id}, -1)">📂 Arquivos da Tarefa</button>`,
+          ...island.folderPath.map((seg, i) => `<span>/</span><button class="crumb-btn ${i===island.folderPath.length-1?'current':''}" onclick="setIslandFolderPath(${t.id}, ${i})">${seg}</button>`)
+        ].join('');
+        return `
+          <div class="island-files-view">
+            <div class="drive-bar" style="margin-bottom:4px;">
+              <div class="breadcrumbs">${crumbs}</div>
+            </div>
+            ${(node.folders && node.folders.length) ? `
+              <div class="drive-grid" style="margin-bottom:4px;">
+                ${node.folders.map(fl => `
+                  <div class="drive-folder" onclick="openIslandSubfolder(${t.id}, '${fl.name.replace(/'/g,"\\'")}')">
+                    <span style="font-size:20px;">📁</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${fl.name}</div>
+                      <div style="font-size:11.5px; color:var(--on-surface-variant);">${(fl.folders?fl.folders.length:0)+(fl.files?fl.files.length:0)} itens</div>
+                    </div>
+                  </div>`).join('')}
+              </div>` : ''}
+            <div class="table-card">
+              ${(node.files && node.files.length) ? node.files.map(f => `
+                <div class="drive-file-row" onclick="notify('⬇ Baixando ${f.name.replace(/'/g,"\\'")}...')">
+                  <div style="display:flex; align-items:center; gap:9px;">
+                    <span>📄</span>
+                    <strong style="font-size:13px;">${f.name}</strong>
+                    ${f.isTap ? '<span class="pill primary">TAP Oficial</span>' : ''}
+                  </div>
+                  <div style="display:flex; gap:16px; align-items:center; font-size:12px; color:var(--on-surface-variant);">
+                    <span>${f.author}</span>
+                    <span>${f.date}</span>
+                    <span>${f.size}</span>
+                    <span style="color:var(--primary); font-weight:700;">⬇ Baixar</span>
+                  </div>
+                </div>`).join('') : `<div style="padding:24px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Pasta vazia</div>`}
             </div>
           </div>`;
-      } else if (f.path && f.path.length) {
-        state.drivePath = [...f.path];
-        contentHtml = renderProjectDrive(p);
-      } else {
-        contentHtml = `
-          <div class="surface-card">
-            <div style="font-size:14px; font-weight:700; margin-bottom:8px;">${f.label}</div>
-            <p style="font-size:13px; color:var(--on-surface-variant); line-height:1.6;">Documento aberto em guia própria dentro desta tarefa.</p>
-          </div>`;
       }
-      return `
-        <div class="island-files-view">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-            <span style="font-size:14px; font-weight:800;">${f.label}</span>
-            <button class="btn btn-text btn-sm" onclick="closeIslandFileTab(${t.id}, ${fileIdx})">✕ Fechar arquivo</button>
-          </div>
-          ${contentHtml}
-        </div>`;
-    }
 
-    function renderTaskIslandFilesList(p, t) {
       const files = t.files || [];
       return `
         <div class="island-files-view">
@@ -1692,12 +1731,13 @@
             <button class="btn btn-tonal btn-sm" onclick="addTaskFileLink(${p.id}, ${t.id})">＋ Vincular Arquivo</button>
           </div>
           <div class="insp-file-list">
-            ${files.length ? files.map((f, idx) => `
-              <div class="insp-file-row" onclick="openIslandFileTab(${t.id}, ${idx})">
+            ${files.length ? files.map((f, idx) => {
+              const hint = isFolderResource(f) ? 'Abrir pasta →' : (isLinkResource(f) ? 'Abrir link ↗' : '⬇ Baixar');
+              return `<div class="insp-file-row" onclick="handleTaskResourceClick(${p.id}, ${t.id}, ${idx})">
                 <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${f.label}</span>
-                <span class="insp-file-arrow">Abrir guia →</span>
-              </div>
-            `).join('') : '<div style="font-size:13px; color:var(--on-surface-variant); padding:16px 0;">Nenhum arquivo vinculado a esta tarefa.</div>'}
+                <span class="insp-file-arrow">${hint}</span>
+              </div>`;
+            }).join('') : '<div style="font-size:13px; color:var(--on-surface-variant); padding:16px 0;">Nenhum arquivo vinculado a esta tarefa.</div>'}
           </div>
         </div>`;
     }
@@ -1708,10 +1748,11 @@
       const stIdx = TASK_COLS.findIndex(c => c.k === t.status);
       const currCol = TASK_COLS[stIdx] || TASK_COLS[0];
       const nextCol = TASK_COLS[stIdx + 1] || null;
+      const prevCol = TASK_COLS[stIdx - 1] || null;
       const island = getTaskIslandState(t.id);
       const count = (t.comments || []).length;
       const filesCount = (t.files || []).length;
-      const canEdit = state.role !== 'equipe';
+      const canManage = state.role !== 'equipe';
       const stColor = t.paused ? 'var(--pause)' : (t.status === 'done' ? 'var(--ok)' : (t.status === 'review' ? 'var(--warn)' : 'var(--primary)'));
 
       let bodyHtml = '';
@@ -1783,16 +1824,17 @@
                 <div class="insp-row">
                   <span class="insp-key">Responsável</span>
                   <span class="insp-val">
-                    ${canEdit ? `
+                    ${canManage ? `
                       <select class="select" style="padding:5px 9px; font-size:12.5px;" onchange="updateTaskOwner(${p.id}, ${t.id}, this.value)">
                         ${TEAM_DIRECTORY.map(m => `<option value="${m.name}" ${m.name===t.owner?'selected':''}>${m.name}</option>`).join('')}
                       </select>` : `${renderAvatarStack([t.owner])}<span>${t.owner}</span>`}
+                    ${t.status === 'review' ? '<span class="pill warn" style="font-size:10.5px;">Validação RACI</span>' : ''}
                   </span>
                 </div>
                 <div class="insp-row">
                   <span class="insp-key">Prazo</span>
                   <span class="insp-val">
-                    ${canEdit ? `<input class="input" style="padding:5px 9px; width:120px; font-size:12.5px;" value="${t.due}" onchange="updateTaskDue(${p.id}, ${t.id}, this.value)">` : `<span>${t.due}</span>`}
+                    ${canManage ? `<input class="input" style="padding:5px 9px; width:120px; font-size:12.5px;" value="${t.due}" onchange="updateTaskDue(${p.id}, ${t.id}, this.value)">` : `<span>${t.due}</span>`}
                   </span>
                 </div>
                 <div class="insp-row" style="align-items:start;">
@@ -1816,7 +1858,7 @@
             <div style="display:flex; flex-direction:column; gap:20px;">
               <div>
                 <div class="insp-section-lbl">Descrição</div>
-                ${canEdit ? `
+                ${canManage ? `
                   <textarea class="textarea" id="taskDescInput" rows="4" style="width:100%; line-height:1.55;">${t.desc || ''}</textarea>
                   <div style="display:flex; justify-content:flex-end; margin-top:8px;">
                     <button class="btn btn-tonal btn-sm" onclick="updateTaskDesc(${p.id}, ${t.id})">Salvar descrição</button>
@@ -1825,46 +1867,36 @@
               <div>
                 <div class="insp-section-lbl">Arquivos vinculados (${filesCount})</div>
                 <div class="insp-file-list">
-                  ${filesCount ? t.files.map((f, idx) => `
-                    <div class="insp-file-row" onclick="openIslandFileTab(${t.id}, ${idx})">
+                  ${filesCount ? t.files.map((f, idx) => {
+                    const hint = isFolderResource(f) ? 'Abrir pasta →' : (isLinkResource(f) ? 'Abrir link ↗' : '⬇ Baixar');
+                    return `<div class="insp-file-row" onclick="handleTaskResourceClick(${p.id}, ${t.id}, ${idx})">
                       <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${f.label}</span>
-                      <span class="insp-file-arrow">Abrir guia →</span>
-                    </div>
-                  `).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum arquivo vinculado</span>'}
+                      <span class="insp-file-arrow">${hint}</span>
+                    </div>`;
+                  }).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum arquivo vinculado</span>'}
                 </div>
               </div>
             </div>
           </div>`;
-      } else if (island.section === 'files') {
-        bodyHtml = renderTaskIslandFilesList(p, t);
-      } else if (island.section.startsWith('file:')) {
-        const fIdx = Number(island.section.split(':')[1]);
-        bodyHtml = renderTaskIslandFileContent(p, t, fIdx);
+      } else {
+        bodyHtml = renderTaskIslandFiles(p, t, island);
       }
 
-      // BOTÃO DE PROGRESSÃO: "Encaminhar para próxima fase" | "✓ Concluir" apenas em Em Revisão
+      // BOTÕES DE FLUXO (RACI + VOLTAR FASE P/ LÍDERES + CONFIRMAÇÃO "CONCLUÍDO")
       let actionBtnHtml = '';
       if (t.status === 'done') {
         actionBtnHtml = `<span class="pill ok" style="padding:6px 12px;">✓ Concluída</span>`;
       } else if (t.status === 'review') {
-        actionBtnHtml = `<button class="btn btn-ok btn-sm" onclick="openConcludeModal(${p.id}, ${t.id})">✓ Concluir Tarefa</button>`;
+        actionBtnHtml = canManage
+          ? `<button class="btn btn-ok btn-sm" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">✓ Concluir Tarefa</button>`
+          : `<span class="pill warn" style="padding:6px 12px;">🔒 Validação do líder (${p.gp})</span>`;
       } else if (nextCol) {
-        actionBtnHtml = `<button class="btn btn-primary btn-sm" title="Avançar para ${nextCol.lbl}" onclick="advanceTaskPhase(${p.id}, ${t.id})">Encaminhar para próxima fase →</button>`;
+        actionBtnHtml = `<button class="btn btn-primary btn-sm" title="Avançar para ${nextCol.lbl}" onclick="openAdvancePhaseModal(${p.id}, ${t.id})">Encaminhar para próxima fase →</button>`;
       }
 
-      const openFileTabsHtml = (island.openFiles || []).map(fIdx => {
-        const f = (t.files || [])[fIdx];
-        if (!f) return '';
-        const isAct = island.section === `file:${fIdx}`;
-        const ico = f.label.startsWith('📁') ? '📁' : '📄';
-        const cleanLbl = f.label.replace(/^(📄|📁|📊|📑)\s*/, '');
-        return `
-          <button class="island-rail-btn ${isAct ? 'active' : ''}" onclick="setTaskIslandSection(${t.id}, 'file:${fIdx}')" title="${f.label}">
-            <span class="island-rail-close" onclick="closeIslandFileTab(${t.id}, ${fIdx}, event)" title="Fechar">✕</span>
-            <span class="island-rail-ico">${ico}</span>
-            <span class="island-rail-lbl">${cleanLbl}</span>
-          </button>`;
-      }).join('');
+      const stepBackHtml = (canManage && prevCol)
+        ? `<button class="btn btn-text btn-sm" title="Voltar para ${prevCol.lbl}" onclick="stepBackTaskPhase(${p.id}, ${t.id})">← Voltar fase</button>`
+        : '';
 
       box.innerHTML = `
         <div class="task-island">
@@ -1876,12 +1908,15 @@
                 <div class="task-meta-inline">
                   <span class="task-status-text"><span class="dot" style="background:${stColor};"></span>${t.paused ? `Paralisada · ${currCol.lbl}` : currCol.lbl}</span>
                   <span>·</span>
+                  <span>Resp.: <strong>${t.owner}</strong></span>
+                  <span>·</span>
                   <span>Prazo ${t.due}</span>
                   <span>·</span>
                   <span style="display:inline-flex; align-items:center; gap:6px;" title="${t.team.join(', ')}">${renderAvatarStack(t.team)}</span>
                 </div>
               </div>
               <div class="task-actions">
+                ${stepBackHtml}
                 ${t.paused
                   ? `<button class="btn btn-tonal btn-sm" onclick="resumeTask(${p.id}, ${t.id})">▶ Retomar</button>`
                   : (t.status !== 'done' ? `<button class="btn btn-pause btn-sm" onclick="openPauseModal(${p.id}, ${t.id})">⏸ Paralisar</button>` : '')}
@@ -1890,7 +1925,7 @@
             </div>
           </header>
 
-          <!-- CORPO DA ILHA: GUIA LATERAL INTERNA + CONTEÚDO COM ROLAGEM INTERNA -->
+          <!-- CORPO DA ILHA: GUIA LATERAL INTERNA (3 GUIAS LIMPAS) + CONTEÚDO -->
           <div class="task-island-split">
             <nav class="island-rail" aria-label="Navegação da tarefa">
               <button class="island-rail-btn ${island.section==='comments'?'active':''}" onclick="setTaskIslandSection(${t.id}, 'comments')" title="Comentários e Atividade">
@@ -1907,7 +1942,6 @@
                 <span class="island-rail-lbl">Arquivos</span>
                 ${filesCount ? `<span class="island-rail-badge" style="background:var(--on-surface-variant);">${filesCount}</span>` : ''}
               </button>
-              ${openFileTabsHtml ? `<div class="island-rail-divider"></div>${openFileTabsHtml}` : ''}
             </nav>
 
             <div class="island-body">
@@ -1920,17 +1954,73 @@
       if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
-    function advanceTaskPhase(pid, tid) {
+    function openAdvancePhaseModal(pid, tid) {
+      const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
+      if (!t) return;
+      const idx = TASK_COLS.findIndex(c => c.k === t.status);
+      const next = TASK_COLS[idx + 1];
+      if (!next) return;
+      const isFinal = next.k === 'done';
+      const isReview = next.k === 'review';
+
+      document.getElementById('actionConfirmBody').innerHTML = `
+        <div class="section-head">
+          <div class="section-title">${isFinal ? '✓ Concluir Tarefa' : `→ Encaminhar para ${next.lbl}`}</div>
+          <button class="btn btn-text btn-sm" onclick="closeModal('actionConfirmModal')">✕</button>
+        </div>
+        ${isReview ? `<div style="padding:10px 12px; border-radius:9px; background:var(--warn-bg); color:var(--warn); font-size:12.5px; font-weight:600; margin-bottom:12px;">👑 Regra RACI: ao avançar para <strong>Em Revisão</strong>, a responsabilidade será transferida automaticamente para o líder do projeto (<strong>${p.gp}</strong>) para validação.</div>` : ''}
+        <p style="font-size:13px; color:var(--on-surface-variant); margin-bottom:12px;">Para evitar avanços acidentais, digite <strong>CONCLUÍDO</strong> abaixo:</p>
+        <div class="form-group"><input class="input" id="advanceWordInput" placeholder="Digite CONCLUÍDO" style="font-family:'JetBrains Mono', monospace; text-transform:uppercase;" onkeydown="if(event.key==='Enter') confirmAdvanceTaskPhase(${pid}, ${tid})"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-text" onclick="closeModal('actionConfirmModal')">Cancelar</button>
+          <button class="btn ${isFinal ? 'btn-ok' : 'btn-primary'}" onclick="confirmAdvanceTaskPhase(${pid}, ${tid})">${isFinal ? 'Confirmar Conclusão' : 'Confirmar Avanço'}</button>
+        </div>
+      `;
+      openModal('actionConfirmModal');
+      setTimeout(() => { const el = document.getElementById('advanceWordInput'); if (el) el.focus(); }, 40);
+    }
+
+    function confirmAdvanceTaskPhase(pid, tid) {
+      const raw = (document.getElementById('advanceWordInput').value || '').trim().toUpperCase();
+      const normalized = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (normalized !== 'CONCLUIDO') {
+        notify('Digite CONCLUÍDO para confirmar');
+        return;
+      }
       const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
       if (!t) return;
       const idx = TASK_COLS.findIndex(c => c.k === t.status);
       const curr = TASK_COLS[idx], next = TASK_COLS[idx + 1];
       if (!next) return;
-      if (next.k === 'done') { openConcludeModal(pid, tid); return; }
+
       t.status = next.k;
+      if (next.k === 'done') t.paused = false;
       logTaskEvent(t, `Status alterado de ${curr.lbl} para ${next.lbl} por Matheus Fernandes`);
+
+      // REGRA RACI: AO ENTRAR EM REVISÃO, PASSA AUTOMATICAMENTE PARA O LÍDER DO PROJETO
+      if (next.k === 'review' && t.owner !== p.gp) {
+        const oldOwner = t.owner;
+        t.owner = p.gp;
+        if (!t.team.includes(p.gp)) t.team.push(p.gp);
+        logTaskEvent(t, `👑 Responsabilidade transferida de ${oldOwner} para ${p.gp} (líder do projeto) para validação`);
+      }
+
+      closeModal('actionConfirmModal');
       renderWorkspace();
-      notify(`Encaminhada para ${next.lbl}`);
+      notify(next.k === 'done' ? 'Tarefa concluída!' : `Encaminhada para ${next.lbl}`);
+    }
+
+    function stepBackTaskPhase(pid, tid) {
+      if (state.role === 'equipe') return;
+      const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
+      if (!t) return;
+      const idx = TASK_COLS.findIndex(c => c.k === t.status);
+      const curr = TASK_COLS[idx], prev = TASK_COLS[idx - 1];
+      if (!prev) return;
+      t.status = prev.k;
+      logTaskEvent(t, `↩ Fase retornada de ${curr.lbl} para ${prev.lbl} por Matheus Fernandes`);
+      renderWorkspace();
+      notify(`Retornada para ${prev.lbl}`);
     }
 
     function updateTaskOwner(pid, tid, newOwner) {
