@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espaço de Trabalho LIEA — Explorador de Protótipos</title>
+  <title>Espaço de Trabalho LIEA — Protótipos 1 &amp; 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    /* =====================================================================
-       TOKENS BASE (PROTOTIPO A: MATERIAL DESIGN 3 LIMPO)
-       ===================================================================== */
     :root, body.light {
-      --primary: #1a56db;
+      --primary: #5b46e8;
       --on-primary: #ffffff;
-      --primary-container: #e8f0fe;
-      --on-primary-container: #0f3a96;
+      --primary-container: #ede9fe;
+      --on-primary-container: #4330c9;
 
       --surface: #ffffff;
-      --surface-dim: #f7f9fc;
-      --surface-container: #f1f5f9;
-      --outline: #e2e8f0;
-      --outline-strong: #cbd5e1;
+      --surface-dim: #f7f8fb;
+      --surface-container: #f1f2f7;
+      --outline: #e2e5ef;
+      --outline-strong: #cbd2e1;
 
       --on-surface: #0f172a;
       --on-surface-variant: #64748b;
@@ -35,17 +32,17 @@
       --pause: #7c3aed;
       --pause-bg: #f3e8ff;
 
-      --radius-sm: 10px;
-      --radius-md: 16px;
+      --radius-sm: 9px;
+      --radius-md: 14px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
     body.dark {
-      --primary: #8ab4f8;
-      --on-primary: #062e6f;
-      --primary-container: #1b355e;
-      --on-primary-container: #d2e3fc;
+      --primary: #a594ff;
+      --on-primary: #1a1046;
+      --primary-container: #261e52;
+      --on-primary-container: #dcd4ff;
 
       --surface: #111827;
       --surface-dim: #0b1120;
@@ -63,34 +60,7 @@
       --error: #f87171;
       --error-bg: rgba(239, 68, 68, 0.16);
       --pause: #c4b5fd;
-      --pause-bg: rgba(139, 92, 246, 0.2);
-    }
-
-    /* =====================================================================
-       VARIAÇÕES POR PROTÓTIPO (B: NOTION | C: CLICKUP | D: EXECUTIVO)
-       ===================================================================== */
-    body.proto-notion.light {
-      --primary: #2f3437;
-      --primary-container: #eceae4;
-      --on-primary-container: #1f2326;
-      --surface-dim: #ffffff;
-      --surface-container: #f7f6f3;
-      --outline: #e9e7e2;
-      --outline-strong: #d6d3cb;
-      --radius-md: 10px;
-    }
-    body.proto-clickup.light {
-      --primary: #5b46e8;
-      --primary-container: #ede9fe;
-      --on-primary-container: #4330c9;
-      --surface-dim: #f8f8fb;
-      --surface-container: #f2f1f7;
-    }
-    body.proto-exec.light {
-      --primary: #0f766e;
-      --primary-container: #ccfbf1;
-      --on-primary-container: #115e59;
-      --surface-dim: #f4f7f9;
+      --pause-bg: rgba(139, 92, 246, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -101,15 +71,15 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      transition: background 200ms var(--ease), color 200ms var(--ease);
+      transition: background 180ms var(--ease), color 180ms var(--ease);
       -webkit-font-smoothing: antialiased;
     }
 
-    /* BARRA SUPERIOR DO EXPLORADOR DE PROTÓTIPOS */
+    /* TOP BAR: COMPARADOR DOS 2 PROTÓTIPOS */
     .proto-bar {
-      background: #0f172a;
+      background: #0f1322;
       color: #e2e8f0;
-      padding: 8px 22px;
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -120,33 +90,24 @@
       z-index: 250;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .proto-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .proto-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .proto-tab {
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.05);
       color: #cbd5e1;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 99px;
       cursor: pointer;
-      transition: 160ms var(--ease);
+      transition: 150ms;
     }
     .proto-tab:hover { background: rgba(255,255,255,0.14); color: #fff; }
-    .proto-tab.active {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #ffffff;
-    }
+    .proto-tab.active { background: #ffffff; color: #0f1322; border-color: #ffffff; }
     .btn-swot {
       border: none;
-      background: #2563eb;
+      background: var(--primary);
       color: #fff;
       font-family: inherit;
       font-size: 12px;
@@ -157,15 +118,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: 150ms;
     }
-    .btn-swot:hover { background: #1d4ed8; }
+    .btn-swot:hover { filter: brightness(1.08); }
 
-    /* SUB-BARRA DO SISTEMA */
+    /* BARRA DO SISTEMA */
     .studio-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--outline);
-      padding: 9px 24px;
+      padding: 8px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -174,7 +134,7 @@
     }
     .studio-brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 32px; height: 32px; border-radius: 9px;
+      width: 30px; height: 30px; border-radius: 8px;
       background: var(--primary); color: var(--on-primary);
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 12px;
@@ -182,32 +142,21 @@
     .brand-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
 
     .mode-switch {
-      display: inline-flex;
-      background: var(--surface-container);
-      padding: 3px;
-      border-radius: var(--radius-pill);
-      gap: 3px;
+      display: inline-flex; background: var(--surface-container);
+      padding: 3px; border-radius: var(--radius-pill); gap: 3px;
     }
     .mode-btn {
-      border: none; background: transparent;
-      color: var(--on-surface-variant);
+      border: none; background: transparent; color: var(--on-surface-variant);
       font-family: inherit; font-size: 12.5px; font-weight: 700;
-      padding: 6px 14px; border-radius: var(--radius-pill);
-      cursor: pointer; transition: 160ms var(--ease);
+      padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--surface); color: var(--on-surface);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
-    }
+    .mode-btn.active { background: var(--surface); color: var(--on-surface); box-shadow: 0 1px 4px rgba(15,23,42,0.1); }
 
     .studio-right { display: flex; align-items: center; gap: 8px; }
     .role-select {
-      appearance: none;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      appearance: none; background: var(--primary-container); color: var(--on-primary-container);
       border: none; border-radius: var(--radius-pill);
-      padding: 6px 13px; font-family: inherit;
-      font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
+      padding: 6px 13px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
     }
     .icon-toggle {
       width: 32px; height: 32px; border-radius: 50%;
@@ -217,128 +166,140 @@
     }
 
     /* =====================================================================
-       LAYOUT SHELLS POR PROTÓTIPO
+       WORKSPACE SHELL — ADAPTA-SE ENTRE PROTÓTIPO 1 E PROTÓTIPO 2
        ===================================================================== */
     .workspace-shell {
       display: flex;
       flex: 1;
       width: 100%;
-      min-height: calc(100vh - 96px);
+      min-height: calc(100vh - 94px);
     }
 
-    /* PROTOTIPO A (ATUAL M3) & B (NOTION): RAIL ÚNICA */
-    .nav-rail {
-      width: 230px;
+    /* TRILHO CURTO ESCURO (SOMENTE NO PROTÓTIPO 2) */
+    .short-rail {
+      width: 64px;
       flex-shrink: 0;
-      padding: 20px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      border-right: 1px solid var(--outline);
-      background: var(--surface-dim);
-    }
-    body.proto-notion .nav-rail {
-      width: 256px;
-      background: var(--surface-container);
-      padding: 16px 10px;
-    }
-
-    /* PROTOTIPO C (CLICKUP): BARRA DUPLA (TRILHO ESCURO + ESPAÇOS) */
-    .dual-rail-dark {
-      width: 60px;
-      flex-shrink: 0;
-      background: #141726;
+      background: #141828;
       display: none;
       flex-direction: column;
       align-items: center;
-      padding: 14px 0;
+      padding: 14px 6px;
       gap: 8px;
     }
-    body.proto-clickup .dual-rail-dark,
-    body.proto-exec .dual-rail-dark { display: flex; }
+    body.proto-2 .short-rail { display: flex; }
 
-    .dark-rail-btn {
-      width: 42px; height: 42px;
-      border-radius: 11px;
+    .short-rail-btn {
+      width: 46px; height: 46px;
+      border-radius: 12px;
       border: none;
       background: transparent;
       color: #94a3b8;
       font-size: 18px;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       transition: 150ms;
-      position: relative;
     }
-    .dark-rail-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .dark-rail-btn.active { background: var(--primary); color: #fff; }
+    .short-rail-btn span.sr-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.01em; }
+    .short-rail-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .short-rail-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(91, 70, 232, 0.4); }
 
-    body.proto-exec .nav-rail { display: none; }
-    body.proto-clickup .nav-rail {
-      width: 226px;
+    /* SIDEBAR CONTEXTUAL (PROTÓTIPO 1: ESPAÇOS LIEA | PROTÓTIPO 2: CONTEÚDO DO ESPAÇO ATIVO) */
+    .context-sidebar {
+      width: 236px;
+      flex-shrink: 0;
       background: var(--surface);
-      padding: 16px 10px;
+      border-right: 1px solid var(--outline);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
-
-    @media (max-width: 900px) {
-      .workspace-shell { flex-direction: column; }
-      .nav-rail, .dual-rail-dark { width: 100% !important; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--outline); padding: 8px 12px; }
+    .side-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      padding: 4px 10px 10px;
     }
-
-    .nav-item {
+    .side-item {
       display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: var(--radius-pill);
+      padding: 9px 11px; border-radius: 9px;
       border: none; background: transparent;
       color: var(--on-surface-variant); font-family: inherit;
       font-size: 13px; font-weight: 600; cursor: pointer;
-      text-align: left; white-space: nowrap;
-      transition: background 150ms var(--ease), color 150ms var(--ease);
+      text-align: left; width: 100%; transition: 140ms;
     }
-    body.proto-notion .nav-item, body.proto-clickup .nav-item { border-radius: 8px; padding: 7px 10px; }
-    .nav-item:hover { background: var(--surface-container); color: var(--on-surface); }
-    .nav-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
-    .nav-count { margin-left: auto; font-size: 11px; font-weight: 700; opacity: 0.7; }
+    .side-item:hover { background: var(--surface-container); color: var(--on-surface); }
+    .side-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+    .side-item span.s-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .side-count { font-size: 11px; font-weight: 700; opacity: 0.72; }
 
-    .tree-section-lbl {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--on-surface-variant); padding: 14px 10px 6px;
-    }
-    .tree-proj-btn {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 10px; border-radius: 7px; border: none; background: transparent;
-      color: var(--on-surface-variant); font-family: inherit; font-size: 12.5px; font-weight: 500;
-      cursor: pointer; text-align: left; width: 100%; overflow: hidden;
-    }
-    .tree-proj-btn:hover { background: var(--surface-container); color: var(--on-surface); }
-    .tree-proj-btn.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
-    .tree-proj-btn span.t-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .side-divider { height: 1px; background: var(--outline); margin: 10px 6px; }
 
-    /* MAIN STAGE */
+    /* COLUNA DIREITA (CONTÉM SUB-BARRA HORIZONTAL NO PROTÓTIPO 1 + CONTEÚDO) */
+    .right-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* SUB-BARRA HORIZONTAL (PROTAGONISTA DO PROTÓTIPO 1!) */
+    .horiz-subbar {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline);
+      padding: 0 32px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      flex-wrap: wrap;
+    }
+    body.proto-1 .horiz-subbar { display: flex; }
+
+    .horiz-tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+    .horiz-tab {
+      border: none; background: transparent;
+      padding: 13px 12px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      color: var(--on-surface-variant);
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: 150ms;
+    }
+    .horiz-tab:hover { color: var(--on-surface); }
+    .horiz-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+
     .main-stage {
       flex: 1;
-      padding: 28px 36px 56px;
-      min-width: 0;
-      max-width: 1320px;
+      padding: 26px 34px 56px;
+      max-width: 1300px;
+      width: 100%;
       margin: 0 auto;
     }
-    body.proto-notion .main-stage { max-width: 1020px; padding: 34px 48px 64px; }
-    @media (max-width: 720px) { .main-stage { padding: 18px 16px 40px !important; } }
+    @media (max-width: 900px) {
+      .workspace-shell { flex-direction: column; }
+      .short-rail, .context-sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--outline); padding: 8px 12px; }
+      .main-stage { padding: 18px 16px 40px; }
+      .horiz-subbar { padding: 0 16px; }
+    }
 
     .page-head {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
+      gap: 14px; margin-bottom: 20px; flex-wrap: wrap;
     }
-    .page-title { font-size: 23px; font-weight: 800; letter-spacing: -0.025em; }
-    body.proto-notion .page-title { font-size: 28px; }
+    .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
 
     /* BUTTONS */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 16px; border-radius: var(--radius-pill);
-      font-family: inherit; font-size: 13px; font-weight: 700;
-      cursor: pointer; border: 1px solid transparent;
-      transition: all 150ms var(--ease); white-space: nowrap;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent; transition: 150ms; white-space: nowrap;
     }
-    body.proto-notion .btn { border-radius: 8px; }
     .btn-primary { background: var(--primary); color: var(--on-primary); }
     .btn-primary:hover { filter: brightness(0.94); }
     .btn-tonal { background: var(--primary-container); color: var(--on-primary-container); }
@@ -354,48 +315,21 @@
     .btn-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-container); }
     .btn-icon.paused { background: var(--pause-bg); color: var(--pause); border-color: transparent; }
 
-    /* CARDS */
+    /* CARDS & TABLES */
     .surface-card {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius-md); padding: 18px 20px;
     }
-    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .section-title { font-size: 14.5px; font-weight: 700; }
 
-    /* EXECUTIVO (PROTOTIPO D): COLORED TILES */
-    .exec-tiles {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    @media (max-width: 960px) { .exec-tiles { grid-template-columns: repeat(2, 1fr); } }
-    .exec-tile {
-      border-radius: 14px;
-      padding: 16px 18px;
-      color: #fff;
-      cursor: pointer;
-      border: none;
-      text-align: left;
-      font-family: inherit;
-      transition: transform 150ms;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .exec-tile:hover { transform: translateY(-2px); }
-    .exec-tile-num { font-size: 26px; font-weight: 800; line-height: 1; }
-    .exec-tile-lbl { font-size: 12.5px; font-weight: 700; opacity: 0.92; }
-
-    /* METRIC STRIP */
     .metric-strip {
       display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
-      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--outline);
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--outline);
     }
     .metric-val { font-size: 20px; font-weight: 800; display: block; }
     .metric-lbl { font-size: 12px; color: var(--on-surface-variant); }
 
-    /* INPUTS */
     .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .input, .select, .textarea {
       padding: 8px 12px; border: 1px solid var(--outline-strong);
@@ -405,7 +339,6 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
     .search-input { flex: 1; min-width: 200px; max-width: 320px; }
 
-    /* STATUS & PILLS */
     .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .pill {
@@ -420,10 +353,7 @@
     .pill.primary { background: var(--primary-container); color: var(--on-primary-container); }
     .pill.pause { background: var(--pause-bg); color: var(--pause); }
 
-    /* MEU ESPAÇO — AGRUPADO POR PROJETO */
-    .grid-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
-
+    /* TAREFAS AGRUPADAS POR PROJETO */
     .proj-group {
       background: var(--surface); border: 1px solid var(--outline);
       border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden;
@@ -449,7 +379,7 @@
     .task-row-title { font-size: 13.5px; font-weight: 600; }
     .task-row-meta { font-size: 12px; color: var(--on-surface-variant); display: flex; align-items: center; gap: 8px; margin-top: 2px; }
 
-    /* TABELA DE PROJETOS */
+    /* TABELA */
     .table-card {
       background: var(--surface); border: 1px solid var(--outline);
       border-radius: var(--radius-md); overflow-x: auto;
@@ -472,7 +402,7 @@
     .phase-lbl { font-size: 10px; color: var(--on-surface-variant); text-align: center; opacity: 0.6; }
     .phase-seg.curr .phase-lbl { color: var(--primary); font-weight: 700; opacity: 1; }
 
-    /* TABS & PROJECT PHASES */
+    /* PROJECT PHASES & TABS (NO PROTÓTIPO 2, AS ABAS DO PROJETO FICAM INTERNAS; NO PROTÓTIPO 1 FICAM NA BARRA HORIZONTAL!) */
     .clean-tabs {
       display: flex; gap: 20px; border-bottom: 1px solid var(--outline);
       margin: 18px 0 20px; overflow-x: auto;
@@ -505,9 +435,6 @@
     .k-head {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 12px; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 10px; padding: 2px 4px;
-    }
-    body.proto-exec .k-head {
-      padding: 8px 10px; border-radius: 8px; color: #fff; margin-bottom: 12px;
     }
     .k-card {
       background: var(--surface); border: 1px solid var(--outline);
@@ -546,24 +473,17 @@
     .drive-file-row:last-child { border-bottom: none; }
     .drive-file-row:hover { background: var(--surface-dim); }
 
-    /* TAP LIEA OFICIAL (ACORDEÃO LIMPO) */
-    .tap-section {
-      background: var(--surface); border: 1px solid var(--outline);
-      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
-    }
-    .tap-section summary {
-      padding: 13px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-      list-style: none; user-select: none;
-    }
+    /* TAP OFICIAL */
+    .tap-section { background: var(--surface); border: 1px solid var(--outline); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .tap-section summary { padding: 13px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; list-style: none; }
     .tap-section summary::-webkit-details-marker { display: none; }
     .tap-section[open] summary { border-bottom: 1px solid var(--outline); background: var(--surface-dim); }
-    .tap-section-body { padding: 16px 18px; font-size: 13px; line-height: 1.6; color: var(--on-surface); }
+    .tap-section-body { padding: 16px 18px; font-size: 13px; line-height: 1.6; }
     .tap-kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 640px) { .tap-kv-grid { grid-template-columns: 1fr; } }
     .tap-kv-lbl { font-size: 11px; font-weight: 700; color: var(--on-surface-variant); text-transform: uppercase; margin-bottom: 2px; }
 
-    /* FLUXO COM POP-UPS */
+    /* FLUXO */
     .flow-page { max-width: 1240px; width: 100%; margin: 0 auto; padding: 26px 26px 56px; }
     .flow-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .flow-chip {
@@ -585,8 +505,7 @@
     .f-node.all, .f-node.visited, .f-node.current { opacity: 1; }
     .f-node.in-path { opacity: 0.85; }
     .f-node-rect { rx: 14; ry: 14; stroke-width: 2; }
-    .f-node.current .f-node-rect { stroke-width: 3.2; filter: drop-shadow(0 0 10px rgba(26, 86, 219, 0.32)); }
-
+    .f-node.current .f-node-rect { stroke-width: 3.2; filter: drop-shadow(0 0 10px rgba(91, 70, 232, 0.35)); }
     .flow-popover {
       position: absolute; z-index: 60; width: 310px; background: var(--surface);
       border: 2px solid var(--primary); border-radius: 14px; padding: 14px 16px;
@@ -594,7 +513,7 @@
     }
     .flow-popover.open { display: block; }
 
-    /* MODALS + SWOT POPUP */
+    /* MODALS & SWOT */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center;
@@ -609,8 +528,8 @@
     .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
     @media (max-width: 620px) { .swot-grid { grid-template-columns: 1fr; } }
     .swot-box { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--outline); }
-    .swot-box h4 { font-size: 12.5px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
-    .swot-box ul { padding-left: 16px; font-size: 12.5px; line-height: 1.55; color: var(--on-surface); }
+    .swot-box h4 { font-size: 12px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .swot-box ul { padding-left: 16px; font-size: 12.5px; line-height: 1.55; }
     .swot-box li { margin-bottom: 4px; }
     .swot-s { background: #f0fdf4; border-color: #bbf7d0; } .swot-s h4 { color: #166534; }
     .swot-w { background: #fef2f2; border-color: #fecaca; } .swot-w h4 { color: #991b1b; }
@@ -645,21 +564,19 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body class="light proto-m3">
+<body class="light proto-1">
 
-  <!-- BARRA DO EXPLORADOR DE PROTÓTIPOS -->
+  <!-- COMPARADOR DOS 2 PROTÓTIPOS -->
   <div class="proto-bar">
     <div class="proto-tabs">
-      <span style="font-size:11px; font-weight:800; color:#94a3b8; letter-spacing:0.06em; margin-right:4px;">PROTÓTIPOS:</span>
-      <button class="proto-tab active" id="pTab-m3" onclick="setPrototype('m3', true)">A · Atual (M3)</button>
-      <button class="proto-tab" id="pTab-notion" onclick="setPrototype('notion', true)">B · Estilo Notion</button>
-      <button class="proto-tab" id="pTab-clickup" onclick="setPrototype('clickup', true)">C · Estilo ClickUp</button>
-      <button class="proto-tab" id="pTab-exec" onclick="setPrototype('exec', true)">D · Painel Executivo</button>
+      <span style="font-size:11px; font-weight:800; color:#94a3b8; letter-spacing:0.06em; margin-right:4px;">ESCOLHER PROTÓTIPO:</span>
+      <button class="proto-tab active" id="pTab-1" onclick="setPrototype(1, true)">Protótipo 1 · Espaços + Barra Horizontal</button>
+      <button class="proto-tab" id="pTab-2" onclick="setPrototype(2, true)">Protótipo 2 · Barra Curta + Menu Contextual</button>
     </div>
-    <button class="btn-swot" onclick="openSwotModal()">📊 Justificativa &amp; SWOT deste Layout</button>
+    <button class="btn-swot" onclick="openSwotModal()">📊 Justificativa &amp; SWOT</button>
   </div>
 
-  <!-- BARRA DO ESPAÇO LIEA -->
+  <!-- BARRA DO SISTEMA -->
   <header class="studio-bar">
     <div class="studio-brand">
       <div class="brand-mark">LI</div>
@@ -683,18 +600,30 @@
 
   <!-- WORKSPACE -->
   <div class="workspace-shell" id="viewWorkspace">
-    <!-- TRILHO ESCURO (VISÍVEL NOS PROTÓTIPOS C: CLICKUP E D: EXECUTIVO) -->
-    <aside class="dual-rail-dark" id="darkRail">
-      <button class="dark-rail-btn active" id="dr-meu-espaco" title="Meu Espaço" onclick="go('meu-espaco')">🏠</button>
-      <button class="dark-rail-btn" id="dr-projetos" title="Projetos" onclick="go('projetos')">📁</button>
-      <button class="dark-rail-btn" id="dr-iniciativas" title="Iniciativas" onclick="go('iniciativas')">💡</button>
-      <button class="dark-rail-btn" id="dr-institucional" title="Institucional" onclick="go('institucional')">🏛️</button>
+    <!-- 1ª BARRA CURTA ESCURA (APENAS NO PROTÓTIPO 2) -->
+    <aside class="short-rail" id="shortRail">
+      <button class="short-rail-btn active" id="sr-meu-espaco" onclick="selectSpace('meu-espaco')">
+        <span>🏠</span><span class="sr-lbl">Espaço</span>
+      </button>
+      <button class="short-rail-btn" id="sr-projetos" onclick="selectSpace('projetos')">
+        <span>📁</span><span class="sr-lbl">Projetos</span>
+      </button>
+      <button class="short-rail-btn" id="sr-iniciativas" onclick="selectSpace('iniciativas')">
+        <span>💡</span><span class="sr-lbl">Ideias</span>
+      </button>
+      <button class="short-rail-btn" id="sr-institucional" onclick="selectSpace('institucional')">
+        <span>🏛️</span><span class="sr-lbl">Inst.</span>
+      </button>
     </aside>
 
-    <!-- SIDEBAR CONTEXTUAL (A: M3 | B: NOTION ÁRVORE | C: CLICKUP ESPAÇOS) -->
-    <nav class="nav-rail" id="navRail"></nav>
+    <!-- SIDEBAR (PROTÓTIPO 1: ESPAÇOS LIEA | PROTÓTIPO 2: CONTEÚDO EXCLUSIVO DO ESPAÇO ATIVO) -->
+    <nav class="context-sidebar" id="contextSidebar"></nav>
 
-    <main class="main-stage" id="workspaceContent"></main>
+    <!-- COLUNA DIREITA: SUB-BARRA HORIZONTAL (PROTÓTIPO 1) + CONTEÚDO -->
+    <div class="right-column">
+      <div class="horiz-subbar" id="horizSubbar"></div>
+      <main class="main-stage" id="workspaceContent"></main>
+    </div>
   </div>
 
   <!-- FLUXO DO SISTEMA -->
@@ -710,22 +639,12 @@
     </div>
   </div>
 
-  <!-- POPUP SWOT / JUSTIFICATIVA DO PROTÓTIPO -->
-  <div class="modal-bg" id="swotModal" onclick="if(event.target===this) closeModal('swotModal')">
-    <div class="modal-box" id="swotBody"></div>
-  </div>
+  <!-- MODALS -->
+  <div class="modal-bg" id="swotModal" onclick="if(event.target===this) closeModal('swotModal')"><div class="modal-box" id="swotBody"></div></div>
+  <div class="modal-bg" id="taskDetailModal" onclick="if(event.target===this) closeModal('taskDetailModal')"><div class="modal-box" id="taskDetailBody"></div></div>
+  <div class="modal-bg" id="filePreviewModal" onclick="if(event.target===this) closeModal('filePreviewModal')"><div class="modal-box" style="max-width:460px;" id="filePreviewBody"></div></div>
 
-  <!-- MODAL: CARD DA TAREFA -->
-  <div class="modal-bg" id="taskDetailModal" onclick="if(event.target===this) closeModal('taskDetailModal')">
-    <div class="modal-box" id="taskDetailBody"></div>
-  </div>
-
-  <!-- MODAL: VISUALIZAR ARQUIVO -->
-  <div class="modal-bg" id="filePreviewModal" onclick="if(event.target===this) closeModal('filePreviewModal')">
-    <div class="modal-box" style="max-width:460px;" id="filePreviewBody"></div>
-  </div>
-
-  <!-- MODAL: NOVO PROJETO (TAP LIEA) -->
+  <!-- MODAL: NOVO PROJETO (TAP) -->
   <div class="modal-bg" id="tapModal" onclick="if(event.target===this) closeModal('tapModal')">
     <div class="modal-box">
       <div class="section-head" style="margin-bottom:14px;">
@@ -735,7 +654,7 @@
       <input type="hidden" id="tapFromInitId">
       <div class="form-group"><label>Nome do Projeto *</label><input class="input" id="tapName" placeholder="Ex: Mapeamento Agroambiental 2027"></div>
       <div class="form-row">
-        <div class="form-group"><label>Patrocinador</label><input class="input" id="tapSponsor" value="Diretoria IEA / Secretaria"></div>
+        <div class="form-group"><label>Patrocinador</label><input class="input" id="tapSponsor" value="Diretoria IEA"></div>
         <div class="form-group"><label>PMO Responsável</label><input class="input" id="tapGp" value="Matheus Fernandes"></div>
       </div>
       <div class="form-row">
@@ -749,7 +668,7 @@
       </div>
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
         <button class="btn btn-text" onclick="closeModal('tapModal')">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveTap()">Criar Projeto com TAP</button>
+        <button class="btn btn-primary" onclick="saveTap()">Criar Projeto</button>
       </div>
     </div>
   </div>
@@ -800,124 +719,69 @@
     const PHASES = ['Iniciação', 'Planejamento', 'Execução', 'Entrega', 'Encerramento'];
     const PHASES_SHORT = ['Iniciação', 'Planej.', 'Execução', 'Entrega', 'Encerr.'];
     const TASK_COLS = [
-      { k: 'todo', lbl: 'A Fazer', colColor: '#64748b' },
-      { k: 'doing', lbl: 'Em Andamento', colColor: '#d97706' },
-      { k: 'review', lbl: 'Em Revisão', colColor: '#2563eb' },
-      { k: 'done', lbl: 'Concluído', colColor: '#16a34a' }
+      { k: 'todo', lbl: 'A Fazer' },
+      { k: 'doing', lbl: 'Em Andamento' },
+      { k: 'review', lbl: 'Em Revisão' },
+      { k: 'done', lbl: 'Concluído' }
     ];
 
-    // =========================================================================
-    // DADOS DOS 4 PROTÓTIPOS + ANÁLISE SWOT (FOFA)
-    // =========================================================================
     const PROTOTYPES = {
-      m3: {
-        id: 'm3',
-        name: 'Protótipo A · Atual (Material Design 3)',
-        ref: 'Baseado nas diretrizes de IHC e Material Design 3.0 (Capítulo 5)',
-        justification: 'Foco em simplicidade extrema e baixa carga cognitiva. Usa uma barra lateral única e superfícies neutras para que qualquer colaborador entenda onde clicar nos primeiros 15 segundos.',
+      1: {
+        name: 'Protótipo 1 · Espaços na Lateral + Barra Horizontal',
+        justification: 'Usa apenas UMA barra lateral fixa com os Espaços LIEA (Meu Espaço, Projetos, Iniciativas, Institucional) e transfere todas as sub-seções (Tarefas, Arquivos, TAP, Meu Drive, OKRs) para uma barra horizontal limpa no topo da tela.',
         strengths: [
-          'Interface limpa, calma e fácil de aprender sem treinamento longo',
-          'Separação clara entre Meu Espaço, Projetos, Iniciativas e Institucional',
-          'Baixo custo de desenvolvimento e manutenção (ideal para MVP)'
+          'Libera largura máxima horizontal para tabelas, Kanban e Drive (ótimo em notebooks 13")',
+          'Zero duplicação de menus: lateral escolhe o Espaço, barra horizontal escolhe a aba dentro dele',
+          'Leitura muito intuitiva — padrão familiar de navegadores e apps modernos (ClickUp/Linear)'
         ],
         weaknesses: [
-          'Exige voltar à tabela de Projetos para alternar entre projetos diferentes',
-          'Menos densidade de indicadores executivos na primeira tela'
+          'Quando o número de projetos ativos passar de 15+, a lista na barra lateral pode ficar longa',
+          'Se um espaço ganhar muitas abas no futuro, a barra horizontal pode precisar de rolagem'
         ],
         opportunities: [
-          'Implementação rápida com BeerCSS / Material Design 3',
-          'Ótima base para ganhar adesão inicial de equipes que rejeitaram o Monday'
+          'Layout mais leve para construir o MVP rapidamente',
+          'Facilita adicionar novas visualizações na barra horizontal (ex: Cronograma/Gantt) sem mexer na lateral'
         ],
         threat: [
-          'Com 20+ projetos simultâneos, alternar entre eles pode exigir cliques extras',
-          'Diretoria pode pedir uma visão mais gráfica/executiva logo na entrada'
+          'Usuários com muitos projetos precisam rolar a barra lateral para ver Iniciativas/Institucional caso os projetos fiquem expandidos'
         ]
       },
-      notion: {
-        id: 'notion',
-        name: 'Protótipo B · Estilo Notion (Árvore & Documentação)',
-        ref: 'Inspirado no exemplo tela-inicial-notion.png',
-        justification: 'Prioriza leitura, documentação viva e navegação em árvore. Todos os projetos ficam acessíveis em 1 clique na lateral esquerda, com estética editorial ideal para o TAP LIEA e relatórios técnicos.',
+      2: {
+        name: 'Protótipo 2 · Barra Curta de Espaços + Lateral 100% Contextual',
+        justification: 'Separa claramente as funções das duas barras laterais: o trilho curto escuro escolhe o macro-espaço (Meu Espaço, Projetos, Iniciativas, Institucional) e a segunda barra muda completamente para mostrar apenas o universo daquele espaço.',
         strengths: [
-          'Troca instantânea entre projetos direto na árvore lateral',
-          'Excelente legibilidade para TAPs extensos, atas, metodologia e relatórios do IEA/LIEA',
-          'Visual acolhedor e familiar para quem já usa documentos/wikis'
+          'Separação mental perfeita: cada barra tem uma função única, eliminando confusão',
+          'Ao clicar em Projetos, a lateral inteira fica dedicada aos projetos ativos (escala muito bem para 30+ projetos)',
+          'Em Meu Espaço, a pessoa vê apenas Minhas Tarefas, Meu Drive, Meus Projetos e Aprovações sem ruído'
         ],
         weaknesses: [
-          'Menor foco em métricas rápidas de prazo e gargalos',
-          'Pode parecer "documental demais" para equipes focadas em operação diária'
+          'Consome ~300px de largura lateral somando as duas barras',
+          'Exige que o usuário associe os 4 ícones da barra curta aos espaços (aliviado pelos rótulos abaixo dos ícones)'
         ],
         opportunities: [
-          'Transformar o Workspace em uma memória institucional pesquisável do LIEA',
-          'Unificar Drive, TAP e Playbook em uma experiência contínua'
+          'Melhor arquitetura para longo prazo quando o LIEA tiver dezenas de projetos e pastas',
+          'Permite evoluir cada espaço (Projetos, Iniciativas, Institucional) de forma independente'
         ],
         threat: [
-          'Sem rituais de atualização, projetos viram documentos estáticos desatualizados',
-          'Árvore lateral pode ficar muito longa se não houver filtro de projetos encerrados'
-        ]
-      },
-      clickup: {
-        id: 'clickup',
-        name: 'Protótipo C · Estilo ClickUp (Barra Dupla & Espaços)',
-        ref: 'Inspirado no exemplo original.webp (ClickUp Spaces)',
-        justification: 'Desenhado especificamente para escalar múltiplos projetos em paralelo. Combina um trilho fixo escuro de macro-áreas com uma segunda coluna de Projetos sempre visível, eliminando a perda de contexto.',
-        strengths: [
-          'Resolve o problema de múltiplos projetos: você sempre sabe em qual projeto está',
-          'Salto de 1 clique entre qualquer projeto mantendo tarefas, Drive e TAP organizados',
-          'Estrutura profissional preparada para crescer (Gantt, orçamento, equipes)'
-        ],
-        weaknesses: [
-          'Duas barras laterais reduzem um pouco a área útil em notebooks menores (13")',
-          'Curva de aprendizado ligeiramente maior que o Protótipo A'
-        ],
-        opportunities: [
-          'Substitui o Monday com muito mais organização e sem excesso de colunas livres',
-          'Escala bem para dezenas de projetos agroambientais e municípios simultâneos'
-        ],
-        threat: [
-          'Se liberarmos customizações demais por equipe, pode herdar a confusão do Monday',
-          'Requer cuidado no design responsivo para telas menores'
-        ]
-      },
-      exec: {
-        id: 'exec',
-        name: 'Protótipo D · Painel Executivo & Quadros',
-        ref: 'Inspirado em painel-checklist-completo-640.jpg + quadro-trello.webp',
-        justification: 'Foco em comando gerencial rápido. Substitui a sidebar larga por um trilho estreito de ícones, dando espaço total para blocos coloridos clicáveis de status e quadros estilo Trello.',
-        strengths: [
-          'Leitura instantânea de gargalos (No prazo, Atenção, Atrasados, TAPs pendentes)',
-          'Máxima largura de tela para tabelas de portfólio e quadros Kanban',
-          'Alto impacto visual para reuniões com diretoria e patrocinadores'
-        ],
-        weaknesses: [
-          'Mais estímulo visual e cores fortes podem cansar no uso operacional contínuo',
-          'Menu apenas por ícones exige memorização inicial dos símbolos'
-        ],
-        opportunities: [
-          'Excelente para reuniões semanais de acompanhamento do PMO com a diretoria',
-          'Blocos de status funcionam como filtros imediatos em 1 clique'
-        ],
-        threat: [
-          'Pode ser percebido mais como "ferramenta de cobrança/BI" do que espaço de trabalho da equipe',
-          'Menos espaço natural para navegação profunda de documentos'
+          'Em telas pequenas/tablets, precisa recolher a segunda barra para não espremer o Kanban'
         ]
       }
     };
-    const PROTO_ORDER = ['m3', 'notion', 'clickup', 'exec'];
 
     const state = {
-      proto: 'm3',
-      seenSwot: { m3: true },
-      mainMode: 'workspace',
+      proto: 1,              // 1 | 2
+      seenSwot: { 1: true },
+      mainMode: 'workspace', // 'workspace' | 'flow'
       role: 'pmo',
-      page: 'meu-espaco',
-      activeProjectId: null,
-      projectTab: 'tarefas',
-      instTab: 'okrs',
+      space: 'meu-espaco',   // 'meu-espaco' | 'projetos' | 'iniciativas' | 'institucional'
+      myTab: 'tarefas',      // 'tarefas' | 'drive' | 'projetos' | 'aprovacoes'
+      activeProjectId: null, // null = tabela geral de projetos; number = projeto aberto
+      projectTab: 'tarefas', // 'tarefas' | 'docs' | 'tap'
+      initFilter: 'all',     // 'all' | 'triagem' | 'tap' | 'rapida'
+      instTab: 'okrs',       // 'okrs' | 'playbook' | 'licoes'
       drivePath: [],
       search: '',
       phaseFilter: 'all',
-      healthFilter: 'all',
       flowPathIdx: 0,
       flowStepIdx: 0,
       flowInspected: null
@@ -959,7 +823,6 @@
         orcamento: 'R$ 85.000',
         justificativa: 'Padronizar a gestão e dar escala aos projetos estratégicos agroambientais.',
         objetivoGeral: 'Entregar solução padronizada com rastreabilidade de escopo, prazo e evidências.',
-        objetivosEspecificos: ['Estruturar governança com TAP aprovado', 'Garantir cobertura territorial e qualidade dos dados', 'Centralizar documentação e entregas'],
         escopoIncluido: 'Planejamento, execução em campo/sistema, validação técnica e entrega formal.',
         escopoExcluido: 'Demandas fora do escopo territorial aprovado e sistemas legados.',
         metodologia: 'Abordagem híbrida baseada no PMBOK: planejamento preditivo para escopo, cronograma, orçamento e governança; ciclos iterativos para prototipagem, testes e ajustes validados por marcos de aceite.',
@@ -982,29 +845,29 @@
     const db = {
       projects: [
         {
-          id: 1, code: 'PRJ-001', color: '#2563eb', name: 'Espaço de Trabalho LIEA', area: 'PMO',
+          id: 1, code: 'PRJ-001', color: '#5b46e8', name: 'Espaço de Trabalho LIEA', area: 'PMO',
           gp: 'Matheus Fernandes', okr: 'OKR 2', phase: 1, health: 'ok', deadline: '15/02/2027', tapApproved: true,
           tap: createOfficialTap({
-            municipios: 'Sede IEA / LIEA (interno)', orcamento: 'R$ 35.000', duracao: '3 meses',
-            justificativa: 'Substituir o Monday (confuso e com baixa adesão) por uma plataforma própria centralizada.',
+            municipios: 'Sede IEA / LIEA', orcamento: 'R$ 35.000', duracao: '3 meses',
+            justificativa: 'Substituir o Monday por uma plataforma própria centralizada.',
             objetivoGeral: 'Implantar o Espaço de Trabalho LIEA unindo Intranet, TAP Digital, Tarefas e Drive.'
           }),
           drive: createDefaultDrive('PRJ-001'),
           tasks: [
             {
-              id: 11, title: 'Validar protótipos de layout (A, B, C e D) com o grupo', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'PMO'],
+              id: 11, title: 'Comparar Protótipo 1 e Protótipo 2 com o grupo', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'PMO'],
               due: '08/12', status: 'doing', paused: false,
-              desc: 'Apresentar os 4 protótipos e a análise SWOT de cada layout para definir o modelo final do Workspace.',
+              desc: 'Avaliar qual estrutura de barras laterais e horizontais traz mais clareza no dia a dia.',
               files: [{ label: '📁 02. Planejamento', path: ['02. Planejamento e Orçamento'] }, { label: '📄 TAP_LIEA_PRJ-001.docx', path: ['01. TAP e Governança'] }]
             },
             {
-              id: 12, title: 'Fechar matriz de permissões por perfil', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira'],
+              id: 12, title: 'Fechar matriz de níveis de acesso', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira'],
               due: '10/12', status: 'todo', paused: true, pauseReason: 'Aguardando alinhamento com a Diretoria',
-              desc: 'Confirmar acessos de Colaborador, Gerente de Projeto e PMO.',
+              desc: 'Confirmar permissões de Colaborador, Gerente de Projeto e PMO.',
               files: [{ label: '📁 01. TAP e Governança', path: ['01. TAP e Governança'] }]
             },
             {
-              id: 13, title: 'Mapear conexão com banco de dados central', owner: 'Lucas Oliveira', team: ['Lucas Oliveira'],
+              id: 13, title: 'Mapear conexão com banco central', owner: 'Lucas Oliveira', team: ['Lucas Oliveira'],
               due: '16/12', status: 'todo', paused: false,
               desc: 'Definir endpoints de projetos, municípios e orçamento.',
               files: [{ label: '📄 Resumo_Executivo.pdf', path: [] }]
@@ -1012,7 +875,7 @@
             {
               id: 14, title: 'Consolidar modelo oficial do TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes'],
               due: '03/12', status: 'done', paused: false,
-              desc: 'Incorporar as 13 seções oficiais do documento TAP_LIEA.docx no protótipo.',
+              desc: 'Incorporar as seções oficiais do documento TAP_LIEA.docx.',
               files: [{ label: '📄 TAP_LIEA_PRJ-001.docx', path: ['01. TAP e Governança'] }]
             }
           ]
@@ -1020,11 +883,7 @@
         {
           id: 2, code: 'PRJ-002', color: '#0891b2', name: 'Rotas Rurais — Expansão ES', area: 'Operações',
           gp: 'Lucas Oliveira', okr: 'OKR 1', phase: 2, health: 'warn', deadline: '30/01/2027', tapApproved: true,
-          tap: createOfficialTap({
-            municipios: '78 municípios (ES)', orcamento: 'R$ 145.000', duracao: '8 meses',
-            justificativa: 'Ampliar cobertura do Endereço Rural Digital com validação automatizada e painel técnico.',
-            objetivoGeral: 'Operar entregas em larga escala com integração entre aplicativo, representantes e escritório.'
-          }),
+          tap: createOfficialTap({ municipios: '78 municípios (ES)', orcamento: 'R$ 145.000', duracao: '8 meses' }),
           drive: createDefaultDrive('PRJ-002'),
           tasks: [
             { id: 21, title: 'Validar fluxo offline com representantes municipais', owner: 'Lucas Oliveira', team: ['Lucas Oliveira'], due: '14/12', status: 'doing', paused: false, desc: 'Testar sincronização em campo sem internet.', files: [{ label: '📁 02. Planejamento', path: ['02. Planejamento e Orçamento'] }] },
@@ -1037,11 +896,11 @@
           tap: createOfficialTap({ municipios: 'Corporativo IEA', orcamento: 'R$ 18.000', duracao: '4 meses' }),
           drive: createDefaultDrive('PRJ-003'),
           tasks: [
-            { id: 31, title: 'Publicar Playbook híbrido PMBOK no Institucional', owner: 'Mariana Costa', team: ['Mariana Costa'], due: '20/12', status: 'review', paused: false, desc: 'Disponibilizar guia resumido das 5 fases.', files: [{ label: '📁 04. Entregáveis', path: ['04. Entregáveis'] }] }
+            { id: 31, title: 'Publicar Playbook híbrido PMBOK', owner: 'Mariana Costa', team: ['Mariana Costa'], due: '20/12', status: 'review', paused: false, desc: 'Disponibilizar guia resumido das 5 fases.', files: [{ label: '📁 04. Entregáveis', path: ['04. Entregáveis'] }] }
           ]
         },
         {
-          id: 4, code: 'PRJ-004', color: '#d97706', name: 'Painel Público de Dados Agroambientais', area: 'Tecnologia',
+          id: 4, code: 'PRJ-004', color: '#d97706', name: 'Painel Público Agroambiental', area: 'Tecnologia',
           gp: 'Rafael Souza', okr: 'OKR 3', phase: 0, health: 'ok', deadline: '30/04/2027', tapApproved: false,
           tap: createOfficialTap({
             municipios: 'SP e ES', orcamento: 'R$ 64.000', duracao: '6 meses',
@@ -1056,7 +915,7 @@
           }),
           drive: createDefaultDrive('PRJ-004'),
           tasks: [
-            { id: 41, title: 'Revisar TAP LIEA para aprovação da Diretoria', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Rafael Souza'], due: '09/12', status: 'todo', paused: false, desc: 'Conferir escopo, orçamento de deslocamentos e aprovações.', files: [{ label: '📄 TAP_LIEA_PRJ-004.docx', path: ['01. TAP e Governança'] }] }
+            { id: 41, title: 'Revisar TAP LIEA para aprovação da Diretoria', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Rafael Souza'], due: '09/12', status: 'todo', paused: false, desc: 'Conferir escopo, orçamento e aprovações.', files: [{ label: '📄 TAP_LIEA_PRJ-004.docx', path: ['01. TAP e Governança'] }] }
           ]
         },
         {
@@ -1064,9 +923,7 @@
           gp: 'Carla Mendes', okr: 'OKR 2', phase: 4, health: 'ok', deadline: '01/12/2026', tapApproved: true,
           tap: createOfficialTap({ municipios: 'Sede IEA', orcamento: 'R$ 12.000', duracao: '2 meses' }),
           drive: createDefaultDrive('PRJ-005'),
-          tasks: [
-            { id: 51, title: 'Registrar lições aprendidas', owner: 'Carla Mendes', team: ['Carla Mendes'], due: '01/12', status: 'done', paused: false, desc: 'Documentar aprendizados da migração.', files: [] }
-          ]
+          tasks: [{ id: 51, title: 'Registrar lições aprendidas', owner: 'Carla Mendes', team: ['Carla Mendes'], due: '01/12', status: 'done', paused: false, desc: 'Documentar aprendizados.', files: [] }]
         },
         {
           id: 6, code: 'PRJ-006', color: '#dc2626', name: 'Levantamento de Campo — Safra 2027', area: 'Operações',
@@ -1074,14 +931,14 @@
           tap: createOfficialTap({ municipios: '42 municípios', orcamento: 'R$ 92.000', duracao: '5 meses' }),
           drive: createDefaultDrive('PRJ-006'),
           tasks: [
-            { id: 61, title: 'Aprovar logística de deslocamento das equipes', owner: 'Rafael Souza', team: ['Rafael Souza'], due: '06/12', status: 'doing', paused: true, pauseReason: 'Aguardando liberação de diárias no financeiro', desc: 'Fechar roteiro de visitas técnicas.', files: [{ label: '📄 Planilha_Deslocamentos.xlsx', path: ['02. Planejamento e Orçamento'] }] }
+            { id: 61, title: 'Aprovar logística de deslocamento', owner: 'Rafael Souza', team: ['Rafael Souza'], due: '06/12', status: 'doing', paused: true, pauseReason: 'Aguardando liberação de diárias', desc: 'Fechar roteiro de visitas técnicas.', files: [{ label: '📄 Planilha_Deslocamentos.xlsx', path: ['02. Planejamento e Orçamento'] }] }
           ]
         }
       ],
       initiatives: [
-        { id: 1, title: 'Resumo semanal automático de tarefas', area: 'PMO', author: 'Matheus Fernandes', impact: 'Alto', effort: 'Baixo', status: 'Pronta p/ TAP', desc: 'Enviar resumo automático das tarefas da semana para manter o uso constante.' },
-        { id: 2, title: 'Trilha de Onboarding no Institucional', area: 'Pessoas', author: 'Mariana Costa', impact: 'Médio', effort: 'Baixo', status: 'Ação rápida', desc: 'Apresentar o Espaço LIEA e o padrão de projetos no primeiro dia.' },
-        { id: 3, title: 'Mapa de carga e deslocamento por equipe', area: 'Operações', author: 'PMO', impact: 'Alto', effort: 'Alto', status: 'Em triagem', desc: 'Cruzar alocação de equipe e deslocamentos previstos no TAP.' }
+        { id: 1, title: 'Resumo semanal automático de tarefas', area: 'PMO', author: 'Matheus Fernandes', impact: 'Alto', effort: 'Baixo', status: 'Pronta p/ TAP', cat: 'tap', desc: 'Enviar resumo automático das tarefas da semana para manter o uso constante.' },
+        { id: 2, title: 'Trilha de Onboarding no Institucional', area: 'Pessoas', author: 'Mariana Costa', impact: 'Médio', effort: 'Baixo', status: 'Ação rápida', cat: 'rapida', desc: 'Apresentar o Espaço LIEA e o padrão de projetos no primeiro dia.' },
+        { id: 3, title: 'Mapa de carga e deslocamento por equipe', area: 'Operações', author: 'PMO', impact: 'Alto', effort: 'Alto', status: 'Em triagem', cat: 'triagem', desc: 'Cruzar alocação de equipe e deslocamentos previstos no TAP.' }
       ],
       okrs: [
         { code: 'OKR 1', title: 'Escalar capacidade de projetos agroambientais sem perder qualidade', pct: 68, krs: ['20 projetos simultâneos padronizados', '90% iniciados com TAP LIEA aprovado'] },
@@ -1095,78 +952,57 @@
     };
 
     // =========================================================================
-    // CONTROLES DE PROTÓTIPO & POPUP SWOT
+    // CONTROLES DE PROTÓTIPO & SWOT
     // =========================================================================
-    function setPrototype(protoId, autoOpenSwot = false) {
-      state.proto = protoId;
-      document.body.classList.remove('proto-m3', 'proto-notion', 'proto-clickup', 'proto-exec');
-      document.body.classList.add('proto-' + protoId);
-      PROTO_ORDER.forEach(p => {
-        document.getElementById('pTab-' + p).classList.toggle('active', p === protoId);
-      });
+    function setPrototype(num, autoSwot = false) {
+      state.proto = num;
+      document.body.classList.remove('proto-1', 'proto-2');
+      document.body.classList.add('proto-' + num);
+      document.getElementById('pTab-1').classList.toggle('active', num === 1);
+      document.getElementById('pTab-2').classList.toggle('active', num === 2);
       if (state.mainMode !== 'workspace') setMainMode('workspace');
       else renderWorkspace();
 
-      if (autoOpenSwot && !state.seenSwot[protoId]) {
-        state.seenSwot[protoId] = true;
+      if (autoSwot && !state.seenSwot[num]) {
+        state.seenSwot[num] = true;
         openSwotModal();
       }
     }
 
     function openSwotModal() {
       const p = PROTOTYPES[state.proto];
-      const nextIdx = (PROTO_ORDER.indexOf(state.proto) + 1) % PROTO_ORDER.length;
-      const nextId = PROTO_ORDER[nextIdx];
-      const nextName = PROTOTYPES[nextId].name.split('·')[0].trim();
-
+      const other = state.proto === 1 ? 2 : 1;
       document.getElementById('swotBody').innerHTML = `
         <div class="section-head" style="margin-bottom:8px;">
           <div>
             <span class="pill primary" style="margin-bottom:6px;">ANÁLISE DO LAYOUT</span>
-            <h2 style="font-size:19px; font-weight:800;">${p.name}</h2>
-            <div style="font-size:12px; color:var(--on-surface-variant); margin-top:2px;">${p.ref}</div>
+            <h2 style="font-size:18.5px; font-weight:800;">${p.name}</h2>
           </div>
           <button class="btn btn-text btn-sm" onclick="closeModal('swotModal')">✕</button>
         </div>
-
-        <div style="padding:12px 15px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); font-size:13px; line-height:1.55; margin-top:10px;">
+        <div style="padding:12px 15px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); font-size:13px; line-height:1.55; margin-top:8px;">
           <strong>Justificativa:</strong> ${p.justification}
         </div>
-
         <div class="swot-grid">
-          <div class="swot-box swot-s">
-            <h4>💪 Pontos Fortes</h4>
-            <ul>${p.strengths.map(x => `<li>${x}</li>`).join('')}</ul>
-          </div>
-          <div class="swot-box swot-w">
-            <h4>⚠️ Pontos Fracos</h4>
-            <ul>${p.weaknesses.map(x => `<li>${x}</li>`).join('')}</ul>
-          </div>
-          <div class="swot-box swot-o">
-            <h4>🚀 Oportunidades</h4>
-            <ul>${p.opportunities.map(x => `<li>${x}</li>`).join('')}</ul>
-          </div>
-          <div class="swot-box swot-t">
-            <h4>🛡️ Ameaças</h4>
-            <ul>${p.threat.map(x => `<li>${x}</li>`).join('')}</ul>
-          </div>
+          <div class="swot-box swot-s"><h4>💪 Pontos Fortes</h4><ul>${p.strengths.map(x => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-w"><h4>⚠️ Pontos Fracos</h4><ul>${p.weaknesses.map(x => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-o"><h4>🚀 Oportunidades</h4><ul>${p.opportunities.map(x => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-t"><h4>🛡️ Ameaças</h4><ul>${p.threat.map(x => `<li>${x}</li>`).join('')}</ul></div>
         </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;">
-          <button class="btn btn-text btn-sm" onclick="closeModal('swotModal'); setPrototype('${nextId}', true);">Comparar ${nextName} →</button>
-          <button class="btn btn-primary" onclick="closeModal('swotModal')">Explorar este protótipo</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-text btn-sm" onclick="closeModal('swotModal'); setPrototype(${other}, true);">Comparar Protótipo ${other} →</button>
+          <button class="btn btn-primary" onclick="closeModal('swotModal')">Explorar Protótipo ${state.proto}</button>
         </div>
       `;
       openModal('swotModal');
     }
 
     // =========================================================================
-    // HELPERS & NAVEGAÇÃO
+    // NAVEGAÇÃO
     // =========================================================================
     function notify(msg) {
       const el = document.getElementById('snackbar');
-      el.textContent = msg;
-      el.classList.add('show');
+      el.textContent = msg; el.classList.add('show');
       clearTimeout(window._snk);
       window._snk = setTimeout(() => el.classList.remove('show'), 2200);
     }
@@ -1178,17 +1014,14 @@
       document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
       if (state.mainMode === 'flow') renderFlowPage();
     }
-
     function setMainMode(mode) {
       state.mainMode = mode;
       document.getElementById('tabMainWorkspace').classList.toggle('active', mode === 'workspace');
       document.getElementById('tabMainFlow').classList.toggle('active', mode === 'flow');
       document.getElementById('viewWorkspace').classList.toggle('hidden', mode !== 'workspace');
       document.getElementById('viewFlow').classList.toggle('hidden', mode !== 'flow');
-      if (mode === 'flow') renderFlowPage();
-      else renderWorkspace();
+      if (mode === 'flow') renderFlowPage(); else renderWorkspace();
     }
-
     function changeRole(role) {
       state.role = role;
       document.getElementById('roleSelect').value = role;
@@ -1196,13 +1029,17 @@
       notify(`Perfil: ${role === 'pmo' ? 'PMO / Diretoria' : role === 'gp' ? 'Gerente de Projeto' : 'Colaborador'}`);
     }
 
-    function go(page, projId = null, tab = null, drivePath = null) {
-      state.page = page;
-      if (projId !== null) {
-        state.activeProjectId = projId;
-        state.projectTab = tab || 'tarefas';
-        state.drivePath = drivePath || [];
-      }
+    function selectSpace(space) {
+      state.space = space;
+      if (space === 'projetos') state.activeProjectId = null;
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openProject(projId, tab = 'tarefas', drivePath = []) {
+      state.space = 'projetos';
+      state.activeProjectId = projId;
+      state.projectTab = tab;
+      state.drivePath = drivePath;
       renderWorkspace();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1213,94 +1050,173 @@
       }
       return db.projects;
     }
-
     function healthDot(h) {
       if (h === 'ok') return '<span class="status-dot"><span class="dot" style="background:var(--ok)"></span>No prazo</span>';
       if (h === 'warn') return '<span class="status-dot"><span class="dot" style="background:var(--warn)"></span>Atenção</span>';
       return '<span class="status-dot"><span class="dot" style="background:var(--error)"></span>Atrasado</span>';
     }
-
     function renderMiniPhase(phaseIdx) {
-      return `<div class="phase-rail">
-        ${PHASES_SHORT.map((lbl, i) => `
-          <div class="phase-seg ${i < phaseIdx ? 'done' : i === phaseIdx ? 'curr' : ''}">
-            <div class="phase-bar"></div>
-            <div class="phase-lbl">${lbl}</div>
-          </div>
-        `).join('')}
-      </div>`;
+      return `<div class="phase-rail">${PHASES_SHORT.map((lbl, i) => `
+        <div class="phase-seg ${i < phaseIdx ? 'done' : i === phaseIdx ? 'curr' : ''}">
+          <div class="phase-bar"></div><div class="phase-lbl">${lbl}</div>
+        </div>`).join('')}</div>`;
     }
 
     // =========================================================================
-    // SIDEBAR DINÂMICA (SE ADAPTA AOS 4 PROTÓTIPOS!)
+    // RENDERIZAÇÃO DAS BARRAS (O CORAÇÃO DA DIFERENÇA ENTRE PROTÓTIPO 1 E 2!)
     // =========================================================================
-    function renderNav() {
-      const openMine = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status !== 'done').length;
+    function renderNavigation() {
       const projs = visibleProjects();
-      const activeKey = state.page === 'projeto' ? 'projetos' : state.page;
+      const openMine = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status !== 'done').length;
+      const pendingTaps = db.projects.filter(p => !p.tapApproved).length;
 
-      // Dark rail sync (ClickUp / Executivo)
-      ['meu-espaco', 'projetos', 'iniciativas', 'institucional'].forEach(k => {
-        const el = document.getElementById('dr-' + k);
-        if (el) el.classList.toggle('active', activeKey === k);
+      // Sincroniza trilho curto escuro (Protótipo 2)
+      ['meu-espaco', 'projetos', 'iniciativas', 'institucional'].forEach(sp => {
+        const b = document.getElementById('sr-' + sp);
+        if (b) b.classList.toggle('active', state.space === sp);
       });
 
-      const rail = document.getElementById('navRail');
-      const roleLbl = state.role === 'pmo' ? 'PMO / Diretoria' : state.role === 'gp' ? 'Gerente de Projeto' : 'Colaborador';
+      const side = document.getElementById('contextSidebar');
+      const hbar = document.getElementById('horizSubbar');
 
-      if (state.proto === 'clickup') {
-        // PROTÓTIPO C (CLICKUP): SEGUNDA COLUNA CONTEXTUAL COM ESPAÇOS / PROJETOS
-        rail.innerHTML = `
-          <div style="font-size:14px; font-weight:800; padding:2px 10px 10px;">Espaços LIEA</div>
-          <button class="nav-item ${state.page==='meu-espaco'?'active':''}" onclick="go('meu-espaco')"><span>🏠</span><span>Meu Espaço</span><span class="nav-count">${openMine}</span></button>
-          <button class="nav-item ${state.page==='projetos'?'active':''}" onclick="go('projetos')"><span>📊</span><span>Portfólio Geral</span><span class="nav-count">${projs.length}</span></button>
-          <button class="nav-item ${state.page==='iniciativas'?'active':''}" onclick="go('iniciativas')"><span>💡</span><span>Iniciativas</span><span class="nav-count">${db.initiatives.length}</span></button>
-          <button class="nav-item ${state.page==='institucional'?'active':''}" onclick="go('institucional')"><span>🏛️</span><span>Institucional</span></button>
-          <div class="tree-section-lbl">Projetos Ativos</div>
+      if (state.proto === 1) {
+        // =====================================================================
+        // PROTÓTIPO 1: SIDEBAR COM ESPAÇOS LIEA + BARRA HORIZONTAL CONTEXTUAL
+        // =====================================================================
+        side.innerHTML = `
+          <div class="side-title">Espaços LIEA</div>
+          <button class="side-item ${state.space==='meu-espaco'?'active':''}" onclick="selectSpace('meu-espaco')">
+            <span>🏠</span><span class="s-name">Meu Espaço</span><span class="side-count">${openMine}</span>
+          </button>
+          <button class="side-item ${state.space==='projetos' && !state.activeProjectId ?'active':''}" onclick="selectSpace('projetos')">
+            <span>📁</span><span class="s-name">Projetos</span><span class="side-count">${projs.length}</span>
+          </button>
+          <button class="side-item ${state.space==='iniciativas'?'active':''}" onclick="selectSpace('iniciativas')">
+            <span>💡</span><span class="s-name">Iniciativas</span><span class="side-count">${db.initiatives.length}</span>
+          </button>
+          <button class="side-item ${state.space==='institucional'?'active':''}" onclick="selectSpace('institucional')">
+            <span>🏛️</span><span class="s-name">Institucional</span>
+          </button>
+          <div class="side-divider"></div>
+          <div class="side-title" style="padding-top:2px;">Projetos Ativos</div>
           <div style="display:flex; flex-direction:column; gap:2px; overflow-y:auto;">
             ${projs.map(p => `
-              <button class="tree-proj-btn ${state.page==='projeto' && state.activeProjectId===p.id ? 'active' : ''}" onclick="go('projeto', ${p.id})">
+              <button class="side-item ${state.space==='projetos' && state.activeProjectId===p.id ? 'active' : ''}" style="padding:7px 10px; font-size:12.5px;" onclick="openProject(${p.id})">
                 <span class="proj-color-bar" style="background:${p.color};"></span>
-                <span class="t-name">${p.name}</span>
+                <span class="s-name">${p.name}</span>
               </button>
             `).join('')}
           </div>
-          ${state.role !== 'equipe' ? `<button class="btn btn-tonal btn-sm" style="margin-top:auto;" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
         `;
-      } else if (state.proto === 'notion') {
-        // PROTÓTIPO B (NOTION): ÁRVORE EDITORIAL COM PROJETOS ANINHADOS
-        rail.innerHTML = `
-          <button class="nav-item ${state.page==='meu-espaco'?'active':''}" onclick="go('meu-espaco')"><span>🏠</span><span>Meu Espaço</span><span class="nav-count">${openMine}</span></button>
-          <button class="nav-item ${state.page==='iniciativas'?'active':''}" onclick="go('iniciativas')"><span>💡</span><span>Iniciativas</span><span class="nav-count">${db.initiatives.length}</span></button>
-          <button class="nav-item ${state.page==='institucional'?'active':''}" onclick="go('institucional')"><span>🏛️</span><span>Institucional</span></button>
-          <div class="tree-section-lbl" style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="cursor:pointer;" onclick="go('projetos')">Projetos (${projs.length})</span>
-            ${state.role !== 'equipe' ? `<span style="cursor:pointer; font-size:14px;" onclick="openTapModal()" title="Novo TAP">＋</span>` : ''}
-          </div>
-          <div style="display:flex; flex-direction:column; gap:2px;">
-            ${projs.map(p => `
-              <button class="tree-proj-btn ${state.page==='projeto' && state.activeProjectId===p.id ? 'active' : ''}" onclick="go('projeto', ${p.id})">
-                <span>▸</span>
-                <span class="proj-color-bar" style="background:${p.color};"></span>
-                <span class="t-name">${p.name}</span>
-              </button>
-            `).join('')}
-          </div>
-          <div style="margin-top:auto; padding:12px 10px 2px; border-top:1px solid var(--outline); font-size:12px; color:var(--on-surface-variant);">
-            <strong style="display:block; color:var(--on-surface);">Matheus Fernandes</strong>${roleLbl}
-          </div>
-        `;
+
+        // BARRA HORIZONTAL COM AS ABAS DAQUELE ESPAÇO ESPECÍFICO
+        if (state.space === 'meu-espaco') {
+          hbar.innerHTML = `
+            <div class="horiz-tabs">
+              <button class="horiz-tab ${state.myTab==='tarefas'?'active':''}" onclick="state.myTab='tarefas'; renderWorkspace();">✅ Minhas Tarefas</button>
+              <button class="horiz-tab ${state.myTab==='drive'?'active':''}" onclick="state.myTab='drive'; renderWorkspace();">📂 Meu Drive</button>
+              <button class="horiz-tab ${state.myTab==='projetos'?'active':''}" onclick="state.myTab='projetos'; renderWorkspace();">📁 Meus Projetos</button>
+              ${state.role==='pmo' ? `<button class="horiz-tab ${state.myTab==='aprovacoes'?'active':''}" onclick="state.myTab='aprovacoes'; renderWorkspace();">📄 Aprovações TAP ${pendingTaps ? `<span class="pill warn">${pendingTaps}</span>` : ''}</button>` : ''}
+            </div>
+            ${state.role !== 'equipe' ? `<button class="btn btn-primary btn-sm" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
+          `;
+        } else if (state.space === 'projetos' && state.activeProjectId) {
+          const p = db.projects.find(x => x.id === state.activeProjectId);
+          hbar.innerHTML = `
+            <div class="horiz-tabs">
+              <button class="horiz-tab" onclick="selectSpace('projetos')">← Portfólio</button>
+              <button class="horiz-tab ${state.projectTab==='tarefas'?'active':''}" onclick="state.projectTab='tarefas'; renderWorkspace();">✅ Tarefas (${p ? p.tasks.length : 0})</button>
+              <button class="horiz-tab ${state.projectTab==='docs'?'active':''}" onclick="state.projectTab='docs'; renderWorkspace();">📂 Arquivos</button>
+              <button class="horiz-tab ${state.projectTab==='tap'?'active':''}" onclick="state.projectTab='tap'; renderWorkspace();">📄 TAP LIEA</button>
+            </div>
+            ${state.role !== 'equipe' && p && p.phase < 4 ? `<button class="btn btn-primary btn-sm" onclick="advancePhase(${p.id})">Avançar para ${PHASES[p.phase + 1]} →</button>` : ''}
+          `;
+        } else if (state.space === 'projetos') {
+          hbar.innerHTML = `
+            <div class="horiz-tabs">
+              <button class="horiz-tab active">📊 Tabela Geral</button>
+              <button class="horiz-tab" onclick="state.phaseFilter='0'; renderWorkspace();">📄 Em Iniciação</button>
+              <button class="horiz-tab" onclick="state.phaseFilter='2'; renderWorkspace();">⚙️ Em Execução</button>
+              <button class="horiz-tab" onclick="state.phaseFilter='all'; renderWorkspace();">Todos</button>
+            </div>
+            ${state.role !== 'equipe' ? `<button class="btn btn-primary btn-sm" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
+          `;
+        } else if (state.space === 'iniciativas') {
+          hbar.innerHTML = `
+            <div class="horiz-tabs">
+              <button class="horiz-tab ${state.initFilter==='all'?'active':''}" onclick="state.initFilter='all'; renderWorkspace();">💡 Todas</button>
+              <button class="horiz-tab ${state.initFilter==='triagem'?'active':''}" onclick="state.initFilter='triagem'; renderWorkspace();">🔍 Em Triagem</button>
+              <button class="horiz-tab ${state.initFilter==='tap'?'active':''}" onclick="state.initFilter='tap'; renderWorkspace();">🚀 Prontas p/ TAP</button>
+              <button class="horiz-tab ${state.initFilter==='rapida'?'active':''}" onclick="state.initFilter='rapida'; renderWorkspace();">⚡ Ações Rápidas</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('initModal')">＋ Nova Iniciativa</button>
+          `;
+        } else {
+          hbar.innerHTML = `
+            <div class="horiz-tabs">
+              <button class="horiz-tab ${state.instTab==='okrs'?'active':''}" onclick="state.instTab='okrs'; renderWorkspace();">🎯 OKRs</button>
+              <button class="horiz-tab ${state.instTab==='playbook'?'active':''}" onclick="state.instTab='playbook'; renderWorkspace();">📘 Playbook PMO</button>
+              <button class="horiz-tab ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderWorkspace();">🧠 Lições Aprendidas</button>
+            </div>
+          `;
+        }
       } else {
-        // PROTÓTIPO A (ATUAL M3)
-        rail.innerHTML = `
-          <button class="nav-item ${state.page==='meu-espaco'?'active':''}" onclick="go('meu-espaco')"><span>🏠</span><span>Meu Espaço</span><span class="nav-count">${openMine}</span></button>
-          <button class="nav-item ${activeKey==='projetos'?'active':''}" onclick="go('projetos')"><span>📁</span><span>Projetos</span><span class="nav-count">${projs.length}</span></button>
-          <button class="nav-item ${state.page==='iniciativas'?'active':''}" onclick="go('iniciativas')"><span>💡</span><span>Iniciativas</span><span class="nav-count">${db.initiatives.length}</span></button>
-          <button class="nav-item ${state.page==='institucional'?'active':''}" onclick="go('institucional')"><span>🏛️</span><span>Institucional</span></button>
-          <div style="margin-top:auto; padding:14px 12px 4px; border-top:1px solid var(--outline); font-size:12px; color:var(--on-surface-variant);">
-            <strong style="display:block; color:var(--on-surface); font-size:13px;">Matheus Fernandes</strong>${roleLbl}
-          </div>
-        `;
+        // =====================================================================
+        // PROTÓTIPO 2: BARRA CURTA ESCOLHE O ESPAÇO -> 2ª BARRA MUDA TUDO!
+        // =====================================================================
+        if (state.space === 'meu-espaco') {
+          side.innerHTML = `
+            <div class="side-title">Meu Espaço</div>
+            <button class="side-item ${state.myTab==='tarefas'?'active':''}" onclick="state.myTab='tarefas'; renderWorkspace();">
+              <span>✅</span><span class="s-name">Minhas Tarefas</span><span class="side-count">${openMine}</span>
+            </button>
+            <button class="side-item ${state.myTab==='drive'?'active':''}" onclick="state.myTab='drive'; renderWorkspace();">
+              <span>📂</span><span class="s-name">Meu Drive</span>
+            </button>
+            <button class="side-item ${state.myTab==='projetos'?'active':''}" onclick="state.myTab='projetos'; renderWorkspace();">
+              <span>📁</span><span class="s-name">Meus Projetos</span><span class="side-count">${projs.length}</span>
+            </button>
+            ${state.role==='pmo' ? `
+              <button class="side-item ${state.myTab==='aprovacoes'?'active':''}" onclick="state.myTab='aprovacoes'; renderWorkspace();">
+                <span>📄</span><span class="s-name">Aprovações TAP</span><span class="side-count">${pendingTaps}</span>
+              </button>
+            ` : ''}
+          `;
+        } else if (state.space === 'projetos') {
+          side.innerHTML = `
+            <div class="side-title">Projetos</div>
+            <button class="side-item ${!state.activeProjectId?'active':''}" onclick="selectSpace('projetos')">
+              <span>📊</span><span class="s-name">Todos os Projetos</span><span class="side-count">${projs.length}</span>
+            </button>
+            <div class="side-divider"></div>
+            <div class="side-title" style="padding-top:2px;">Projetos Ativos</div>
+            <div style="display:flex; flex-direction:column; gap:2px; overflow-y:auto;">
+              ${projs.map(p => `
+                <button class="side-item ${state.activeProjectId===p.id ? 'active' : ''}" style="padding:7px 10px; font-size:12.5px;" onclick="openProject(${p.id})">
+                  <span class="proj-color-bar" style="background:${p.color};"></span>
+                  <span class="s-name">${p.name}</span>
+                </button>
+              `).join('')}
+            </div>
+            ${state.role !== 'equipe' ? `<button class="btn btn-tonal btn-sm" style="margin-top:auto;" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
+          `;
+        } else if (state.space === 'iniciativas') {
+          side.innerHTML = `
+            <div class="side-title">Iniciativas</div>
+            <button class="side-item ${state.initFilter==='all'?'active':''}" onclick="state.initFilter='all'; renderWorkspace();"><span>💡</span><span class="s-name">Todas</span><span class="side-count">${db.initiatives.length}</span></button>
+            <button class="side-item ${state.initFilter==='triagem'?'active':''}" onclick="state.initFilter='triagem'; renderWorkspace();"><span>🔍</span><span class="s-name">Em Triagem</span></button>
+            <button class="side-item ${state.initFilter==='tap'?'active':''}" onclick="state.initFilter='tap'; renderWorkspace();"><span>🚀</span><span class="s-name">Prontas p/ TAP</span></button>
+            <button class="side-item ${state.initFilter==='rapida'?'active':''}" onclick="state.initFilter='rapida'; renderWorkspace();"><span>⚡</span><span class="s-name">Ações Rápidas</span></button>
+            <button class="btn btn-tonal btn-sm" style="margin-top:auto;" onclick="openModal('initModal')">＋ Nova Iniciativa</button>
+          `;
+        } else {
+          side.innerHTML = `
+            <div class="side-title">Institucional</div>
+            <button class="side-item ${state.instTab==='okrs'?'active':''}" onclick="state.instTab='okrs'; renderWorkspace();"><span>🎯</span><span class="s-name">OKRs</span></button>
+            <button class="side-item ${state.instTab==='playbook'?'active':''}" onclick="state.instTab='playbook'; renderWorkspace();"><span>📘</span><span class="s-name">Playbook PMO</span></button>
+            <button class="side-item ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderWorkspace();"><span>🧠</span><span class="s-name">Lições Aprendidas</span></button>
+          `;
+        }
       }
     }
 
@@ -1308,176 +1224,162 @@
     // WORKSPACE VIEWS
     // =========================================================================
     function renderWorkspace() {
-      renderNav();
-      if (state.page === 'meu-espaco') renderMeuEspaco();
-      else if (state.page === 'projetos') renderProjetos();
-      else if (state.page === 'projeto') renderProjetoDetalhe();
-      else if (state.page === 'iniciativas') renderIniciativas();
-      else if (state.page === 'institucional') renderInstitucional();
+      renderNavigation();
+      if (state.space === 'meu-espaco') renderMeuEspaco();
+      else if (state.space === 'projetos' && state.activeProjectId) renderProjetoDetalhe();
+      else if (state.space === 'projetos') renderProjetosTabela();
+      else if (state.space === 'iniciativas') renderIniciativas();
+      else renderInstitucional();
     }
 
     function renderMeuEspaco() {
-      const grouped = db.projects
-        .map(p => ({ project: p, tasks: p.tasks.filter(t => t.owner === 'Matheus Fernandes') }))
-        .filter(g => g.tasks.length > 0);
-      const pendingTaps = db.projects.filter(p => !p.tapApproved);
-      const projs = visibleProjects();
+      const box = document.getElementById('workspaceContent');
 
-      const execBanner = state.proto === 'exec' ? `
-        <div class="exec-tiles">
-          <button class="exec-tile" style="background:#0284c7;" onclick="go('projetos')">
-            <span class="exec-tile-num">${projs.length}</span><span class="exec-tile-lbl">Projetos Ativos</span>
-          </button>
-          <button class="exec-tile" style="background:#16a34a;" onclick="state.healthFilter='ok'; go('projetos')">
-            <span class="exec-tile-num">${projs.filter(p=>p.health==='ok').length}</span><span class="exec-tile-lbl">No Prazo</span>
-          </button>
-          <button class="exec-tile" style="background:#d97706;" onclick="state.healthFilter='warn'; go('projetos')">
-            <span class="exec-tile-num">${projs.filter(p=>p.health==='warn').length}</span><span class="exec-tile-lbl">Em Atenção</span>
-          </button>
-          <button class="exec-tile" style="background:#dc2626;" onclick="state.healthFilter='danger'; go('projetos')">
-            <span class="exec-tile-num">${projs.filter(p=>p.health==='danger').length}</span><span class="exec-tile-lbl">Atrasados</span>
-          </button>
-        </div>
-      ` : '';
+      if (state.myTab === 'tarefas') {
+        const grouped = db.projects
+          .map(p => ({ project: p, tasks: p.tasks.filter(t => t.owner === 'Matheus Fernandes') }))
+          .filter(g => g.tasks.length > 0);
 
-      document.getElementById('workspaceContent').innerHTML = `
-        <div class="page-head">
-          <h1 class="page-title">Meu Espaço</h1>
-          ${state.role !== 'equipe'
-            ? `<button class="btn btn-primary" onclick="openTapModal()">＋ Novo Projeto</button>`
-            : `<button class="btn btn-tonal" onclick="openModal('initModal')">＋ Nova Iniciativa</button>`}
-        </div>
-
-        ${execBanner}
-
-        <div class="grid-2">
-          <div>
-            ${grouped.map(g => `
-              <div class="proj-group">
-                <div class="proj-group-head" onclick="go('projeto', ${g.project.id})">
-                  <div class="proj-group-title">
-                    <span class="proj-color-bar" style="background:${g.project.color};"></span>
-                    <span>${g.project.name}</span>
-                    <span class="pill">${PHASES[g.project.phase]}</span>
-                  </div>
-                  <span style="font-size:12px; color:var(--primary); font-weight:700;">Abrir →</span>
+        box.innerHTML = `
+          <div class="page-head">
+            <h1 class="page-title">Minhas Tarefas</h1>
+          </div>
+          ${grouped.map(g => `
+            <div class="proj-group">
+              <div class="proj-group-head" onclick="openProject(${g.project.id})">
+                <div class="proj-group-title">
+                  <span class="proj-color-bar" style="background:${g.project.color};"></span>
+                  <span>${g.project.name}</span>
+                  <span class="pill">${PHASES[g.project.phase]}</span>
                 </div>
-                <div>
-                  ${g.tasks.map(t => `
-                    <div class="task-row ${t.status === 'done' ? 'is-done' : ''}" onclick="openTaskDetail(${g.project.id}, ${t.id})">
-                      <input type="checkbox" class="task-chk" ${t.status === 'done' ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleTaskDone(${g.project.id}, ${t.id})">
-                      <div style="flex:1; min-width:0;">
-                        <div class="task-row-title">${t.title}</div>
-                        <div class="task-row-meta">
-                          <span>Prazo ${t.due}</span>
-                          ${t.files && t.files.length ? `<span>· 📎 ${t.files.length}</span>` : ''}
-                          ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : ''}
-                        </div>
+                <span style="font-size:12px; color:var(--primary); font-weight:700;">Abrir projeto →</span>
+              </div>
+              <div>
+                ${g.tasks.map(t => `
+                  <div class="task-row ${t.status === 'done' ? 'is-done' : ''}" onclick="openTaskDetail(${g.project.id}, ${t.id})">
+                    <input type="checkbox" class="task-chk" ${t.status === 'done' ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleTaskDone(${g.project.id}, ${t.id})">
+                    <div style="flex:1; min-width:0;">
+                      <div class="task-row-title">${t.title}</div>
+                      <div class="task-row-meta">
+                        <span>Prazo ${t.due}</span>
+                        ${t.files && t.files.length ? `<span>· 📎 ${t.files.length}</span>` : ''}
+                        ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : ''}
                       </div>
-                      <span class="pill">${TASK_COLS.find(c => c.k === t.status).lbl}</span>
                     </div>
-                  `).join('')}
+                    <span class="pill">${TASK_COLS.find(c => c.k === t.status).lbl}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        `;
+      } else if (state.myTab === 'drive') {
+        // MEU DRIVE: ARQUIVOS E PASTAS DOS SEUS PROJETOS E TAREFAS
+        const myItems = [];
+        db.projects.forEach(p => {
+          p.tasks.filter(t => t.owner === 'Matheus Fernandes').forEach(t => {
+            (t.files || []).forEach(f => myItems.push({ label: f.label, path: f.path || [], proj: p, task: t.title }));
+          });
+        });
+        box.innerHTML = `
+          <div class="page-head"><h1 class="page-title">Meu Drive</h1></div>
+          <div class="drive-grid">
+            ${visibleProjects().slice(0, 4).map(p => `
+              <div class="drive-folder" onclick="openProject(${p.id}, 'docs')">
+                <span style="font-size:20px;">📁</span>
+                <div style="min-width:0;">
+                  <div style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.name}</div>
+                  <div style="font-size:11.5px; color:var(--on-surface-variant);">${p.code}</div>
                 </div>
               </div>
             `).join('')}
           </div>
-
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            ${state.role === 'pmo' && pendingTaps.length ? `
-              <div class="surface-card">
-                <div class="section-head">
-                  <div class="section-title">TAPs Pendentes</div>
-                  <span class="pill warn">${pendingTaps.length}</span>
-                </div>
-                ${pendingTaps.map(p => `
-                  <div style="padding:12px 0; border-top:1px solid var(--outline);">
-                    <div style="font-weight:700; font-size:13.5px; margin-bottom:4px;">${p.name}</div>
-                    <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:10px;">${p.code} · ${p.gp}</div>
-                    <div style="display:flex; gap:8px;">
-                      <button class="btn btn-primary btn-sm" onclick="approveTap(${p.id})">Aprovar TAP</button>
-                      <button class="btn btn-text btn-sm" onclick="go('projeto', ${p.id}, 'tap')">Ver TAP</button>
-                    </div>
+          <div class="table-card">
+            ${myItems.map(it => `
+              <div class="drive-file-row" onclick="openProject(${it.proj.id}, 'docs', ${JSON.stringify(it.path).replace(/"/g, '&quot;')})">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="proj-color-bar" style="background:${it.proj.color};"></span>
+                  <div>
+                    <strong style="font-size:13px;">${it.label}</strong>
+                    <div style="font-size:11.5px; color:var(--on-surface-variant);">${it.proj.name} · ${it.task}</div>
                   </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            <div class="surface-card">
-              <div class="section-head">
-                <div class="section-title">Meus Projetos</div>
-                <button class="btn btn-text btn-sm" onclick="go('projetos')">Todos</button>
-              </div>
-              ${projs.slice(0, 4).map(p => `
-                <div onclick="go('projeto', ${p.id})" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--outline); cursor:pointer;">
-                  <div style="display:flex; align-items:center; gap:9px;">
-                    <span class="proj-color-bar" style="background:${p.color};"></span>
-                    <div>
-                      <div style="font-size:13.5px; font-weight:600;">${p.name}</div>
-                      <div style="font-size:12px; color:var(--on-surface-variant);">${PHASES[p.phase]}</div>
-                    </div>
-                  </div>
-                  ${healthDot(p.health)}
                 </div>
-              `).join('')}
-            </div>
+                <span style="font-size:12px; color:var(--primary); font-weight:700;">Abrir →</span>
+              </div>
+            `).join('')}
           </div>
-        </div>
-      `;
+        `;
+      } else if (state.myTab === 'projetos') {
+        const mine = db.projects.filter(p => p.gp === 'Matheus Fernandes' || p.tasks.some(t => t.owner === 'Matheus Fernandes'));
+        box.innerHTML = `
+          <div class="page-head"><h1 class="page-title">Meus Projetos</h1></div>
+          <div class="table-card">
+            <table>
+              <thead><tr><th>Projeto</th><th>Fase</th><th>Saúde</th><th>Entrega</th></tr></thead>
+              <tbody>
+                ${mine.map(p => `
+                  <tr class="row-click" onclick="openProject(${p.id})">
+                    <td><div style="display:flex; align-items:center; gap:9px;"><span class="proj-color-bar" style="background:${p.color};"></span><strong>${p.name}</strong></div></td>
+                    <td>${renderMiniPhase(p.phase)}</td>
+                    <td>${healthDot(p.health)}</td>
+                    <td style="color:var(--on-surface-variant);">${p.deadline}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const pending = db.projects.filter(p => !p.tapApproved);
+        box.innerHTML = `
+          <div class="page-head"><h1 class="page-title">Aprovações de TAP</h1></div>
+          ${pending.length ? pending.map(p => `
+            <div class="surface-card" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:700; font-size:15px;">${p.code} — ${p.name}</div>
+                <div style="font-size:12.5px; color:var(--on-surface-variant); margin-top:3px;">Responsável: ${p.gp} · Orçamento: ${p.tap.orcamento}</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-text btn-sm" onclick="openProject(${p.id}, 'tap')">Ver TAP</button>
+                <button class="btn btn-primary btn-sm" onclick="approveTap(${p.id})">Aprovar TAP</button>
+              </div>
+            </div>
+          `).join('') : '<div class="surface-card" style="color:var(--on-surface-variant);">Nenhum TAP pendente.</div>'}
+        `;
+      }
     }
 
-    function renderProjetos() {
+    function renderProjetosTabela() {
       const list = visibleProjects();
       const filtered = list.filter(p => {
         const okQ = !state.search || (p.name + ' ' + p.code + ' ' + p.gp).toLowerCase().includes(state.search.toLowerCase());
         const okPh = state.phaseFilter === 'all' || String(p.phase) === state.phaseFilter;
-        const okH = state.healthFilter === 'all' || p.health === state.healthFilter;
-        return okQ && okPh && okH;
+        return okQ && okPh;
       });
-
-      const topSummary = state.proto === 'exec' ? `
-        <div class="exec-tiles">
-          <button class="exec-tile" style="background:#0284c7;" onclick="state.healthFilter='all'; renderProjetos();">
-            <span class="exec-tile-num">${list.length}</span><span class="exec-tile-lbl">Todos</span>
-          </button>
-          <button class="exec-tile" style="background:#16a34a;" onclick="state.healthFilter='ok'; renderProjetos();">
-            <span class="exec-tile-num">${list.filter(p=>p.health==='ok').length}</span><span class="exec-tile-lbl">No Prazo</span>
-          </button>
-          <button class="exec-tile" style="background:#d97706;" onclick="state.healthFilter='warn'; renderProjetos();">
-            <span class="exec-tile-num">${list.filter(p=>p.health==='warn').length}</span><span class="exec-tile-lbl">Em Atenção</span>
-          </button>
-          <button class="exec-tile" style="background:#dc2626;" onclick="state.healthFilter='danger'; renderProjetos();">
-            <span class="exec-tile-num">${list.filter(p=>p.health==='danger').length}</span><span class="exec-tile-lbl">Atrasados</span>
-          </button>
+      document.getElementById('workspaceContent').innerHTML = `
+        <div class="page-head">
+          <h1 class="page-title">Projetos</h1>
+          ${state.proto === 2 && state.role !== 'equipe' ? `<button class="btn btn-primary" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
         </div>
-      ` : `
         <div class="metric-strip">
           <div><span class="metric-val">${list.length}</span><span class="metric-lbl">Total</span></div>
           <div><span class="metric-val" style="color:var(--ok);">${list.filter(p=>p.health==='ok').length}</span><span class="metric-lbl">No prazo</span></div>
           <div><span class="metric-val" style="color:var(--warn);">${list.filter(p=>p.health==='warn').length}</span><span class="metric-lbl">Atenção</span></div>
           <div><span class="metric-val" style="color:var(--error);">${list.filter(p=>p.health==='danger').length}</span><span class="metric-lbl">Atrasados</span></div>
         </div>
-      `;
-
-      document.getElementById('workspaceContent').innerHTML = `
-        <div class="page-head">
-          <h1 class="page-title">Projetos</h1>
-          ${state.role !== 'equipe' ? `<button class="btn btn-primary" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
-        </div>
-        ${topSummary}
         <div class="toolbar">
-          <input class="input search-input" placeholder="Buscar projeto..." value="${state.search}" oninput="state.search=this.value; renderProjetos();">
-          <select class="select" onchange="state.phaseFilter=this.value; renderProjetos();">
+          <input class="input search-input" placeholder="Buscar projeto..." value="${state.search}" oninput="state.search=this.value; renderProjetosTabela();">
+          <select class="select" onchange="state.phaseFilter=this.value; renderProjetosTabela();">
             <option value="all" ${state.phaseFilter==='all'?'selected':''}>Todas as fases</option>
             ${PHASES.map((ph, i) => `<option value="${i}" ${state.phaseFilter===String(i)?'selected':''}>${ph}</option>`).join('')}
           </select>
-          ${state.healthFilter !== 'all' ? `<button class="btn btn-text btn-sm" onclick="state.healthFilter='all'; renderProjetos();">Limpar filtro ✕</button>` : ''}
         </div>
         <div class="table-card">
           <table>
             <thead><tr><th>Projeto</th><th>Responsável</th><th>Fase</th><th>Saúde</th><th>Entrega</th></tr></thead>
             <tbody>
-              ${filtered.length ? filtered.map(p => `
-                <tr class="row-click" onclick="go('projeto', ${p.id})">
+              ${filtered.map(p => `
+                <tr class="row-click" onclick="openProject(${p.id})">
                   <td>
                     <div style="display:flex; align-items:center; gap:9px;">
                       <span class="proj-color-bar" style="background:${p.color};"></span>
@@ -1492,17 +1394,16 @@
                   <td>${healthDot(p.health)}</td>
                   <td style="color:var(--on-surface-variant); white-space:nowrap;">${p.deadline}</td>
                 </tr>
-              `).join('') : `<tr><td colspan="5" style="text-align:center; padding:30px; color:var(--on-surface-variant);">Nenhum projeto encontrado.</td></tr>`}
+              `).join('')}
             </tbody>
           </table>
         </div>
       `;
     }
 
-    // PROJETO DETALHE (COM TAP OFICIAL LIEA + KANBAN REVERSÍVEL + DRIVE)
     function renderProjetoDetalhe() {
       const p = db.projects.find(x => x.id === state.activeProjectId);
-      if (!p) { go('projetos'); return; }
+      if (!p) { selectSpace('projetos'); return; }
       const canManage = state.role !== 'equipe';
 
       let tabBody = '';
@@ -1515,9 +1416,8 @@
           <div class="kanban">
             ${TASK_COLS.map((c, colIdx) => {
               const items = p.tasks.filter(t => t.status === c.k);
-              const headStyle = state.proto === 'exec' ? `style="background:${c.colColor};"` : '';
               return `<div class="k-col">
-                <div class="k-head" ${headStyle}><span>${c.lbl}</span><span>${items.length}</span></div>
+                <div class="k-head"><span>${c.lbl}</span><span>${items.length}</span></div>
                 ${items.length ? items.map(t => `
                   <div class="k-card ${t.paused ? 'is-paused' : ''}" onclick="openTaskDetail(${p.id}, ${t.id})">
                     <div class="k-title">${t.title}</div>
@@ -1545,53 +1445,38 @@
         const tp = p.tap;
         tabBody = `
           <div style="max-width:860px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-              <div>
-                <div style="font-size:12px; font-weight:700; color:var(--on-surface-variant);">TERMO DE ABERTURA DO PROJETO · IEA / LIEA</div>
-                <div style="font-size:17px; font-weight:800;">${p.code} — ${p.name}</div>
-              </div>
-              <span class="pill ${p.tapApproved ? 'ok' : 'warn'}">${p.tapApproved ? 'TAP Aprovado' : 'Aguardando Aprovação'}</span>
-            </div>
-
             <details class="tap-section" open>
-              <summary><span>1. Identificação e Contexto</span><span style="color:var(--on-surface-variant);">▾</span></summary>
+              <summary><span>1. Identificação e Contexto</span><span>▾</span></summary>
               <div class="tap-section-body tap-kv-grid">
                 <div><div class="tap-kv-lbl">Instituição Executora</div>${tp.executora}</div>
                 <div><div class="tap-kv-lbl">Patrocinador</div>${tp.patrocinador}</div>
                 <div><div class="tap-kv-lbl">Gestão Geral / PMO</div>${tp.gestaoGeral} · ${tp.pmo}</div>
-                <div><div class="tap-kv-lbl">Coordenação Científica / Técnica</div>${tp.coordTecnica}</div>
                 <div><div class="tap-kv-lbl">Municípios Previstos</div>${tp.municipios}</div>
-                <div><div class="tap-kv-lbl">Período e Duração</div>${tp.periodo} (${tp.duracao})</div>
+                <div><div class="tap-kv-lbl">Período</div>${tp.periodo} (${tp.duracao})</div>
                 <div><div class="tap-kv-lbl">Orçamento Estimado</div><strong>${tp.orcamento}</strong></div>
               </div>
             </details>
-
             <details class="tap-section" open>
-              <summary><span>2–4. Justificativa, Objetivos e Escopo</span><span style="color:var(--on-surface-variant);">▾</span></summary>
-              <div class="tap-section-body" style="display:grid; gap:14px;">
+              <summary><span>2–4. Justificativa, Objetivo e Escopo</span><span>▾</span></summary>
+              <div class="tap-section-body" style="display:grid; gap:12px;">
                 <div><div class="tap-kv-lbl">Justificativa</div>${tp.justificativa}</div>
                 <div><div class="tap-kv-lbl">Objetivo Geral</div>${tp.objetivoGeral}</div>
                 <div class="tap-kv-grid">
-                  <div><div class="tap-kv-lbl">4.1 Escopo Incluído</div>${tp.escopoIncluido}</div>
+                  <div><div class="tap-kv-lbl">4.1 Incluído</div>${tp.escopoIncluido}</div>
                   <div><div class="tap-kv-lbl">4.2 Fora do Escopo</div>${tp.escopoExcluido}</div>
                 </div>
               </div>
             </details>
-
             <details class="tap-section">
-              <summary><span>6–10. Metodologia Híbrida (PMBOK), Critérios de Aceite e Riscos</span><span style="color:var(--on-surface-variant);">▾</span></summary>
-              <div class="tap-section-body" style="display:grid; gap:14px;">
-                <div><div class="tap-kv-lbl">Metodologia de Gestão</div>${tp.metodologia}</div>
-                <div><div class="tap-kv-lbl">Critérios Preliminares de Aceite</div>${tp.criteriosAceite}</div>
-                <div>
-                  <div class="tap-kv-lbl">11. Riscos e Respostas Iniciais</div>
-                  ${tp.riscos.map(x => `<div style="margin-top:6px;">• <strong>${x.r}:</strong> ${x.m}</div>`).join('')}
-                </div>
+              <summary><span>6–11. Metodologia PMBOK, Aceite e Riscos</span><span>▾</span></summary>
+              <div class="tap-section-body" style="display:grid; gap:12px;">
+                <div><div class="tap-kv-lbl">Metodologia</div>${tp.metodologia}</div>
+                <div><div class="tap-kv-lbl">Critérios de Aceite</div>${tp.criteriosAceite}</div>
+                <div><div class="tap-kv-lbl">Riscos Iniciais</div>${tp.riscos.map(x => `<div style="margin-top:4px;">• <strong>${x.r}:</strong> ${x.m}</div>`).join('')}</div>
               </div>
             </details>
-
             <details class="tap-section" open>
-              <summary><span>13. Aprovação do TAP</span><span style="color:var(--on-surface-variant);">▾</span></summary>
+              <summary><span>13. Aprovação do TAP</span><span>▾</span></summary>
               <div class="tap-section-body" style="padding:0;">
                 <table>
                   <thead><tr><th>Papel</th><th>Responsável</th><th>Status</th></tr></thead>
@@ -1600,13 +1485,7 @@
                       <tr>
                         <td><strong>${a.papel}</strong></td>
                         <td>${a.nome}</td>
-                        <td>
-                          ${a.ok
-                            ? '<span class="pill ok">✓ Assinado</span>'
-                            : (state.role === 'pmo'
-                              ? `<button class="btn btn-tonal btn-sm" onclick="signTapRole(${p.id}, ${idx})">Assinar</button>`
-                              : '<span class="pill warn">Pendente</span>')}
-                        </td>
+                        <td>${a.ok ? '<span class="pill ok">✓ Assinado</span>' : (state.role==='pmo' ? `<button class="btn btn-tonal btn-sm" onclick="signTapRole(${p.id}, ${idx})">Assinar</button>` : '<span class="pill warn">Pendente</span>')}</td>
                       </tr>
                     `).join('')}
                   </tbody>
@@ -1619,23 +1498,25 @@
         tabBody = renderProjectDrive(p);
       }
 
+      // No Protótipo 1, as abas do projeto já estão na barra horizontal superior; no Protótipo 2, aparecem aqui dentro!
+      const inlineTabs = state.proto === 2 ? `
+        <div class="clean-tabs">
+          <button class="clean-tab ${state.projectTab==='tarefas'?'active':''}" onclick="state.projectTab='tarefas'; renderWorkspace();">Tarefas (${p.tasks.length})</button>
+          <button class="clean-tab ${state.projectTab==='docs'?'active':''}" onclick="state.projectTab='docs'; renderWorkspace();">Arquivos</button>
+          <button class="clean-tab ${state.projectTab==='tap'?'active':''}" onclick="state.projectTab='tap'; renderWorkspace();">TAP LIEA</button>
+        </div>
+      ` : '<div style="height:18px;"></div>';
+
       document.getElementById('workspaceContent').innerHTML = `
         <div class="page-head" style="margin-bottom:14px;">
-          <div>
-            <button class="btn btn-text btn-sm" style="margin-bottom:6px;" onclick="go('projetos')">← Projetos</button>
-            <div style="display:flex; align-items:center; gap:9px;">
-              <span class="proj-color-bar" style="background:${p.color}; width:12px; height:12px;"></span>
-              <h1 class="page-title">${p.name}</h1>
-            </div>
+          <div style="display:flex; align-items:center; gap:9px;">
+            <span class="proj-color-bar" style="background:${p.color}; width:12px; height:12px;"></span>
+            <h1 class="page-title">${p.name}</h1>
           </div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            ${!p.tapApproved && state.role === 'pmo'
-              ? `<button class="btn btn-primary" onclick="approveTap(${p.id})">Aprovar TAP</button>`
-              : (canManage && p.phase < 4 ? `<button class="btn btn-primary" onclick="advancePhase(${p.id})">Avançar para ${PHASES[p.phase + 1]} →</button>` : '')}
-          </div>
+          ${state.proto === 2 && canManage && p.phase < 4 ? `<button class="btn btn-primary btn-sm" onclick="advancePhase(${p.id})">Avançar para ${PHASES[p.phase + 1]} →</button>` : ''}
         </div>
 
-        <div class="surface-card" style="padding:15px 18px;">
+        <div class="surface-card" style="padding:14px 18px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             ${healthDot(p.health)}
             <span style="font-size:12px; color:var(--on-surface-variant);">${p.code} · Entrega ${p.deadline}</span>
@@ -1650,24 +1531,16 @@
           </div>
         </div>
 
-        <div class="clean-tabs">
-          <button class="clean-tab ${state.projectTab==='tarefas'?'active':''}" onclick="state.projectTab='tarefas'; renderProjetoDetalhe();">Tarefas (${p.tasks.length})</button>
-          <button class="clean-tab ${state.projectTab==='docs'?'active':''}" onclick="state.projectTab='docs'; renderProjetoDetalhe();">Documentação</button>
-          <button class="clean-tab ${state.projectTab==='tap'?'active':''}" onclick="state.projectTab='tap'; renderProjetoDetalhe();">TAP LIEA</button>
-        </div>
-
+        ${inlineTabs}
         ${tabBody}
       `;
     }
 
     function signTapRole(pid, idx) {
-      const p = db.projects.find(x => x.id === pid);
-      if (!p) return;
-      p.tap.aprovacoes[idx].ok = true;
-      p.tap.aprovacoes[idx].nome = 'Matheus Fernandes';
+      const p = db.projects.find(x => x.id === pid); if (!p) return;
+      p.tap.aprovacoes[idx].ok = true; p.tap.aprovacoes[idx].nome = 'Matheus Fernandes';
       if (p.tap.aprovacoes.every(a => a.ok)) { p.tapApproved = true; if (p.phase === 0) p.phase = 1; }
-      renderProjetoDetalhe();
-      notify('Aprovação registrada no TAP');
+      renderWorkspace(); notify('Aprovação registrada');
     }
 
     // CARD DA TAREFA
@@ -1675,10 +1548,9 @@
       const p = db.projects.find(x => x.id === pid);
       const t = p && p.tasks.find(x => x.id === tid);
       if (!t) return;
-
       document.getElementById('taskDetailBody').innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span onclick="closeModal('taskDetailModal'); go('projeto', ${p.id});" style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--primary); cursor:pointer;">
+          <span onclick="closeModal('taskDetailModal'); openProject(${p.id});" style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--primary); cursor:pointer;">
             <span class="proj-color-bar" style="background:${p.color};"></span>${p.code} · ${p.name}
           </span>
           <button class="btn btn-text btn-sm" onclick="closeModal('taskDetailModal')">✕</button>
@@ -1710,7 +1582,7 @@
           </div>
           <div>
             ${(t.files && t.files.length) ? t.files.map(f => `
-              <span class="task-file-chip" onclick="closeModal('taskDetailModal'); go('projeto', ${p.id}, 'docs', ${JSON.stringify(f.path || []).replace(/"/g, '&quot;')});">${f.label}</span>
+              <span class="task-file-chip" onclick="closeModal('taskDetailModal'); openProject(${p.id}, 'docs', ${JSON.stringify(f.path || []).replace(/"/g, '&quot;')});">${f.label}</span>
             `).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum anexo.</span>'}
           </div>
         </div>
@@ -1718,50 +1590,13 @@
       openModal('taskDetailModal');
     }
 
-    function addTaskFileLink(pid, tid) {
-      const p = db.projects.find(x => x.id === pid);
-      const t = p && p.tasks.find(x => x.id === tid);
-      if (!t) return;
-      t.files = t.files || [];
-      t.files.push({ label: '📄 Anexo_Novo.pdf', path: ['02. Planejamento e Orçamento'] });
-      openTaskDetail(pid, tid);
-      renderWorkspace();
-    }
-    function toggleTaskDone(pid, tid) {
-      const p = db.projects.find(x => x.id === pid);
-      const t = p && p.tasks.find(x => x.id === tid);
-      if (!t) return;
-      t.status = t.status === 'done' ? 'doing' : 'done';
-      if (t.status === 'done') t.paused = false;
-      renderWorkspace();
-    }
-    function setTaskStatus(pid, tid, s) {
-      const p = db.projects.find(x => x.id === pid);
-      const t = p && p.tasks.find(x => x.id === tid);
-      if (!t) return;
-      t.status = s; if (s === 'done') t.paused = false;
-      renderWorkspace();
-    }
-    function stepTaskStatus(pid, tid, delta) {
-      const p = db.projects.find(x => x.id === pid);
-      const t = p && p.tasks.find(x => x.id === tid);
-      if (!t) return;
-      const idx = TASK_COLS.findIndex(c => c.k === t.status) + delta;
-      if (idx < 0 || idx >= TASK_COLS.length) return;
-      t.status = TASK_COLS[idx].k;
-      if (t.status === 'done') t.paused = false;
-      renderProjetoDetalhe();
-    }
-    function toggleTaskPause(pid, tid, reopen = false) {
-      const p = db.projects.find(x => x.id === pid);
-      const t = p && p.tasks.find(x => x.id === tid);
-      if (!t) return;
-      t.paused = !t.paused;
-      renderWorkspace();
-      if (reopen) openTaskDetail(pid, tid);
-    }
+    function addTaskFileLink(pid, tid) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.files.push({ label: '📄 Anexo_Novo.pdf', path: ['02. Planejamento e Orçamento'] }); openTaskDetail(pid, tid); renderWorkspace(); }
+    function toggleTaskDone(pid, tid) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.status = t.status==='done'?'doing':'done'; if (t.status==='done') t.paused=false; renderWorkspace(); }
+    function setTaskStatus(pid, tid, s) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.status = s; if (s==='done') t.paused=false; renderWorkspace(); }
+    function stepTaskStatus(pid, tid, d) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); const i = TASK_COLS.findIndex(c=>c.k===t.status)+d; if (i<0||i>=TASK_COLS.length) return; t.status = TASK_COLS[i].k; if (t.status==='done') t.paused=false; renderWorkspace(); }
+    function toggleTaskPause(pid, tid, reopen=false) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.paused=!t.paused; renderWorkspace(); if (reopen) openTaskDetail(pid, tid); }
 
-    // DRIVE NAVEGÁVEL
+    // DRIVE
     function getCurrentDriveNode(project) {
       let node = project.drive;
       for (const name of state.drivePath) {
@@ -1774,80 +1609,59 @@
     function renderProjectDrive(p) {
       const node = getCurrentDriveNode(p);
       const crumbs = [
-        `<button class="crumb-btn ${state.drivePath.length === 0 ? 'current' : ''}" onclick="state.drivePath=[]; renderProjetoDetalhe();">📁 Drive</button>`,
-        ...state.drivePath.map((seg, i) => `
-          <span style="color:var(--on-surface-variant);">/</span>
-          <button class="crumb-btn ${i === state.drivePath.length - 1 ? 'current' : ''}" onclick="state.drivePath=state.drivePath.slice(0, ${i + 1}); renderProjetoDetalhe();">${seg}</button>
-        `)
+        `<button class="crumb-btn ${state.drivePath.length===0?'current':''}" onclick="state.drivePath=[]; renderWorkspace();">📁 Drive</button>`,
+        ...state.drivePath.map((seg, i) => `<span>/</span><button class="crumb-btn ${i===state.drivePath.length-1?'current':''}" onclick="state.drivePath=state.drivePath.slice(0,${i+1}); renderWorkspace();">${seg}</button>`)
       ].join('');
       return `
         <div class="drive-bar">
           <div class="breadcrumbs">${crumbs}</div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-text btn-sm" onclick="driveNewFolder(${p.id})">＋ Nova Pasta</button>
-            <button class="btn btn-tonal btn-sm" onclick="driveUploadFile(${p.id})">⬆️ Enviar Arquivo</button>
+            <button class="btn btn-tonal btn-sm" onclick="driveUploadFile(${p.id})">⬆️ Enviar</button>
           </div>
         </div>
-        ${(node.folders && node.folders.length) ? `
-          <div class="drive-grid">
-            ${node.folders.map(fl => `
-              <div class="drive-folder" onclick="state.drivePath.push('${fl.name.replace(/'/g, "\\'")}'); renderProjetoDetalhe();">
-                <span style="font-size:20px;">📁</span>
-                <div style="min-width:0;">
-                  <div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${fl.name}</div>
-                  <div style="font-size:11.5px; color:var(--on-surface-variant);">${(fl.folders ? fl.folders.length : 0) + (fl.files ? fl.files.length : 0)} itens</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
+        ${(node.folders && node.folders.length) ? `<div class="drive-grid">${node.folders.map(fl => `
+          <div class="drive-folder" onclick="state.drivePath.push('${fl.name.replace(/'/g,"\\'")}'); renderWorkspace();">
+            <span style="font-size:20px;">📁</span>
+            <div style="min-width:0;"><div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${fl.name}</div><div style="font-size:11.5px; color:var(--on-surface-variant);">${(fl.folders?fl.folders.length:0)+(fl.files?fl.files.length:0)} itens</div></div>
+          </div>`).join('')}</div>` : ''}
         <div class="table-card">
           ${(node.files && node.files.length) ? node.files.map(f => `
-            <div class="drive-file-row" onclick="openFilePreview('${f.name}', '${f.author}', '${f.date}', '${f.size}')">
+            <div class="drive-file-row" onclick="openFilePreview('${f.name}','${f.author}','${f.date}','${f.size}')">
               <div style="display:flex; align-items:center; gap:9px;"><span>📄</span><strong style="font-size:13px;">${f.name}</strong></div>
               <div style="display:flex; gap:16px; font-size:12px; color:var(--on-surface-variant);"><span>${f.author}</span><span>${f.date}</span><span>${f.size}</span></div>
-            </div>
-          `).join('') : `<div style="padding:26px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Pasta vazia</div>`}
+            </div>`).join('') : `<div style="padding:26px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Pasta vazia</div>`}
         </div>
       `;
     }
-    function driveNewFolder(pid) {
-      const name = prompt('Nome da pasta:'); if (!name || !name.trim()) return;
-      const node = getCurrentDriveNode(db.projects.find(x => x.id === pid));
-      node.folders = node.folders || []; node.folders.push({ name: name.trim(), folders: [], files: [] });
-      renderProjetoDetalhe();
-    }
-    function driveUploadFile(pid) {
-      const name = prompt('Nome do arquivo:', 'Relatorio_v1.pdf'); if (!name || !name.trim()) return;
-      const node = getCurrentDriveNode(db.projects.find(x => x.id === pid));
-      node.files = node.files || []; node.files.unshift({ name: name.trim(), date: 'Hoje', author: 'Matheus', size: '240 KB' });
-      renderProjetoDetalhe();
-    }
+    function driveNewFolder(pid) { const n = prompt('Nome da pasta:'); if (!n||!n.trim()) return; const nd = getCurrentDriveNode(db.projects.find(x=>x.id===pid)); nd.folders.push({ name: n.trim(), folders: [], files: [] }); renderWorkspace(); }
+    function driveUploadFile(pid) { const n = prompt('Nome do arquivo:', 'Relatorio_v1.pdf'); if (!n||!n.trim()) return; const nd = getCurrentDriveNode(db.projects.find(x=>x.id===pid)); nd.files.unshift({ name: n.trim(), date: 'Hoje', author: 'Matheus', size: '240 KB' }); renderWorkspace(); }
     function openFilePreview(name, author, date, size) {
       document.getElementById('filePreviewBody').innerHTML = `
         <div class="section-head"><div class="section-title">📄 ${name}</div><button class="btn btn-text btn-sm" onclick="closeModal('filePreviewModal')">✕</button></div>
         <div style="padding:32px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); text-align:center; margin-bottom:14px;">
           <div style="font-size:34px; margin-bottom:6px;">📄</div>
-          <div style="font-size:12.5px; color:var(--on-surface-variant);">${size} · Enviado por ${author} (${date})</div>
+          <div style="font-size:12.5px; color:var(--on-surface-variant);">${size} · ${author} (${date})</div>
         </div>
         <div style="text-align:right;"><button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Download iniciado');">Baixar</button></div>
       `;
       openModal('filePreviewModal');
     }
 
-    function setPhase(pid, idx) { const p = db.projects.find(x => x.id === pid); if (!p) return; p.phase = idx; if (idx > 0) p.tapApproved = true; renderProjetoDetalhe(); }
-    function advancePhase(pid) { const p = db.projects.find(x => x.id === pid); if (!p || p.phase >= 4) return; p.phase++; p.tapApproved = true; renderProjetoDetalhe(); }
-    function approveTap(pid) { const p = db.projects.find(x => x.id === pid); if (!p) return; p.tapApproved = true; if (p.phase === 0) p.phase = 1; renderWorkspace(); notify(`TAP de ${p.code} aprovado`); }
+    function setPhase(pid, idx) { const p = db.projects.find(x=>x.id===pid); p.phase=idx; if (idx>0) p.tapApproved=true; renderWorkspace(); }
+    function advancePhase(pid) { const p = db.projects.find(x=>x.id===pid); if (p.phase<4){ p.phase++; p.tapApproved=true; renderWorkspace(); } }
+    function approveTap(pid) { const p = db.projects.find(x=>x.id===pid); p.tapApproved=true; if (p.phase===0) p.phase=1; renderWorkspace(); notify(`TAP de ${p.code} aprovado`); }
 
     function renderIniciativas() {
       const canPromote = state.role === 'pmo';
+      const list = db.initiatives.filter(i => state.initFilter === 'all' || i.cat === state.initFilter);
       document.getElementById('workspaceContent').innerHTML = `
         <div class="page-head">
           <h1 class="page-title">Iniciativas</h1>
-          <button class="btn btn-primary" onclick="openModal('initModal')">＋ Nova Iniciativa</button>
+          ${state.proto === 2 ? `<button class="btn btn-primary" onclick="openModal('initModal')">＋ Nova Iniciativa</button>` : ''}
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:16px;">
-          ${db.initiatives.map(i => `
+          ${list.map(i => `
             <div class="surface-card" style="display:flex; flex-direction:column; gap:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="pill ${i.status==='Pronta p/ TAP'?'ok':'primary'}">${i.status}</span>
@@ -1891,77 +1705,49 @@
         `).join('');
       }
       document.getElementById('workspaceContent').innerHTML = `
-        <div class="page-head" style="margin-bottom:8px;"><h1 class="page-title">Institucional</h1></div>
-        <div class="clean-tabs" style="margin-top:4px;">
-          <button class="clean-tab ${state.instTab==='okrs'?'active':''}" onclick="state.instTab='okrs'; renderInstitucional();">OKRs</button>
-          <button class="clean-tab ${state.instTab==='playbook'?'active':''}" onclick="state.instTab='playbook'; renderInstitucional();">Playbook PMO</button>
-          <button class="clean-tab ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderInstitucional();">Lições Aprendidas</button>
-        </div>
+        <div class="page-head"><h1 class="page-title">${state.instTab==='okrs'?'OKRs':state.instTab==='playbook'?'Playbook PMO':'Lições Aprendidas'}</h1></div>
         ${body}
       `;
     }
 
     // MODALS SAVE
-    function openTapModal() {
-      ['tapFromInitId','tapName','tapObj','tapScope','tapOut','tapMunis','tapBudget'].forEach(id => document.getElementById(id).value = '');
-      openModal('tapModal');
-    }
-    function promoteInit(id) {
-      const it = db.initiatives.find(x => x.id === id); if (!it) return;
-      openTapModal();
-      document.getElementById('tapFromInitId').value = id;
-      document.getElementById('tapName').value = it.title;
-      document.getElementById('tapObj').value = it.desc;
-    }
+    function openTapModal() { ['tapFromInitId','tapName','tapObj','tapScope','tapOut','tapMunis','tapBudget'].forEach(id => document.getElementById(id).value = ''); openModal('tapModal'); }
+    function promoteInit(id) { const it = db.initiatives.find(x=>x.id===id); openTapModal(); document.getElementById('tapFromInitId').value=id; document.getElementById('tapName').value=it.title; document.getElementById('tapObj').value=it.desc; }
     function saveTap() {
-      const name = document.getElementById('tapName').value.trim();
-      const obj = document.getElementById('tapObj').value.trim();
+      const name = document.getElementById('tapName').value.trim(), obj = document.getElementById('tapObj').value.trim();
       if (!name || !obj) { notify('Preencha nome e objetivo'); return; }
-      const code = `PRJ-${String(db.projects.length + 1).padStart(3, '0')}`;
+      const code = `PRJ-${String(db.projects.length+1).padStart(3,'0')}`;
       db.projects.unshift({
-        id: Date.now(), code, color: '#2563eb', name, area: 'LIEA',
-        gp: document.getElementById('tapGp').value.trim() || 'Matheus Fernandes',
-        okr: 'OKR 1', phase: 0, health: 'ok', deadline: '30/06/2027', tapApproved: false,
-        tap: createOfficialTap({
-          patrocinador: document.getElementById('tapSponsor').value.trim() || 'Diretoria IEA',
-          municipios: document.getElementById('tapMunis').value.trim() || 'A definir',
-          orcamento: document.getElementById('tapBudget').value.trim() || 'A definir',
-          justificativa: obj, objetivoGeral: obj,
-          escopoIncluido: document.getElementById('tapScope').value.trim() || 'A detalhar no planejamento.',
-          escopoExcluido: document.getElementById('tapOut').value.trim() || 'Fora do escopo.'
-        }),
+        id: Date.now(), code, color: '#5b46e8', name, area: 'LIEA',
+        gp: document.getElementById('tapGp').value.trim() || 'Matheus Fernandes', okr: 'OKR 1',
+        phase: 0, health: 'ok', deadline: '30/06/2027', tapApproved: false,
+        tap: createOfficialTap({ patrocinador: document.getElementById('tapSponsor').value.trim() || 'Diretoria IEA', municipios: document.getElementById('tapMunis').value.trim() || 'A definir', orcamento: document.getElementById('tapBudget').value.trim() || 'A definir', justificativa: obj, objetivoGeral: obj, escopoIncluido: document.getElementById('tapScope').value.trim() || 'A detalhar', escopoExcluido: document.getElementById('tapOut').value.trim() || 'Fora do escopo' }),
         drive: createDefaultDrive(code),
-        tasks: [{ id: Date.now() + 1, title: 'Aprovar TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes'], due: '12/12', status: 'todo', paused: false, desc: 'Coletar aprovações do TAP.', files: [{ label: `📄 TAP_LIEA_${code}.docx`, path: ['01. TAP e Governança'] }] }]
+        tasks: [{ id: Date.now()+1, title: 'Aprovar TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes'], due: '12/12', status: 'todo', paused: false, desc: 'Coletar aprovações.', files: [{ label: `📄 TAP_LIEA_${code}.docx`, path: ['01. TAP e Governança'] }] }]
       });
       const fromId = document.getElementById('tapFromInitId').value;
-      if (fromId) { const idx = db.initiatives.findIndex(x => String(x.id) === String(fromId)); if (idx >= 0) db.initiatives.splice(idx, 1); }
-      closeModal('tapModal');
-      go('projetos');
-      notify(`${code} criado`);
+      if (fromId) { const idx = db.initiatives.findIndex(x=>String(x.id)===String(fromId)); if (idx>=0) db.initiatives.splice(idx,1); }
+      closeModal('tapModal'); selectSpace('projetos'); notify(`${code} criado`);
     }
     function saveInit() {
-      const title = document.getElementById('initTitle').value.trim();
-      const desc = document.getElementById('initDesc').value.trim();
+      const title = document.getElementById('initTitle').value.trim(), desc = document.getElementById('initDesc').value.trim();
       if (!title || !desc) { notify('Preencha título e descrição'); return; }
-      db.initiatives.unshift({ id: Date.now(), title, area: 'LIEA', author: 'Matheus Fernandes', impact: document.getElementById('initImpact').value, effort: document.getElementById('initEffort').value, status: 'Em triagem', desc });
-      closeModal('initModal'); go('iniciativas');
+      db.initiatives.unshift({ id: Date.now(), title, area: 'LIEA', author: 'Matheus Fernandes', impact: document.getElementById('initImpact').value, effort: document.getElementById('initEffort').value, status: 'Em triagem', cat: 'triagem', desc });
+      closeModal('initModal'); selectSpace('iniciativas');
     }
     function saveTask() {
-      const p = db.projects.find(x => x.id === state.activeProjectId);
-      const title = document.getElementById('taskTitle').value.trim();
+      const p = db.projects.find(x=>x.id===state.activeProjectId), title = document.getElementById('taskTitle').value.trim();
       if (!p || !title) { notify('Digite o título'); return; }
       const d = document.getElementById('taskDue').value;
-      p.tasks.unshift({ id: Date.now(), title, desc: document.getElementById('taskDesc').value.trim(), owner: document.getElementById('taskOwner').value.trim() || 'Matheus Fernandes', team: [document.getElementById('taskOwner').value.trim() || 'Matheus Fernandes'], due: d ? d.slice(5).split('-').reverse().join('/') : '18/12', status: 'todo', paused: false, files: [] });
-      document.getElementById('taskTitle').value = ''; document.getElementById('taskDesc').value = '';
-      closeModal('taskModal'); renderProjetoDetalhe();
+      p.tasks.unshift({ id: Date.now(), title, desc: document.getElementById('taskDesc').value.trim(), owner: document.getElementById('taskOwner').value.trim()||'Matheus Fernandes', team: [document.getElementById('taskOwner').value.trim()||'Matheus Fernandes'], due: d?d.slice(5).split('-').reverse().join('/'):'18/12', status: 'todo', paused: false, files: [] });
+      document.getElementById('taskTitle').value=''; document.getElementById('taskDesc').value='';
+      closeModal('taskModal'); renderWorkspace();
     }
 
-    // =========================================================================
-    // FLUXO DO SISTEMA COM POP-UPS FLUTUANTES
-    // =========================================================================
+    // FLUXO DO SISTEMA
     const FLOW_NODES = {
       login:   { x: 24,  y: 170, w: 164, h: 76, icon: '🔐', title: 'Acesso & Perfil', sub: '3 níveis', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Adapta o que cada perfil visualiza, cria ou aprova.' },
-      myspace: { x: 248, y: 52,  w: 176, h: 76, icon: '🏠', title: 'Meu Espaço', sub: 'Tarefas por projeto', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Agrupa as tarefas da pessoa por projeto e mostra TAPs pendentes para o PMO.' },
+      myspace: { x: 248, y: 52,  w: 176, h: 76, icon: '🏠', title: 'Meu Espaço', sub: 'Tarefas & Meu Drive', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Agrupa tarefas por projeto, reúne o Meu Drive e exibe TAPs pendentes.' },
       inits:   { x: 248, y: 286, w: 176, h: 76, icon: '💡', title: 'Iniciativas', sub: 'Funil de ideias', roles: ['Todos sugerem', 'PMO promove'], desc: 'Entrada de melhorias; ideias aprovadas geram um TAP pré-preenchido.' },
       portf:   { x: 486, y: 170, w: 184, h: 76, icon: '📁', title: 'Projetos', sub: 'Tabela & 5 Fases', roles: ['Colaborador (seus)', 'Gerente', 'PMO'], desc: 'Portfólio padronizado com visual das 5 fases e abertura oficial via TAP LIEA.' },
       board:   { x: 734, y: 52,  w: 172, h: 76, icon: '✅', title: 'Tarefas & Card', sub: 'Kanban reversível', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Avanço/retorno livre, tag Paralisado e card completo com descrição e arquivos.' },
@@ -1987,83 +1773,50 @@
       { id: 'gp', label: '🧭 Gestão de Projetos', steps: ['login', 'portf', 'board', 'drive'], edges: ['login-portf', 'portf-board', 'portf-drive'] },
       { id: 'pmo', label: '🛡️ Governança PMO', steps: ['inits', 'portf', 'bank', 'inst'], edges: ['inits-portf', 'bank-portf', 'drive-inst'] }
     ];
-
-    function selectFlowPath(i) { state.flowPathIdx = i; state.flowStepIdx = 0; state.flowInspected = null; renderFlowPage(); }
-    function nextFlowStep() { const p = FLOW_PATHS[state.flowPathIdx]; if (!p.steps.length) return; state.flowStepIdx = (state.flowStepIdx + 1) % p.steps.length; state.flowInspected = null; renderFlowPage(); }
-    function prevFlowStep() { const p = FLOW_PATHS[state.flowPathIdx]; if (!p.steps.length) return; state.flowStepIdx = (state.flowStepIdx - 1 + p.steps.length) % p.steps.length; state.flowInspected = null; renderFlowPage(); }
-    function inspectFlowNode(id) {
-      const p = FLOW_PATHS[state.flowPathIdx];
-      if (p.id === 'all') state.flowInspected = state.flowInspected === id ? null : id;
-      else { const idx = p.steps.indexOf(id); if (idx >= 0) { state.flowStepIdx = idx; state.flowInspected = null; } else state.flowInspected = id; }
-      renderFlowPage();
-    }
-    function closeFlowPopover() { state.flowInspected = null; document.getElementById('flowPopover').classList.remove('open'); }
-
+    function selectFlowPath(i) { state.flowPathIdx=i; state.flowStepIdx=0; state.flowInspected=null; renderFlowPage(); }
+    function nextFlowStep() { const p=FLOW_PATHS[state.flowPathIdx]; if(!p.steps.length) return; state.flowStepIdx=(state.flowStepIdx+1)%p.steps.length; state.flowInspected=null; renderFlowPage(); }
+    function prevFlowStep() { const p=FLOW_PATHS[state.flowPathIdx]; if(!p.steps.length) return; state.flowStepIdx=(state.flowStepIdx-1+p.steps.length)%p.steps.length; state.flowInspected=null; renderFlowPage(); }
+    function inspectFlowNode(id) { const p=FLOW_PATHS[state.flowPathIdx]; if(p.id==='all') state.flowInspected=state.flowInspected===id?null:id; else { const idx=p.steps.indexOf(id); if(idx>=0){state.flowStepIdx=idx; state.flowInspected=null;} else state.flowInspected=id; } renderFlowPage(); }
+    function closeFlowPopover() { state.flowInspected=null; document.getElementById('flowPopover').classList.remove('open'); }
     function renderFlowPage() {
-      document.getElementById('flowControls').innerHTML = FLOW_PATHS.map((p, i) => `<button class="flow-chip ${i === state.flowPathIdx ? 'active' : ''}" onclick="selectFlowPath(${i})">${p.label}</button>`).join('');
-      const path = FLOW_PATHS[state.flowPathIdx];
-      const isAll = path.id === 'all';
+      document.getElementById('flowControls').innerHTML = FLOW_PATHS.map((p, i) => `<button class="flow-chip ${i===state.flowPathIdx?'active':''}" onclick="selectFlowPath(${i})">${p.label}</button>`).join('');
+      const path = FLOW_PATHS[state.flowPathIdx], isAll = path.id==='all';
       const activeNode = isAll ? state.flowInspected : (state.flowInspected || path.steps[state.flowStepIdx]);
-      const visited = isAll ? new Set() : new Set(path.steps.slice(0, state.flowStepIdx + 1));
+      const visited = isAll ? new Set() : new Set(path.steps.slice(0, state.flowStepIdx+1));
       const activeEdges = isAll ? new Set() : new Set(path.edges.slice(0, Math.max(1, state.flowStepIdx)));
-
       const isDark = document.body.classList.contains('dark');
-      const fill = isDark ? '#1e293b' : '#ffffff';
-      const stroke = isDark ? '#334155' : '#cbd5e1';
-      const actCol = isDark ? '#8ab4f8' : '#1a56db';
-      const tCol = isDark ? '#f1f5f9' : '#0f172a';
-      const sCol = isDark ? '#94a3b8' : '#64748b';
-
+      const fill = isDark?'#1e293b':'#ffffff', stroke = isDark?'#334155':'#cbd5e1', actCol = isDark?'#a594ff':'#5b46e8', tCol = isDark?'#f1f5f9':'#0f172a', sCol = isDark?'#94a3b8':'#64748b';
       const svgEl = document.getElementById('flowSvg');
       svgEl.innerHTML = `
         <defs>
           <marker id="fArr" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 8 5 L 0 9 z" fill="${stroke}"/></marker>
           <marker id="fArrAct" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 8 5 L 0 9 z" fill="${actCol}"/></marker>
         </defs>
-        ${FLOW_EDGES.map(e => {
-          const cls = isAll ? 'f-edge all' : `f-edge ${path.edges.includes(e.id) ? 'in-path' : ''} ${activeEdges.has(e.id) ? 'active' : ''}`;
-          return `<path class="${cls}" d="${e.d}" marker-end="${activeEdges.has(e.id) ? 'url(#fArrAct)' : 'url(#fArr)'}"/>`;
-        }).join('')}
+        ${FLOW_EDGES.map(e => `<path class="${isAll?'f-edge all':`f-edge ${path.edges.includes(e.id)?'in-path':''} ${activeEdges.has(e.id)?'active':''}`}" d="${e.d}" marker-end="${activeEdges.has(e.id)?'url(#fArrAct)':'url(#fArr)'}"/>`).join('')}
         ${Object.entries(FLOW_NODES).map(([id, n]) => {
-          const isCurr = id === activeNode;
-          const cls = isAll ? `f-node all ${isCurr ? 'current' : ''}` : `f-node ${path.steps.includes(id) ? 'in-path' : ''} ${visited.has(id) ? 'visited' : ''} ${isCurr ? 'current' : ''}`;
-          return `<g class="${cls}" onclick="inspectFlowNode('${id}')">
-            <rect class="f-node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${isCurr ? actCol : stroke}"/>
-            <text x="${n.x + n.w/2}" y="${n.y + 32}" font-size="13.5" font-weight="700" fill="${tCol}" text-anchor="middle">${n.icon} ${n.title}</text>
-            <text x="${n.x + n.w/2}" y="${n.y + 52}" font-size="11" font-weight="500" fill="${sCol}" text-anchor="middle">${n.sub}</text>
-          </g>`;
+          const isCurr = id===activeNode;
+          const cls = isAll ? `f-node all ${isCurr?'current':''}` : `f-node ${path.steps.includes(id)?'in-path':''} ${visited.has(id)?'visited':''} ${isCurr?'current':''}`;
+          return `<g class="${cls}" onclick="inspectFlowNode('${id}')"><rect class="f-node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${isCurr?actCol:stroke}"/><text x="${n.x+n.w/2}" y="${n.y+32}" font-size="13.5" font-weight="700" fill="${tCol}" text-anchor="middle">${n.icon} ${n.title}</text><text x="${n.x+n.w/2}" y="${n.y+52}" font-size="11" font-weight="500" fill="${sCol}" text-anchor="middle">${n.sub}</text></g>`;
         }).join('')}
       `;
-
       const pop = document.getElementById('flowPopover');
       if (!activeNode || !FLOW_NODES[activeNode]) { pop.classList.remove('open'); return; }
       const n = FLOW_NODES[activeNode];
       pop.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:800; margin-bottom:6px;">
-          <span>${n.icon} ${n.title}</span>
-          <button class="btn-icon" style="width:24px; height:24px;" onclick="closeFlowPopover()">✕</button>
+          <span>${n.icon} ${n.title}</span><button class="btn-icon" style="width:24px; height:24px;" onclick="closeFlowPopover()">✕</button>
         </div>
         <div style="font-size:12.5px; color:var(--on-surface-variant); line-height:1.5; margin-bottom:10px;">${n.desc}</div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px;">${n.roles.map(r => `<span class="pill primary">${r}</span>`).join('')}</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px;">${n.roles.map(r=>`<span class="pill primary">${r}</span>`).join('')}</div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          ${isAll
-            ? `<span style="font-size:11px; color:var(--on-surface-variant);">Clique em outra caixa</span>`
-            : `<span style="font-size:11.5px; font-weight:700; color:var(--primary);">${state.flowStepIdx + 1} / ${path.steps.length}</span>
-               <div style="display:flex; gap:6px;">
-                 <button class="btn btn-text btn-sm" onclick="prevFlowStep()">◀</button>
-                 <button class="btn btn-primary btn-sm" onclick="nextFlowStep()">Próximo ▶</button>
-               </div>`}
+          ${isAll ? `<span style="font-size:11px; color:var(--on-surface-variant);">Clique em outra caixa</span>` : `<span style="font-size:11.5px; font-weight:700; color:var(--primary);">${state.flowStepIdx+1} / ${path.steps.length}</span><div style="display:flex; gap:6px;"><button class="btn btn-text btn-sm" onclick="prevFlowStep()">◀</button><button class="btn btn-primary btn-sm" onclick="nextFlowStep()">Próximo ▶</button></div>`}
         </div>
       `;
       pop.classList.add('open');
-      const wrapRect = document.getElementById('flowCanvasWrap').getBoundingClientRect();
-      const svgRect = svgEl.getBoundingClientRect();
-      const sx = svgRect.width / 1120, sy = svgRect.height / 430;
-      const offX = svgRect.left - wrapRect.left, offY = svgRect.top - wrapRect.top;
-      let left = Math.max(12, Math.min(wrapRect.width - 322, offX + (n.x + n.w / 2) * sx - 155));
-      const top = n.y > 220 ? Math.max(12, offY + n.y * sy - (pop.offsetHeight || 160) - 12) : (offY + (n.y + n.h) * sy + 12);
-      pop.style.left = left + 'px';
-      pop.style.top = top + 'px';
+      const wr = document.getElementById('flowCanvasWrap').getBoundingClientRect(), sr = svgEl.getBoundingClientRect();
+      const sx = sr.width/1120, sy = sr.height/430, ox = sr.left-wr.left, oy = sr.top-wr.top;
+      pop.style.left = Math.max(12, Math.min(wr.width-322, ox+(n.x+n.w/2)*sx-155)) + 'px';
+      pop.style.top = (n.y>220 ? Math.max(12, oy+n.y*sy-(pop.offsetHeight||160)-12) : (oy+(n.y+n.h)*sy+12)) + 'px';
     }
 
     renderWorkspace();
