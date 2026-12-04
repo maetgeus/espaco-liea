@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espaço de Trabalho LIEA — Guias + Abas vs Dupla Guia</title>
+  <title>Espaço de Trabalho LIEA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -33,6 +33,8 @@
       --pause-bg: #f3e8ff;
       --outlook: #0078d4;
       --outlook-bg: #e6f2fb;
+      --open-yellow-bg: #fefce8;
+      --open-yellow-border: #eab308;
 
       --radius-sm: 9px;
       --radius-md: 14px;
@@ -65,6 +67,8 @@
       --pause-bg: rgba(139, 92, 246, 0.22);
       --outlook: #60a5fa;
       --outlook-bg: rgba(59, 130, 246, 0.18);
+      --open-yellow-bg: rgba(234, 179, 8, 0.16);
+      --open-yellow-border: #eab308;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,25 +85,15 @@
 
     /* TOP BAR: COMPARADOR DOS 2 PROTÓTIPOS */
     .proto-bar {
-      background: #0f1322;
-      color: #e2e8f0;
-      padding: 8px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 250;
+      background: #0f1322; color: #e2e8f0;
+      padding: 8px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 250;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .proto-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .proto-tab {
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.05);
-      color: #cbd5e1;
-      font-family: inherit; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05);
+      color: #cbd5e1; font-family: inherit; font-size: 12px; font-weight: 700;
       padding: 6px 14px; border-radius: 99px; cursor: pointer; transition: 150ms;
     }
     .proto-tab:hover { background: rgba(255,255,255,0.14); color: #fff; }
@@ -108,348 +102,319 @@
       border: none; background: var(--primary); color: #fff;
       font-family: inherit; font-size: 12px; font-weight: 700;
       padding: 6px 13px; border-radius: 99px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn-swot:hover { filter: brightness(1.08); }
 
     /* BARRA DO SISTEMA */
     .studio-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--outline);
-      padding: 8px 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: var(--surface); border-bottom: 1px solid var(--outline);
+      padding: 8px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .studio-brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: var(--primary); color: var(--on-primary);
+      width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: var(--on-primary);
       display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
     }
     .brand-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
-
-    .mode-switch {
-      display: inline-flex; background: var(--surface-container);
-      padding: 3px; border-radius: var(--radius-pill); gap: 3px;
-    }
-    .mode-btn {
-      border: none; background: transparent; color: var(--on-surface-variant);
-      font-family: inherit; font-size: 12.5px; font-weight: 700;
-      padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer;
-    }
+    .mode-switch { display: inline-flex; background: var(--surface-container); padding: 3px; border-radius: var(--radius-pill); gap: 3px; }
+    .mode-btn { border: none; background: transparent; color: var(--on-surface-variant); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer; }
     .mode-btn.active { background: var(--surface); color: var(--on-surface); box-shadow: 0 1px 4px rgba(15,23,42,0.1); }
-
     .studio-right { display: flex; align-items: center; gap: 8px; }
-    .role-select {
-      appearance: none; background: var(--primary-container); color: var(--on-primary-container);
-      border: none; border-radius: var(--radius-pill);
-      padding: 6px 13px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
-    }
-    .icon-toggle {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid var(--outline); background: var(--surface);
-      color: var(--on-surface); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 14px;
-    }
+    .role-select { appearance: none; background: var(--primary-container); color: var(--on-primary-container); border: none; border-radius: var(--radius-pill); padding: 6px 13px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; outline: none; }
+    .icon-toggle { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; }
 
-    /* SHELL PRINCIPAL */
+    /* SHELL */
     .workspace-shell { display: flex; flex: 1; width: 100%; min-height: calc(100vh - 94px); }
-
-    /* 1ª BARRA CURTA ESCURA (DUPLA GUIA) */
-    .short-rail {
-      width: 66px; flex-shrink: 0; background: #141828;
-      display: none; flex-direction: column; align-items: center; padding: 14px 6px; gap: 8px;
-    }
+    .short-rail { width: 66px; flex-shrink: 0; background: #141828; display: none; flex-direction: column; align-items: center; padding: 14px 6px; gap: 8px; }
     body.proto-2 .short-rail { display: flex; }
-
     .short-rail-btn {
       width: 48px; height: 48px; border-radius: 12px; border: none; background: transparent;
       color: #94a3b8; font-size: 18px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      transition: 150ms;
     }
     .short-rail-btn span.sr-lbl { font-size: 9px; font-weight: 700; }
     .short-rail-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .short-rail-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(91, 70, 232, 0.4); }
+    .short-rail-btn.active { background: var(--primary); color: #fff; }
 
-    /* SIDEBAR CONTEXTUAL */
     .context-sidebar {
-      width: 242px; flex-shrink: 0; background: var(--surface);
+      width: 240px; flex-shrink: 0; background: var(--surface);
       border-right: 1px solid var(--outline); padding: 16px 12px;
       display: flex; flex-direction: column; gap: 3px;
     }
     .context-sidebar.collapsed-empty { display: none; }
-
-    .side-title {
-      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
-      color: var(--on-surface-variant); padding: 4px 10px 10px;
-    }
+    .side-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--on-surface-variant); padding: 4px 10px 10px; }
     .side-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 9px 11px; border-radius: 9px; border: none; background: transparent;
-      color: var(--on-surface-variant); font-family: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer; text-align: left; width: 100%; transition: 140ms;
+      display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 9px;
+      border: none; background: transparent; color: var(--on-surface-variant); font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; width: 100%;
     }
     .side-item:hover { background: var(--surface-container); color: var(--on-surface); }
     .side-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
     .side-item span.s-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .side-count { font-size: 11px; font-weight: 700; opacity: 0.72; }
 
-    /* MENU EXPANSÍVEL DE PROJETOS (GUIAS + ABAS) */
     .expand-row { display: flex; align-items: center; gap: 2px; }
-    .expand-caret {
-      width: 24px; height: 32px; border: none; background: transparent;
-      color: var(--on-surface-variant); cursor: pointer; border-radius: 7px;
-      display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0;
-    }
+    .expand-caret { width: 24px; height: 32px; border: none; background: transparent; color: var(--on-surface-variant); cursor: pointer; border-radius: 7px; font-size: 11px; }
     .expand-caret:hover { background: var(--surface-container); color: var(--on-surface); }
-    .sub-tree {
-      display: flex; flex-direction: column; gap: 2px;
-      padding-left: 22px; margin: 2px 0 6px;
-      border-left: 1.5px solid var(--outline); margin-left: 16px;
-    }
-    .sub-tree-item {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 9px; border-radius: 7px; border: none; background: transparent;
-      color: var(--on-surface-variant); font-family: inherit; font-size: 12.5px; font-weight: 500;
-      cursor: pointer; text-align: left; width: 100%;
-    }
+    .sub-tree { display: flex; flex-direction: column; gap: 2px; padding-left: 20px; margin: 2px 0 6px 16px; border-left: 1.5px solid var(--outline); }
+    .sub-tree-item { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 7px; border: none; background: transparent; color: var(--on-surface-variant); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; text-align: left; width: 100%; }
     .sub-tree-item:hover { background: var(--surface-container); color: var(--on-surface); }
     .sub-tree-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
     .sub-tree-item span.s-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-
     .side-divider { height: 1px; background: var(--outline); margin: 10px 6px; }
 
-    /* COLUNA DIREITA + BARRA HORIZONTAL (GUIAS + ABAS) */
+    /* COLUNA DIREITA + CABEÇALHO FIXO DO PROJETO + ABAS */
     .right-column { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .horiz-subbar {
-      display: none; background: var(--surface); border-bottom: 1px solid var(--outline);
-      padding: 0 32px; align-items: center; justify-content: space-between;
-      gap: 16px; min-height: 48px; flex-wrap: wrap;
+    .project-sticky-head {
+      display: none;
+      background: var(--surface);
+      padding: 14px 32px 0;
+      border-bottom: 1px solid var(--outline);
     }
-    .horiz-subbar.visible { display: flex; }
-
-    .horiz-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; }
+    .project-sticky-head.visible { display: block; }
+    .project-sticky-title-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .project-sticky-name {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .horiz-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
     .horiz-tab {
-      border: none; background: transparent; padding: 13px 12px;
+      border: none; background: transparent; padding: 10px 13px;
       font-family: inherit; font-size: 13px; font-weight: 600;
       color: var(--on-surface-variant); border-bottom: 2.5px solid transparent;
-      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+      border-radius: 8px 8px 0 0;
     }
-    .horiz-tab:hover { color: var(--on-surface); }
+    .horiz-tab:hover { color: var(--on-surface); background: var(--surface-dim); }
     .horiz-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
-
-    .main-stage {
-      flex: 1; padding: 26px 34px 56px; max-width: 1340px; width: 100%; margin: 0 auto;
+    .horiz-tab.task-tab {
+      background: var(--open-yellow-bg);
+      color: #854d0e;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-bottom: 2.5px solid transparent;
+      margin-left: 4px;
+      max-width: 220px;
     }
+    body.dark .horiz-tab.task-tab { color: #fde047; }
+    .horiz-tab.task-tab.active { border-bottom-color: #eab308; font-weight: 700; }
+    .horiz-tab.file-tab {
+      background: var(--surface-dim);
+      border: 1px solid var(--outline);
+      border-bottom: 2.5px solid transparent;
+      margin-left: 4px;
+      max-width: 210px;
+    }
+    .horiz-tab.file-tab.active { border-bottom-color: var(--primary); color: var(--primary); }
+    .tab-close {
+      font-size: 11px; opacity: 0.65; padding: 1px 4px; border-radius: 4px;
+    }
+    .tab-close:hover { opacity: 1; background: rgba(0,0,0,0.08); }
+
+    .main-stage { flex: 1; padding: 24px 32px 56px; max-width: 1360px; width: 100%; margin: 0 auto; }
     @media (max-width: 900px) {
       .workspace-shell { flex-direction: column; }
       .short-rail, .context-sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--outline); padding: 8px 12px; }
       .main-stage { padding: 18px 16px 40px; }
-      .horiz-subbar { padding: 0 16px; }
+      .project-sticky-head { padding: 12px 16px 0; }
     }
 
     .page-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
     .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
 
     /* BUTTONS */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 16px; border-radius: var(--radius-pill);
-      font-family: inherit; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; border: 1px solid transparent; transition: 150ms; white-space: nowrap;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-pill); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: 150ms; white-space: nowrap; }
     .btn-primary { background: var(--primary); color: var(--on-primary); }
     .btn-primary:hover { filter: brightness(0.94); }
     .btn-tonal { background: var(--primary-container); color: var(--on-primary-container); }
     .btn-text { background: transparent; color: var(--on-surface-variant); border-color: var(--outline); }
     .btn-text:hover { background: var(--surface-container); color: var(--on-surface); }
-    .btn-sm { padding: 5px 11px; font-size: 12px; }
-    .btn-icon {
-      width: 26px; height: 26px; padding: 0; border-radius: 7px;
-      border: 1px solid var(--outline); background: var(--surface);
-      color: var(--on-surface-variant); font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .btn-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-container); }
-    .btn-icon.paused { background: var(--pause-bg); color: var(--pause); border-color: transparent; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-pause { background: var(--pause-bg); color: var(--pause); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-sm { padding: 5px 12px; font-size: 12px; }
 
-    /* CARDS & GRIDS */
+    /* AVATARS EMPILHADOS (INICIAIS COLORIDAS) */
+    .avatar-stack { display: inline-flex; align-items: center; }
+    .av-circle {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #fff;
+      border: 2px solid var(--surface);
+      margin-left: -7px; flex-shrink: 0;
+    }
+    .av-circle:first-child { margin-left: 0; }
+    .av-more { background: var(--surface-container); color: var(--on-surface-variant); }
+
+    /* CARDS & CONTAINERS */
     .surface-card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 18px 20px; }
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .section-title { font-size: 14.5px; font-weight: 700; }
 
-    .home-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 32px; align-items: start; }
-    @media (max-width: 980px) { .home-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .home-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 980px) { .home-grid { grid-template-columns: 1fr; } }
 
     .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
     @media (max-width: 820px) { .dash-stats { grid-template-columns: repeat(2, 1fr); } }
     .stat-box { background: var(--surface); border: 1px solid var(--outline); border-radius: 12px; padding: 14px 16px; }
-    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .stat-num { font-size: 22px; font-weight: 800; }
     .stat-lbl { font-size: 12px; color: var(--on-surface-variant); margin-top: 3px; }
 
-    /* CARROSSEL EDITORIAL DO MURAL DE AVISOS (HERO) */
-    .notice-carousel {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      height: 205px;
-      margin-bottom: 28px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      transition: transform 200ms var(--ease);
-    }
-    .notice-carousel:hover { transform: translateY(-1px); }
+    /* CARROSSEL DE AVISOS */
+    .notice-carousel { position: relative; border-radius: 18px; overflow: hidden; height: 200px; margin-bottom: 26px; cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
     .notice-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .notice-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(11, 17, 32, 0.86) 0%, rgba(11, 17, 32, 0.52) 55%, rgba(11, 17, 32, 0.14) 100%);
-    }
-    .notice-overlay {
-      position: relative; z-index: 2; height: 100%;
-      padding: 24px 30px;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      color: #ffffff; max-width: 680px;
-    }
+    .notice-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,17,32,0.86) 0%, rgba(11,17,32,0.52) 55%, rgba(11,17,32,0.14) 100%); }
+    .notice-overlay { position: relative; z-index: 2; height: 100%; padding: 24px 30px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; max-width: 680px; }
     .notice-meta-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.82); }
-    .notice-badge {
-      background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.24); color: #fff;
-      padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
-    }
-    .notice-title { font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .notice-teaser { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .carousel-controls {
-      position: absolute; right: 20px; bottom: 18px; z-index: 4;
-      display: flex; align-items: center; gap: 10px;
-    }
+    .notice-badge { background: rgba(255,255,255,0.18); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.24); color: #fff; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .notice-title { font-size: 21px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .notice-teaser { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.45; }
+    .carousel-controls { position: absolute; right: 20px; bottom: 18px; z-index: 4; display: flex; align-items: center; gap: 10px; }
     .carousel-dots { display: flex; gap: 6px; }
-    .carousel-dot {
-      width: 7px; height: 7px; border-radius: 99px; border: none;
-      background: rgba(255,255,255,0.4); cursor: pointer; transition: 180ms;
-    }
-    .carousel-dot.active { width: 22px; background: #ffffff; }
-    .carousel-arrow {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.25); background: rgba(15,23,42,0.45);
-      backdrop-filter: blur(6px); color: #fff; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .carousel-arrow:hover { background: rgba(15,23,42,0.78); }
+    .carousel-dot { width: 7px; height: 7px; border-radius: 99px; border: none; background: rgba(255,255,255,0.4); cursor: pointer; transition: 180ms; }
+    .carousel-dot.active { width: 22px; background: #fff; }
+    .carousel-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(15,23,42,0.45); backdrop-filter: blur(6px); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 
-    /* MEU ESPAÇO — PAINEL UNIFICADO DE TAREFAS + TIMELINE OUTLOOK */
-    .home-panel {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: 16px;
-      overflow: hidden;
+    /* HOME MINIMALISTA (FOCO DO DIA + TIMELINE OUTLOOK) */
+    .home-panel { background: var(--surface); border: 1px solid var(--outline); border-radius: 16px; overflow: hidden; }
+    .home-panel-head { padding: 15px 20px; border-bottom: 1px solid var(--outline); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-panel-title { font-size: 14.5px; font-weight: 800; }
+    .focus-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 20px; border-bottom: 1px solid var(--outline); cursor: pointer; transition: background 140ms;
     }
-    .home-panel-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--outline);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .home-panel-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
-    .seg-mini {
-      display: inline-flex; background: var(--surface-container);
-      padding: 3px; border-radius: 99px; gap: 2px;
-    }
-    .seg-mini-btn {
-      border: none; background: transparent; color: var(--on-surface-variant);
-      font-family: inherit; font-size: 11.5px; font-weight: 700;
-      padding: 4px 11px; border-radius: 99px; cursor: pointer;
-    }
-    .seg-mini-btn.active { background: var(--surface); color: var(--on-surface); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
+    .focus-row:last-child { border-bottom: none; }
+    .focus-row:hover { background: var(--surface-dim); }
+    .focus-row.is-open-tab { background: var(--open-yellow-bg); }
+    .focus-proj-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--on-surface-variant); margin-bottom: 2px; }
+    .focus-task-title { font-size: 13.5px; font-weight: 600; color: var(--on-surface); }
 
-    .task-group-bar {
-      padding: 9px 20px;
-      background: var(--surface-dim);
-      border-top: 1px solid var(--outline);
-      border-bottom: 1px solid var(--outline);
-      display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; font-size: 12.5px; font-weight: 700;
-    }
-    .task-group-bar:first-child { border-top: none; }
-    .task-group-bar:hover { background: var(--surface-container); }
-
-    .tap-alert-strip {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; border-radius: 12px;
-      background: var(--warn-bg); color: var(--warn);
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .tap-alert-strip:hover { filter: brightness(0.97); }
-
-    /* TIMELINE VISUAL OUTLOOK */
-    .cal-day-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .cal-day-num {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--outlook-bg); color: var(--outlook);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; font-weight: 800;
-    }
+    .tap-alert-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .cal-day-badge { display: inline-flex; align-items: center; gap: 9px; }
+    .cal-day-num { width: 34px; height: 34px; border-radius: 9px; background: var(--outlook-bg); color: var(--outlook); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
     .timeline-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
-    .cal-event {
-      display: flex; gap: 12px; padding: 11px 13px; border-radius: 11px;
-      background: var(--surface-dim); border: 1px solid var(--outline);
-      border-left: 3.5px solid var(--outline-strong);
-      transition: 150ms;
-    }
-    .cal-event.past { opacity: 0.52; }
-    .cal-event.next {
-      background: var(--outlook-bg);
-      border-color: rgba(0, 120, 212, 0.25);
-      border-left-color: var(--outlook);
-    }
-    .cal-time-col {
-      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
-      color: var(--on-surface-variant); min-width: 44px; padding-top: 1px;
-    }
+    .cal-event { display: flex; gap: 12px; padding: 11px 13px; border-radius: 11px; background: var(--surface-dim); border: 1px solid var(--outline); border-left: 3.5px solid var(--outline-strong); }
+    .cal-event.past { opacity: 0.5; }
+    .cal-event.next { background: var(--outlook-bg); border-color: rgba(0,120,212,0.25); border-left-color: var(--outlook); }
+    .cal-time-col { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: var(--on-surface-variant); min-width: 44px; }
     .cal-event.next .cal-time-col { color: var(--outlook); }
-    .cal-now-line {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 800; color: var(--error); margin: 2px 0;
-    }
-    .cal-now-line::after {
-      content: ''; flex: 1; height: 1.5px; background: var(--error); opacity: 0.45;
-    }
+    .cal-now-line { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--error); margin: 2px 0; }
+    .cal-now-line::after { content: ''; flex: 1; height: 1.5px; background: var(--error); opacity: 0.45; }
 
-    .poll-opt {
-      width: 100%; text-align: left; background: var(--surface-dim); border: 1px solid var(--outline);
-      border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; cursor: pointer;
-      font-family: inherit; position: relative; overflow: hidden; transition: 150ms;
-    }
-    .poll-opt:hover { border-color: var(--primary); }
+    .poll-opt { width: 100%; text-align: left; background: var(--surface-dim); border: 1px solid var(--outline); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; cursor: pointer; font-family: inherit; position: relative; overflow: hidden; }
     .poll-opt.voted { border-color: var(--primary); }
-    .poll-fill {
-      position: absolute; inset: 0 auto 0 0; background: var(--primary-container);
-      opacity: 0.7; z-index: 0; transition: width 300ms var(--ease);
-    }
+    .poll-fill { position: absolute; inset: 0 auto 0 0; background: var(--primary-container); opacity: 0.75; z-index: 0; }
     .poll-content { position: relative; z-index: 1; display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--on-surface); }
 
-    /* METRICS & TOOLBAR */
+    /* SUB-ABAS DE METODOLOGIA EM TAREFAS */
+    .method-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .method-tabs {
+      display: inline-flex; background: var(--surface-container); padding: 4px;
+      border-radius: 11px; gap: 3px; flex-wrap: wrap;
+    }
+    .method-tab {
+      border: none; background: transparent; color: var(--on-surface-variant);
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 6px 13px; border-radius: 8px; cursor: pointer; transition: 150ms;
+    }
+    .method-tab.active { background: var(--surface); color: var(--on-surface); box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+
+    /* KANBAN LIMPO (SEM BOTÕES DE SETA/PAUSE NO CARD!) */
+    .kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 1040px) { .kanban { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .kanban { grid-template-columns: 1fr; } }
+    .k-col { background: var(--surface-container); border-radius: 13px; padding: 11px; }
+    .k-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 10px; padding: 2px 4px; }
+    .k-card {
+      background: var(--surface); border: 1.5px solid var(--outline);
+      border-radius: 11px; padding: 13px; margin-bottom: 9px; cursor: pointer; transition: 150ms;
+    }
+    .k-card:hover { border-color: var(--primary); }
+    .k-card.is-paused { border-left: 3.5px solid var(--pause); }
+    .k-card.is-open-tab { background: var(--open-yellow-bg); border-color: var(--open-yellow-border); }
+    .k-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+    .k-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--on-surface-variant); }
+
+    /* GANTT / CRONOGRAMA */
+    .gantt-wrap { background: var(--surface); border: 1px solid var(--outline); border-radius: 14px; overflow-x: auto; }
+    .gantt-row { display: grid; grid-template-columns: 260px 1fr; border-bottom: 1px solid var(--outline); align-items: center; cursor: pointer; }
+    .gantt-row:last-child { border-bottom: none; }
+    .gantt-row:hover { background: var(--surface-dim); }
+    .gantt-row.is-open-tab { background: var(--open-yellow-bg); }
+    .gantt-left { padding: 12px 16px; border-right: 1px solid var(--outline); font-size: 13px; font-weight: 600; }
+    .gantt-track { position: relative; height: 46px; display: flex; align-items: center; padding: 0 12px; }
+    .gantt-bar {
+      position: absolute; height: 24px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+      font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap;
+    }
+
+    /* MATRIZ EISENHOWER */
+    .eisen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .eisen-grid { grid-template-columns: 1fr; } }
+    .eisen-quad { background: var(--surface); border: 1px solid var(--outline); border-radius: 14px; padding: 15px; }
+    .eisen-head { font-size: 12.5px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* PÁGINA DA TAREFA (NOVA ABA — ESQUERDA INFO + DIREITA CHAT/COMENTÁRIOS) */
+    .task-page-top {
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 18px;
+    }
+    .task-status-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    @media (max-width: 720px) { .task-status-stepper { grid-template-columns: repeat(2, 1fr); } }
+    .t-step-btn {
+      text-align: left; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--outline); background: var(--surface-dim);
+      cursor: pointer; font-family: inherit; transition: 150ms;
+    }
+    .t-step-btn:hover { border-color: var(--primary); }
+    .t-step-btn.done { background: var(--ok-bg); border-color: transparent; }
+    .t-step-btn.curr { background: var(--primary-container); border-color: var(--primary); }
+
+    .task-workspace { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .task-workspace { grid-template-columns: 1fr; } }
+    .task-chat-card {
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: 14px; display: flex; flex-direction: column; min-height: 460px; overflow: hidden;
+    }
+    .chat-feed { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-height: 400px; overflow-y: auto; background: var(--surface-dim); }
+    .chat-msg { background: var(--surface); border: 1px solid var(--outline); border-radius: 12px; padding: 11px 14px; }
+    .chat-msg.sys { background: var(--primary-container); border-color: transparent; font-size: 12px; color: var(--on-primary-container); font-weight: 600; padding: 8px 12px; }
+    .chat-msg.pause-log { background: var(--pause-bg); border-color: transparent; color: var(--pause); font-size: 12.5px; font-weight: 600; }
+    .chat-composer { border-top: 1px solid var(--outline); padding: 12px 16px; background: var(--surface); position: relative; }
+    .mention-popover {
+      position: absolute; bottom: calc(100% + 6px); left: 16px; width: 260px;
+      background: var(--surface); border: 1.5px solid var(--primary); border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15,23,42,0.16); padding: 6px; display: none; z-index: 40;
+    }
+    .mention-popover.open { display: block; }
+    .mention-opt {
+      width: 100%; border: none; background: transparent; padding: 7px 10px; border-radius: 8px;
+      display: flex; align-items: center; gap: 9px; cursor: pointer; font-family: inherit;
+      font-size: 12.5px; font-weight: 600; color: var(--on-surface); text-align: left;
+    }
+    .mention-opt:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .attach-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .attach-chip {
+      border: 1px solid var(--outline); background: var(--surface-dim); color: var(--on-surface-variant);
+      padding: 4px 9px; border-radius: 7px; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .attach-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* METRICS, TOOLBAR, PILLS, TABLE, DRIVE */
     .metric-strip { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--outline); }
     .metric-val { font-size: 20px; font-weight: 800; display: block; }
     .metric-lbl { font-size: 12px; color: var(--on-surface-variant); }
-
     .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    .input, .select, .textarea {
-      padding: 8px 12px; border: 1px solid var(--outline-strong);
-      border-radius: var(--radius-sm); background: var(--surface);
-      color: var(--on-surface); font-family: inherit; font-size: 13px; outline: none;
-    }
+    .input, .select, .textarea { padding: 8px 12px; border: 1px solid var(--outline-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--on-surface); font-family: inherit; font-size: 13px; outline: none; }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
     .search-input { flex: 1; min-width: 200px; max-width: 320px; }
-
     .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: var(--radius-pill);
-      font-size: 11.5px; font-weight: 600;
-      background: var(--surface-container); color: var(--on-surface-variant); white-space: nowrap;
-    }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 600; background: var(--surface-container); color: var(--on-surface-variant); white-space: nowrap; }
     .pill.ok { background: var(--ok-bg); color: var(--ok); }
     .pill.warn { background: var(--warn-bg); color: var(--warn); }
     .pill.err { background: var(--error-bg); color: var(--error); }
@@ -457,26 +422,7 @@
     .pill.pause { background: var(--pause-bg); color: var(--pause); }
     .pill.outlook { background: var(--outlook-bg); color: var(--outlook); }
 
-    /* TAREFAS AGRUPADAS POR PROJETO */
-    .proj-group { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-md); margin-bottom: 12px; overflow: hidden; }
-    .proj-group-head {
-      padding: 11px 16px; background: var(--surface-dim); border-bottom: 1px solid var(--outline);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
-    }
-    .proj-group-head:hover { background: var(--surface-container); }
     .proj-color-bar { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
-    .proj-group-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-
-    .task-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--outline); cursor: pointer; }
-    .task-row:last-child { border-bottom: none; }
-    .task-row:hover { background: var(--surface-dim); }
-    .task-row.is-done { opacity: 0.5; }
-    .task-row.is-done .task-row-title { text-decoration: line-through; }
-    .task-chk { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
-    .task-row-title { font-size: 13.5px; font-weight: 600; }
-    .task-row-meta { font-size: 12px; color: var(--on-surface-variant); display: flex; align-items: center; gap: 8px; margin-top: 2px; }
-
-    /* TABELA */
     .table-card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-md); overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { text-align: left; padding: 13px 16px; font-size: 11.5px; font-weight: 700; color: var(--on-surface-variant); border-bottom: 1px solid var(--outline); white-space: nowrap; }
@@ -484,6 +430,7 @@
     tbody tr:last-child td { border-bottom: none; }
     tbody tr.row-click { cursor: pointer; }
     tbody tr.row-click:hover td { background: var(--surface-dim); }
+    tbody tr.is-open-tab td { background: var(--open-yellow-bg); }
 
     .phase-rail { display: flex; align-items: center; gap: 5px; min-width: 260px; }
     .phase-seg { flex: 1; display: flex; flex-direction: column; gap: 5px; }
@@ -493,42 +440,14 @@
     .phase-lbl { font-size: 10px; color: var(--on-surface-variant); text-align: center; opacity: 0.6; }
     .phase-seg.curr .phase-lbl { color: var(--primary); font-weight: 700; opacity: 1; }
 
-    /* PROJECT TABS (DUPLA GUIA) & PHASES (APENAS NA ABA SOBRE!) */
-    .clean-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--outline); margin: 0 0 20px; overflow-x: auto; }
-    .clean-tab {
-      border: none; background: transparent; padding: 9px 2px;
-      font-family: inherit; font-size: 13.5px; font-weight: 600;
-      color: var(--on-surface-variant); border-bottom: 2px solid transparent;
-      margin-bottom: -1px; cursor: pointer; white-space: nowrap;
-    }
-    .clean-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
-
     .project-phases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
     @media (max-width: 760px) { .project-phases { grid-template-columns: 1fr; } }
-    .p-phase-btn {
-      text-align: left; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--outline); background: var(--surface-dim); cursor: pointer; font-family: inherit;
-    }
+    .p-phase-btn { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--outline); background: var(--surface-dim); cursor: pointer; font-family: inherit; }
     .p-phase-btn.done { background: var(--ok-bg); border-color: transparent; }
     .p-phase-btn.curr { background: var(--primary-container); border-color: var(--primary); }
     .p-phase-num { font-size: 11px; font-weight: 700; color: var(--on-surface-variant); }
     .p-phase-name { font-size: 12.5px; font-weight: 700; color: var(--on-surface); margin-top: 2px; }
 
-    /* KANBAN */
-    .kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
-    @media (max-width: 1040px) { .kanban { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .kanban { grid-template-columns: 1fr; } }
-    .k-col { background: var(--surface-container); border-radius: 13px; padding: 11px; }
-    .k-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 10px; padding: 2px 4px; }
-    .k-card { background: var(--surface); border: 1px solid var(--outline); border-radius: 11px; padding: 12px; margin-bottom: 9px; cursor: pointer; }
-    .k-card:hover { border-color: var(--primary); }
-    .k-card.is-paused { border-left: 3.5px solid var(--pause); }
-    .k-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
-    .k-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-    .k-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--on-surface-variant); padding-top: 8px; border-top: 1px solid var(--outline); }
-    .k-actions { display: flex; gap: 4px; }
-
-    /* DRIVE */
     .drive-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .breadcrumbs { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .crumb-btn { border: none; background: transparent; color: var(--on-surface-variant); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 7px; }
@@ -541,10 +460,11 @@
     .drive-file-row:last-child { border-bottom: none; }
     .drive-file-row:hover { background: var(--surface-dim); }
 
-    /* TAP MODAL / RESUMO */
     .tap-kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 640px) { .tap-kv-grid { grid-template-columns: 1fr; } }
-    .tap-kv-lbl { font-size: 11px; font-weight: 700; color: var(--on-surface-variant); text-transform: uppercase; margin-bottom: 2px; }
+    .tap-kv-lbl { font-size: 11px; font-weight: 700; color: var(--on-surface-variant); text-transform: uppercase; margin-bottom: 3px; }
+    .task-file-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: var(--surface-dim); border: 1px solid var(--outline); font-size: 12px; font-weight: 600; color: var(--primary); cursor: pointer; margin: 0 6px 6px 0; }
+    .task-file-chip:hover { border-color: var(--primary); background: var(--primary-container); }
 
     /* FLUXO */
     .flow-page { max-width: 1240px; width: 100%; margin: 0 auto; padding: 26px 26px 56px; }
@@ -568,27 +488,21 @@
     /* MODALS & SWOT */
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 450; }
     .modal-bg.open { display: flex; }
-    .modal-box { background: var(--surface); border: 1px solid var(--outline); border-radius: 18px; max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px 26px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--outline); border-radius: 18px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px 26px; }
     .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
     @media (max-width: 620px) { .swot-grid { grid-template-columns: 1fr; } }
     .swot-box { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--outline); }
-    .swot-box h4 { font-size: 12px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .swot-box h4 { font-size: 12px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; }
     .swot-box ul { padding-left: 16px; font-size: 12.5px; line-height: 1.55; }
-    .swot-box li { margin-bottom: 4px; }
     .swot-s { background: #f0fdf4; border-color: #bbf7d0; } .swot-s h4 { color: #166534; }
     .swot-w { background: #fef2f2; border-color: #fecaca; } .swot-w h4 { color: #991b1b; }
     .swot-o { background: #eff6ff; border-color: #bfdbfe; } .swot-o h4 { color: #1e40af; }
     .swot-t { background: #fffbeb; border-color: #fde68a; } .swot-t h4 { color: #92400e; }
     body.dark .swot-s, body.dark .swot-w, body.dark .swot-o, body.dark .swot-t { background: var(--surface-dim); border-color: var(--outline-strong); }
-
     .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
     .form-group label { font-size: 12px; font-weight: 700; color: var(--on-surface-variant); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-
-    .task-detail-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 13px; border-radius: 11px; background: var(--surface-dim); border: 1px solid var(--outline); margin: 12px 0 16px; font-size: 13px; }
-    .task-file-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: var(--surface-dim); border: 1px solid var(--outline); font-size: 12.5px; font-weight: 600; color: var(--primary); cursor: pointer; margin: 0 7px 7px 0; }
-    .task-file-chip:hover { border-color: var(--primary); background: var(--primary-container); }
 
     .snackbar { position: fixed; bottom: 22px; right: 22px; background: var(--on-surface); color: var(--surface); padding: 11px 16px; border-radius: 11px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px); pointer-events: none; transition: 180ms; z-index: 600; }
     .snackbar.show { opacity: 1; transform: translateY(0); }
@@ -613,12 +527,10 @@
       <div class="brand-mark">LI</div>
       <div class="brand-name">Espaço LIEA · IEA</div>
     </div>
-
     <div class="mode-switch">
       <button class="mode-btn active" id="tabMainWorkspace" onclick="setMainMode('workspace')">💻 Área de Trabalho</button>
       <button class="mode-btn" id="tabMainFlow" onclick="setMainMode('flow')">🔀 Fluxo do Sistema</button>
     </div>
-
     <div class="studio-right">
       <select class="role-select" id="roleSelect" onchange="changeRole(this.value)">
         <option value="pmo">🛡️ PMO / Diretoria</option>
@@ -631,28 +543,18 @@
 
   <!-- WORKSPACE -->
   <div class="workspace-shell" id="viewWorkspace">
-    <!-- 1ª BARRA CURTA ESCURA (APENAS EM DUPLA GUIA) -->
     <aside class="short-rail" id="shortRail">
-      <button class="short-rail-btn active" id="sr-meu-espaco" onclick="selectSpace('meu-espaco')">
-        <span>🏠</span><span class="sr-lbl">Início</span>
-      </button>
-      <button class="short-rail-btn" id="sr-projetos" onclick="selectSpace('projetos')">
-        <span>📁</span><span class="sr-lbl">Projetos</span>
-      </button>
-      <button class="short-rail-btn" id="sr-iniciativas" onclick="selectSpace('iniciativas')">
-        <span>💡</span><span class="sr-lbl">Ideias</span>
-      </button>
-      <button class="short-rail-btn" id="sr-institucional" onclick="selectSpace('institucional')">
-        <span>🏛️</span><span class="sr-lbl">Inst.</span>
-      </button>
+      <button class="short-rail-btn active" id="sr-meu-espaco" onclick="selectSpace('meu-espaco')"><span>🏠</span><span class="sr-lbl">Início</span></button>
+      <button class="short-rail-btn" id="sr-projetos" onclick="selectSpace('projetos')"><span>📁</span><span class="sr-lbl">Projetos</span></button>
+      <button class="short-rail-btn" id="sr-iniciativas" onclick="selectSpace('iniciativas')"><span>💡</span><span class="sr-lbl">Ideias</span></button>
+      <button class="short-rail-btn" id="sr-institucional" onclick="selectSpace('institucional')"><span>🏛️</span><span class="sr-lbl">Inst.</span></button>
     </aside>
 
-    <!-- SIDEBAR (GUIAS + ABAS: ESPACOS + PROJETOS EXPANSÍVEL | DUPLA GUIA: APENAS SE O ESPAÇO TIVER >1 PÁGINA!) -->
     <nav class="context-sidebar" id="contextSidebar"></nav>
 
-    <!-- COLUNA DIREITA -->
     <div class="right-column">
-      <div class="horiz-subbar" id="horizSubbar"></div>
+      <!-- CABEÇALHO FIXO DO PROJETO / INSTITUCIONAL COM ABAS -->
+      <div class="project-sticky-head" id="stickyHead"></div>
       <main class="main-stage" id="workspaceContent"></main>
     </div>
   </div>
@@ -672,35 +574,26 @@
 
   <!-- MODALS -->
   <div class="modal-bg" id="swotModal" onclick="if(event.target===this) closeModal('swotModal')"><div class="modal-box" id="swotBody"></div></div>
-  <div class="modal-bg" id="taskDetailModal" onclick="if(event.target===this) closeModal('taskDetailModal')"><div class="modal-box" id="taskDetailBody"></div></div>
-  <div class="modal-bg" id="filePreviewModal" onclick="if(event.target===this) closeModal('filePreviewModal')"><div class="modal-box" id="filePreviewBody"></div></div>
+  <div class="modal-bg" id="filePreviewModal" onclick="if(event.target===this) closeModal('filePreviewModal')"><div class="modal-box" style="max-width:560px;" id="filePreviewBody"></div></div>
+  <div class="modal-bg" id="actionConfirmModal" onclick="if(event.target===this) closeModal('actionConfirmModal')"><div class="modal-box" style="max-width:460px;" id="actionConfirmBody"></div></div>
 
-  <!-- MODAL: NOVO AVISO NO MURAL -->
+  <!-- MODAL: NOVO AVISO -->
   <div class="modal-bg" id="noticeModal" onclick="if(event.target===this) closeModal('noticeModal')">
     <div class="modal-box" style="max-width:460px;">
-      <div class="section-head" style="margin-bottom:14px;">
-        <div class="section-title" style="font-size:16.5px;">Publicar Aviso no Mural</div>
-        <button class="btn btn-text btn-sm" onclick="closeModal('noticeModal')">✕</button>
-      </div>
+      <div class="section-head"><div class="section-title">Publicar Aviso no Mural</div><button class="btn btn-text btn-sm" onclick="closeModal('noticeModal')">✕</button></div>
       <div class="form-group"><label>Título *</label><input class="input" id="noticeTitle" placeholder="Ex: Reunião Geral LIEA"></div>
       <div class="form-group"><label>Categoria</label><select class="select" id="noticeTag"><option>Coordenação</option><option>PMO</option><option>Administrativo</option></select></div>
       <div class="form-group"><label>Mensagem *</label><textarea class="textarea" id="noticeText" rows="3"></textarea></div>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button class="btn btn-text" onclick="closeModal('noticeModal')">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveNotice()">Publicar</button>
-      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;"><button class="btn btn-text" onclick="closeModal('noticeModal')">Cancelar</button><button class="btn btn-primary" onclick="saveNotice()">Publicar</button></div>
     </div>
   </div>
 
-  <!-- MODAL: NOVO PROJETO (TAP) -->
+  <!-- MODAL: NOVO PROJETO -->
   <div class="modal-bg" id="tapModal" onclick="if(event.target===this) closeModal('tapModal')">
     <div class="modal-box">
-      <div class="section-head" style="margin-bottom:14px;">
-        <div class="section-title" style="font-size:16.5px;">Novo Projeto · TAP LIEA</div>
-        <button class="btn btn-text btn-sm" onclick="closeModal('tapModal')">✕</button>
-      </div>
+      <div class="section-head"><div class="section-title">Novo Projeto · TAP LIEA</div><button class="btn btn-text btn-sm" onclick="closeModal('tapModal')">✕</button></div>
       <input type="hidden" id="tapFromInitId">
-      <div class="form-group"><label>Nome do Projeto *</label><input class="input" id="tapName" placeholder="Ex: Mapeamento Agroambiental 2027"></div>
+      <div class="form-group"><label>Nome do Projeto *</label><input class="input" id="tapName"></div>
       <div class="form-row">
         <div class="form-group"><label>Patrocinador</label><input class="input" id="tapSponsor" value="Diretoria IEA"></div>
         <div class="form-group"><label>PMO Responsável</label><input class="input" id="tapGp" value="Matheus Fernandes"></div>
@@ -711,53 +604,38 @@
       </div>
       <div class="form-group"><label>Justificativa &amp; Objetivo Geral *</label><textarea class="textarea" id="tapObj" rows="2"></textarea></div>
       <div class="form-row">
-        <div class="form-group"><label>4.1 Escopo Incluído</label><textarea class="textarea" id="tapScope" rows="2"></textarea></div>
+        <div class="form-group"><label>4.1 Incluído</label><textarea class="textarea" id="tapScope" rows="2"></textarea></div>
         <div class="form-group"><label>4.2 Fora do Escopo</label><textarea class="textarea" id="tapOut" rows="2"></textarea></div>
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
-        <button class="btn btn-text" onclick="closeModal('tapModal')">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveTap()">Criar Projeto</button>
-      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;"><button class="btn btn-text" onclick="closeModal('tapModal')">Cancelar</button><button class="btn btn-primary" onclick="saveTap()">Criar Projeto</button></div>
     </div>
   </div>
 
   <!-- MODAL: NOVA INICIATIVA -->
   <div class="modal-bg" id="initModal" onclick="if(event.target===this) closeModal('initModal')">
     <div class="modal-box" style="max-width:460px;">
-      <div class="section-head" style="margin-bottom:14px;">
-        <div class="section-title" style="font-size:16.5px;">Nova Iniciativa</div>
-        <button class="btn btn-text btn-sm" onclick="closeModal('initModal')">✕</button>
-      </div>
+      <div class="section-head"><div class="section-title">Nova Iniciativa</div><button class="btn btn-text btn-sm" onclick="closeModal('initModal')">✕</button></div>
       <div class="form-group"><label>Título *</label><input class="input" id="initTitle"></div>
       <div class="form-row">
         <div class="form-group"><label>Impacto</label><select class="select" id="initImpact"><option>Alto</option><option>Médio</option><option>Baixo</option></select></div>
         <div class="form-group"><label>Esforço</label><select class="select" id="initEffort"><option>Baixo</option><option selected>Médio</option><option>Alto</option></select></div>
       </div>
       <div class="form-group"><label>Descrição *</label><textarea class="textarea" id="initDesc" rows="3"></textarea></div>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button class="btn btn-text" onclick="closeModal('initModal')">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveInit()">Registrar</button>
-      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;"><button class="btn btn-text" onclick="closeModal('initModal')">Cancelar</button><button class="btn btn-primary" onclick="saveInit()">Registrar</button></div>
     </div>
   </div>
 
   <!-- MODAL: NOVA TAREFA -->
   <div class="modal-bg" id="taskModal" onclick="if(event.target===this) closeModal('taskModal')">
     <div class="modal-box" style="max-width:460px;">
-      <div class="section-head" style="margin-bottom:14px;">
-        <div class="section-title" style="font-size:16.5px;">Nova Tarefa</div>
-        <button class="btn btn-text btn-sm" onclick="closeModal('taskModal')">✕</button>
-      </div>
+      <div class="section-head"><div class="section-title">Nova Tarefa</div><button class="btn btn-text btn-sm" onclick="closeModal('taskModal')">✕</button></div>
       <div class="form-group"><label>Título *</label><input class="input" id="taskTitle"></div>
       <div class="form-group"><label>Descrição</label><textarea class="textarea" id="taskDesc" rows="2"></textarea></div>
       <div class="form-row">
-        <div class="form-group"><label>Responsável</label><input class="input" id="taskOwner" value="Matheus Fernandes"></div>
+        <div class="form-group"><label>Responsável</label><select class="select" id="taskOwner"><option>Matheus Fernandes</option><option>Lucas Oliveira</option><option>Mariana Costa</option><option>Rafael Souza</option><option>Carla Mendes</option></select></div>
         <div class="form-group"><label>Prazo</label><input type="date" class="input" id="taskDue" value="2026-12-18"></div>
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button class="btn btn-text" onclick="closeModal('taskModal')">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveTask()">Adicionar</button>
-      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;"><button class="btn btn-text" onclick="closeModal('taskModal')">Cancelar</button><button class="btn btn-primary" onclick="saveTask()">Adicionar</button></div>
     </div>
   </div>
 
@@ -773,46 +651,44 @@
       { k: 'done', lbl: 'Concluído' }
     ];
 
+    const TEAM_DIRECTORY = [
+      { name: 'Matheus Fernandes', initials: 'MF', color: '#5b46e8', role: 'PMO' },
+      { name: 'Lucas Oliveira',    initials: 'LO', color: '#0891b2', role: 'TI / Dados' },
+      { name: 'Mariana Costa',     initials: 'MC', color: '#16a34a', role: 'Operações' },
+      { name: 'Rafael Souza',      initials: 'RS', color: '#d97706', role: 'Comercial' },
+      { name: 'Carla Mendes',      initials: 'CM', color: '#db2777', role: 'Infraestrutura' },
+      { name: 'Ana Paula',         initials: 'AP', color: '#0d9488', role: 'Coordenação' }
+    ];
+
+    function renderAvatarStack(names) {
+      const list = (names && names.length) ? names : ['Matheus Fernandes'];
+      const shown = list.slice(0, 3);
+      const extra = list.length - shown.length;
+      return `<div class="avatar-stack">
+        ${shown.map(nm => {
+          const m = TEAM_DIRECTORY.find(x => x.name === nm) || { initials: nm.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(), color: '#64748b' };
+          return `<span class="av-circle" style="background:${m.color};" title="${nm}">${m.initials}</span>`;
+        }).join('')}
+        ${extra > 0 ? `<span class="av-circle av-more" title="${list.slice(3).join(', ')}">+${extra}</span>` : ''}
+      </div>`;
+    }
+
     const PROTOTYPES = {
       1: {
         name: 'Protótipo 1 · Guias + Abas',
-        justification: 'Uma única barra lateral limpa com as 4 guias principais (com Projetos expansível em árvore) combinada a uma barra horizontal de abas que só aparece quando a página realmente possui sub-visões (como Sobre, Tarefas e Arquivos dentro de um projeto).',
-        strengths: [
-          'Visual extremamente limpo: páginas únicas (Meu Espaço, Tabela de Projetos, Iniciativas) não têm barras extras',
-          'Menu expansível em Projetos mantém a lateral organizada mesmo com muitos projetos',
-          'Aproveitamento máximo de largura horizontal para o Kanban, Drive e Tabela Geral'
-        ],
-        weaknesses: [
-          'Com Projetos expandido, o menu lateral pode exigir rolagem se houver mais de 15 projetos simultâneos',
-          'Alternância de projeto exige que o menu de Projetos esteja expandido'
-        ],
-        opportunities: [
-          'Estrutura mais simples e rápida de implementar no MVP',
-          'Fácil adicionar novas abas dentro de um projeto (ex: Cronograma) sem alterar a lateral'
-        ],
-        threat: [
-          'Se a carteira crescer para 30+ projetos, a árvore dentro da mesma barra de guias pode ficar longa'
-        ]
+        justification: 'Uma única barra lateral limpa com Projetos expansível + cabeçalho fixo do projeto com abas (Sobre, Tarefas, Arquivos e abas dinâmicas para tarefas e arquivos abertos).',
+        strengths: ['Máxima largura útil para Kanban, Gantt, Matriz e Chat de Tarefas', 'Páginas únicas (Meu Espaço, Tabela de Projetos, Iniciativas) ficam sem barras extras', 'Abas dinâmicas permitem trabalhar em múltiplas tarefas sem perder o quadro'],
+        weaknesses: ['Com Projetos expandido, 20+ projetos podem exigir rolagem na lateral'],
+        opportunities: ['Base mais rápida e enxuta para o MVP do LIEA', 'Suporta facilmente múltiplos métodos de visualização de tarefas'],
+        threat: ['Em carteiras muito grandes, exige filtro ou arquivamento de projetos encerrados na árvore']
       },
       2: {
         name: 'Protótipo 2 · Dupla Guia',
-        justification: 'Separa totalmente a navegação macro (barra curta escura) da navegação de subpáginas (segunda barra). A segunda barra só existe quando o espaço tem mais de uma página (Projetos e Institucional), deixando Meu Espaço e Iniciativas em tela cheia.',
-        strengths: [
-          'Zero desperdício de espaço: Meu Espaço e Iniciativas ocupam 100% da tela sem barra lateral vazia',
-          'Em Projetos, a segunda barra fica 100% dedicada à lista de projetos (escala muito bem para 30+ projetos)',
-          'Cada barra tem uma função única e inequívoca'
-        ],
-        weaknesses: [
-          'Quando a segunda barra está ativa (Projetos e Institucional), ocupa ~300px da largura total',
-          'A mudança de presença/ausência da segunda barra cria uma pequena variação visual ao alternar entre guias'
-        ],
-        opportunities: [
-          'Arquitetura mais escalável para o crescimento futuro do LIEA com dezenas de projetos paralelos',
-          'Permite agrupar projetos por programa ou ano dentro da segunda barra no futuro'
-        ],
-        threat: [
-          'Em telas pequenas (notebooks 13"), o Kanban dentro de Projetos fica um pouco mais estreito com as duas barras abertas'
-        ]
+        justification: 'Trilho curto escuro para os 4 macro-espaços + segunda barra lateral que só aparece quando o espaço possui múltiplas páginas (Projetos e Institucional).',
+        strengths: ['Separação total de funções entre as duas barras', 'Em Projetos, a 2ª barra inteira fica dedicada à lista de projetos', 'Meu Espaço e Iniciativas usam 100% da largura da tela'],
+        weaknesses: ['Dentro de Projetos, duas barras laterais ocupam ~300px em notebooks 13"'],
+        opportunities: ['Melhor escalabilidade quando o LIEA tiver dezenas de projetos ativos simultâneos'],
+        threat: ['Em telas menores, precisa recolher a segunda barra para o Kanban e chat respirarem']
       }
     };
 
@@ -822,11 +698,12 @@
       mainMode: 'workspace',
       role: 'pmo',
       space: 'meu-espaco',
-      projectsExpanded: true, // menu expansível no Protótipo 1
+      projectsExpanded: true,
       activeProjectId: null,
-      projectTab: 'sobre',    // 'sobre' | 'tarefas' | 'docs'
-      instTab: 'okrs',        // 'okrs' | 'playbook' | 'licoes'
-      homeTaskTab: 'open',    // 'open' | 'done'
+      projectTab: 'sobre',       // 'sobre' | 'tarefas' | 'docs' | 'task:<id>' | 'file:<key>'
+      taskMethod: 'kanban',      // 'kanban' | 'lista' | 'gantt' | 'eisenhower'
+      openTabsByProj: {},        // { [projId]: [ { type:'task', id, label } | { type:'file', key, label, path, file, isTap } ] }
+      instTab: 'okrs',
       noticeIdx: 0,
       drivePath: [],
       search: '',
@@ -836,22 +713,25 @@
       flowInspected: null
     };
 
+    function getOpenTabs(projId) {
+      state.openTabsByProj[projId] = state.openTabsByProj[projId] || [];
+      return state.openTabsByProj[projId];
+    }
+    function isTaskOpenInTab(projId, taskId) {
+      return getOpenTabs(projId).some(t => t.type === 'task' && t.id === taskId);
+    }
+
+    const NOTICE_BANNERS = {
+      pmo: `<svg class="notice-bg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="nb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#3730a3"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><rect width="1100" height="260" fill="url(#nb1)"/><circle cx="920" cy="70" r="140" fill="rgba(255,255,255,0.08)"/><circle cx="840" cy="210" r="110" fill="rgba(56,189,248,0.16)"/><rect x="770" y="65" width="190" height="120" rx="14" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><rect x="792" y="88" width="90" height="10" rx="5" fill="rgba(255,255,255,0.55)"/><rect x="792" y="108" width="142" height="7" rx="3.5" fill="rgba(255,255,255,0.28)"/><rect x="792" y="148" width="68" height="20" rx="10" fill="#38bdf8"/></svg>`,
+      agro: `<svg class="notice-bg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="nb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="55%" stop-color="#0f766e"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs><rect width="1100" height="260" fill="url(#nb2)"/><path d="M0 210 Q280 140 540 190 T1100 130 L1100 260 L0 260 Z" fill="rgba(255,255,255,0.08)"/><path d="M580 260 Q760 110 920 155 T1100 70" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6,6"/><circle cx="835" cy="128" r="14" fill="rgba(134,239,172,0.35)"/><circle cx="835" cy="128" r="6" fill="#fff"/></svg>`,
+      adm: `<svg class="notice-bg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="nb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect width="1100" height="260" fill="url(#nb3)"/><circle cx="950" cy="130" r="150" fill="rgba(251,191,36,0.14)"/><rect x="780" y="54" width="175" height="150" rx="16" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><rect x="780" y="54" width="175" height="36" rx="16" fill="rgba(251,191,36,0.35)"/></svg>`
+    };
+
     function createDefaultDrive(code) {
       return {
         folders: [
-          {
-            name: '01. TAP e Governança',
-            folders: [{ name: 'Aprovações', folders: [], files: [{ name: 'Assinaturas_TAP.pdf', date: '02/12', author: 'PMO', size: '180 KB' }] }],
-            files: [{ name: `TAP_LIEA_${code}.docx`, date: '01/12', author: 'PMO', size: '310 KB', isTap: true }]
-          },
-          {
-            name: '02. Planejamento e Orçamento',
-            folders: [],
-            files: [
-              { name: 'Cronograma_Entregaveis.xlsx', date: '03/12', author: 'PMO', size: '215 KB' },
-              { name: 'Planilha_Deslocamentos.xlsx', date: '03/12', author: 'Financeiro', size: '140 KB' }
-            ]
-          },
+          { name: '01. TAP e Governança', folders: [{ name: 'Aprovações', folders: [], files: [{ name: 'Assinaturas_TAP.pdf', date: '02/12', author: 'PMO', size: '180 KB' }] }], files: [{ name: `TAP_LIEA_${code}.docx`, date: '01/12', author: 'PMO', size: '310 KB', isTap: true }] },
+          { name: '02. Planejamento e Orçamento', folders: [], files: [{ name: 'Cronograma_Entregaveis.xlsx', date: '03/12', author: 'PMO', size: '215 KB' }, { name: 'Planilha_Deslocamentos.xlsx', date: '03/12', author: 'Financeiro', size: '140 KB' }] },
           { name: '03. Atas de Reunião', folders: [], files: [{ name: 'Ata_Kickoff.pdf', date: '01/12', author: 'Matheus', size: '190 KB' }] },
           { name: '04. Entregáveis', folders: [], files: [{ name: 'Checklist_Aceite.pdf', date: '03/12', author: 'Coord. Técnica', size: '128 KB' }] }
         ],
@@ -865,17 +745,14 @@
         patrocinador: 'Diretoria Institucional IEA',
         gestaoGeral: 'Coordenação LIEA',
         pmo: 'Coordenação PMO',
-        coordTecnica: 'Coordenação Científica / Técnica',
         municipios: '78 municípios (ES)',
-        periodo: '01/12/2026 a 30/06/2027',
         duracao: '7 meses',
         orcamento: 'R$ 85.000',
         justificativa: 'Padronizar a gestão e dar escala aos projetos estratégicos agroambientais.',
         objetivoGeral: 'Entregar solução padronizada com rastreabilidade de escopo, prazo e evidências.',
         escopoIncluido: 'Planejamento, execução em campo/sistema, validação técnica e entrega formal.',
         escopoExcluido: 'Demandas fora do escopo territorial aprovado e sistemas legados.',
-        metodologia: 'Abordagem híbrida baseada no PMBOK: planejamento preditivo para escopo, cronograma, orçamento e governança; ciclos iterativos para prototipagem, testes e ajustes.',
-        criteriosAceite: 'Entregáveis validados pelo PMO e Coordenação Técnica com evidência documental no Drive.',
+        metodologia: 'Abordagem híbrida PMBOK: planejamento preditivo + ciclos iterativos validados por marcos.',
         aprovacoes: [
           { papel: 'Diretoria Institucional', nome: 'Aprovado', ok: true },
           { papel: 'Gestão do Projeto / PMO', nome: 'Coordenação PMO', ok: true },
@@ -887,66 +764,12 @@
       }, overrides);
     }
 
-    const NOTICE_BANNERS = {
-      pmo: `<svg class="notice-bg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="nb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#3730a3"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
-        <rect width="1100" height="260" fill="url(#nb1)"/>
-        <circle cx="920" cy="70" r="140" fill="rgba(255,255,255,0.08)"/>
-        <circle cx="840" cy="210" r="110" fill="rgba(56,189,248,0.16)"/>
-        <path d="M680 260 L820 90 L960 170 L1100 40 L1100 260 Z" fill="rgba(255,255,255,0.07)"/>
-        <rect x="770" y="65" width="190" height="120" rx="14" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-        <rect x="792" y="88" width="90" height="10" rx="5" fill="rgba(255,255,255,0.55)"/>
-        <rect x="792" y="108" width="142" height="7" rx="3.5" fill="rgba(255,255,255,0.28)"/>
-        <rect x="792" y="124" width="120" height="7" rx="3.5" fill="rgba(255,255,255,0.28)"/>
-        <rect x="792" y="148" width="68" height="20" rx="10" fill="#38bdf8"/>
-      </svg>`,
-      agro: `<svg class="notice-bg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="nb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="55%" stop-color="#0f766e"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>
-        <rect width="1100" height="260" fill="url(#nb2)"/>
-        <path d="M0 210 Q280 140 540 190 T1100 130 L1100 260 L0 260 Z" fill="rgba(255,255,255,0.08)"/>
-        <path d="M580 260 Q760 110 920 155 T1100 70" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6,6"/>
-        <circle cx="835" cy="128" r="14" fill="rgba(134,239,172,0.35)"/>
-        <circle cx="835" cy="128" r="6" fill="#ffffff"/>
-        <circle cx="945" cy="96" r="18" fill="rgba(134,239,172,0.28)"/>
-        <circle cx="945" cy="96" r="7" fill="#ffffff"/>
-      </svg>`,
-      adm: `<svg class="notice-bg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="nb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
-        <rect width="1100" height="260" fill="url(#nb3)"/>
-        <circle cx="950" cy="130" r="150" fill="rgba(251,191,36,0.14)"/>
-        <rect x="780" y="54" width="175" height="150" rx="16" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-        <rect x="780" y="54" width="175" height="36" rx="16" fill="rgba(251,191,36,0.35)"/>
-        <circle cx="820" cy="120" r="9" fill="rgba(255,255,255,0.35)"/><circle cx="868" cy="120" r="9" fill="rgba(255,255,255,0.35)"/><circle cx="916" cy="120" r="9" fill="#fbbf24"/>
-        <circle cx="820" cy="158" r="9" fill="rgba(255,255,255,0.22)"/><circle cx="868" cy="158" r="9" fill="rgba(255,255,255,0.22)"/><circle cx="916" cy="158" r="9" fill="rgba(255,255,255,0.22)"/>
-      </svg>`
-    };
-
     const db = {
       notices: [
-        {
-          id: 1, theme: 'pmo', tag: 'Coordenação', author: 'Coordenação PMO · IEA', date: 'Hoje · 09:30',
-          title: 'Novo padrão de abertura de projetos via TAP',
-          teaser: 'A partir de janeiro, todo projeto do LIEA nasce com TAP aprovado e pastas padronizadas no Drive.',
-          fullText: 'A partir de janeiro de 2027, todos os novos projetos do Laboratório de Informações Estratégicas Agroambientais (LIEA) deverão ser formalizados por meio do Termo de Abertura do Projeto (TAP) antes da alocação da equipe.\n\nO objetivo é garantir escopo claro, previsibilidade de orçamento e escalabilidade para tocar dezenas de projetos em paralelo. O modelo oficial do TAP já está disponível diretamente na aba Arquivos de cada projeto.'
-        },
-        {
-          id: 4, isPoll: true, theme: 'adm', tag: '📊 Enquete Ativa', author: 'Grupo de Estruturação', date: 'Aberta até sexta',
-          title: 'Qual modelo de navegação você prefere para o Espaço LIEA?',
-          teaser: 'Clique aqui para votar e acompanhar o resultado em tempo real com a equipe.',
-          fullText: 'Ajude a escolher a estrutura oficial da nossa nova intranet:'
-        },
-        {
-          id: 2, theme: 'agro', tag: 'Operações', author: 'Coordenação de Campo', date: 'Ontem · 16:10',
-          title: 'Expansão Rotas Rurais ES alcança 78 municípios',
-          teaser: 'Nova fase de validação em campo e sincronização offline entra em operação com os representantes municipais.',
-          fullText: 'O projeto Rotas Rurais no Espírito Santo entrou na etapa de execução ampliada contemplando todos os 78 municípios previstos no TAP.\n\nAs equipes técnicas e representantes municipais já contam com o novo fluxo de validação offline e painel centralizado. Os indicadores atualizados de cobertura podem ser acompanhados no projeto PRJ-002.'
-        },
-        {
-          id: 3, theme: 'adm', tag: 'Administrativo', author: 'Diretoria Institucional', date: '02/12',
-          title: 'Calendário de recesso e escala de plantão técnico',
-          teaser: 'Confira as datas de funcionamento da sede e os contatos de plantão para campo e TI no fim de ano.',
-          fullText: 'A escala de plantão das equipes de TI, campo e suporte administrativo para o período de final de ano foi aprovada pela coordenação.\n\nLembramos que demandas urgentes de projetos em execução devem ser sinalizadas com a tag Paralisado ou comunicadas ao responsável de plantão indicado na pasta Institucional.'
-        }
+        { id: 1, theme: 'pmo', tag: 'Coordenação', author: 'Coordenação PMO · IEA', date: 'Hoje · 09:30', title: 'Novo padrão de abertura de projetos via TAP', teaser: 'A partir de janeiro, todo projeto do LIEA nasce com TAP aprovado e pastas padronizadas no Drive.', fullText: 'A partir de janeiro de 2027, todos os novos projetos do LIEA deverão ser formalizados por meio do Termo de Abertura do Projeto (TAP) antes da alocação da equipe.\n\nO modelo oficial do TAP já está disponível na aba Arquivos de cada projeto.' },
+        { id: 4, isPoll: true, theme: 'adm', tag: '📊 Enquete Ativa', author: 'Grupo de Estruturação', date: 'Aberta até sexta', title: 'Qual modelo de navegação você prefere para o Espaço LIEA?', teaser: 'Clique para votar e acompanhar o resultado em tempo real com a equipe.', fullText: '' },
+        { id: 2, theme: 'agro', tag: 'Operações', author: 'Coordenação de Campo', date: 'Ontem · 16:10', title: 'Expansão Rotas Rurais ES alcança 78 municípios', teaser: 'Nova fase de validação em campo e sincronização offline entra em operação.', fullText: 'O projeto Rotas Rurais no Espírito Santo entrou na etapa de execução ampliada contemplando todos os 78 municípios previstos no TAP.' },
+        { id: 3, theme: 'adm', tag: 'Administrativo', author: 'Diretoria Institucional', date: '02/12', title: 'Calendário de recesso e escala de plantão técnico', teaser: 'Confira as datas de funcionamento da sede e os contatos de plantão.', fullText: 'A escala de plantão das equipes de TI, campo e suporte administrativo para o período de final de ano foi aprovada pela coordenação.' }
       ],
       agenda: [
         { start: '09:30', end: '10:15', title: 'Alinhamento Semanal PMO', place: 'Microsoft Teams', state: 'past' },
@@ -957,26 +780,51 @@
         question: 'Qual modelo de navegação você prefere para o Espaço LIEA?',
         votedIdx: null,
         options: [
-          { label: 'Guias + Abas (Menu expansível + barra horizontal)', votes: 9 },
-          { label: 'Dupla Guia (Trilho curto + lista contextual)', votes: 6 },
-          { label: 'Quero testar mais antes de decidir', votes: 2 }
+          { label: 'Guias + Abas', votes: 9 },
+          { label: 'Dupla Guia', votes: 6 },
+          { label: 'Quero testar mais', votes: 2 }
         ]
       },
       projects: [
         {
           id: 1, code: 'PRJ-001', color: '#5b46e8', name: 'Espaço de Trabalho LIEA', area: 'PMO',
           gp: 'Matheus Fernandes', okr: 'OKR 2', phase: 1, health: 'ok', deadline: '15/02/2027', tapApproved: true,
-          tap: createOfficialTap({
-            municipios: 'Sede IEA / LIEA', orcamento: 'R$ 35.000', duracao: '3 meses',
-            justificativa: 'Substituir o Monday por uma plataforma própria centralizada e intuitiva.',
-            objetivoGeral: 'Implantar o Espaço de Trabalho LIEA unindo Intranet, Gestão de Projetos e Drive.'
-          }),
+          tap: createOfficialTap({ municipios: 'Sede IEA / LIEA', orcamento: 'R$ 35.000', duracao: '3 meses', justificativa: 'Substituir o Monday por uma plataforma própria.', objetivoGeral: 'Implantar o Espaço de Trabalho LIEA.' }),
           drive: createDefaultDrive('PRJ-001'),
           tasks: [
-            { id: 11, title: 'Validar Guias + Abas vs Dupla Guia com o grupo', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'PMO'], due: '08/12', status: 'doing', paused: false, desc: 'Apresentar os dois protótipos refinados para decisão do layout final.', files: [{ label: '📄 TAP_LIEA_PRJ-001.docx', path: ['01. TAP e Governança'] }] },
-            { id: 12, title: 'Fechar matriz de níveis de acesso', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira'], due: '10/12', status: 'todo', paused: true, pauseReason: 'Aguardando alinhamento com a Diretoria', desc: 'Confirmar permissões de Colaborador, Gerente e PMO.', files: [{ label: '📁 01. TAP e Governança', path: ['01. TAP e Governança'] }] },
-            { id: 13, title: 'Mapear integração com Outlook e Banco Central', owner: 'Lucas Oliveira', team: ['Lucas Oliveira'], due: '16/12', status: 'todo', paused: false, desc: 'Conectar agenda diária do Outlook e dados financeiros de projetos.', files: [] },
-            { id: 14, title: 'Consolidar modelo oficial do TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes'], due: '03/12', status: 'done', paused: false, desc: 'Estruturar o TAP oficial como arquivo no Drive do projeto.', files: [{ label: '📄 TAP_LIEA_PRJ-001.docx', path: ['01. TAP e Governança'] }] }
+            {
+              id: 11, title: 'Validar protótipo final com o grupo', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira', 'Mariana Costa'],
+              due: '08/12', startPct: 10, widthPct: 35, quad: 'q1', status: 'doing', paused: false,
+              desc: 'Apresentar os 4 métodos de gestão de tarefas, abas dedicadas por tarefa e Home minimalista.',
+              files: [{ label: '📄 TAP_LIEA_PRJ-001.docx', path: ['01. TAP e Governança'], isTap: true }, { label: '📁 02. Planejamento e Orçamento', path: ['02. Planejamento e Orçamento'] }],
+              comments: [
+                { author: 'Matheus Fernandes', time: 'Hoje · 14:20', text: 'Subi a nova versão com Kanban, Lista, Gantt e Eisenhower. @Lucas Oliveira pode revisar a integração com Outlook?' },
+                { author: 'Lucas Oliveira', time: 'Hoje · 14:42', text: 'Perfeito! A API do Graph para agenda diária do Outlook é bem direta.' }
+              ]
+            },
+            {
+              id: 12, title: 'Fechar matriz de níveis de acesso', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira'],
+              due: '10/12', startPct: 25, widthPct: 30, quad: 'q2', status: 'todo', paused: true, pauseReason: 'Aguardando retorno da Diretoria sobre acesso de parceiros externos',
+              desc: 'Confirmar permissões de Colaborador, Gerente e PMO.',
+              files: [{ label: '📁 01. TAP e Governança', path: ['01. TAP e Governança'] }],
+              comments: [
+                { type: 'pause', author: 'Matheus Fernandes', time: 'Ontem · 17:10', text: '⏸ Tarefa paralisada em A Fazer: Aguardando retorno da Diretoria sobre acesso de parceiros externos' }
+              ]
+            },
+            {
+              id: 13, title: 'Mapear integração com Banco Central', owner: 'Lucas Oliveira', team: ['Lucas Oliveira', 'Carla Mendes'],
+              due: '16/12', startPct: 45, widthPct: 40, quad: 'q2', status: 'todo', paused: false,
+              desc: 'Definir endpoints de orçamento e centros de custo por projeto.',
+              files: [{ label: '📄 Cronograma_Entregaveis.xlsx', path: ['02. Planejamento e Orçamento'] }],
+              comments: []
+            },
+            {
+              id: 14, title: 'Consolidar modelo oficial do TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Ana Paula', 'Mariana Costa', 'Rafael Souza'],
+              due: '03/12', startPct: 0, widthPct: 22, quad: 'q3', status: 'done', paused: false,
+              desc: 'Estruturar o TAP oficial como arquivo no Drive do projeto.',
+              files: [{ label: '📄 TAP_LIEA_PRJ-001.docx', path: ['01. TAP e Governança'], isTap: true }],
+              comments: [{ type: 'sys', text: '✓ Tarefa concluída por Matheus Fernandes em 03/12' }]
+            }
           ]
         },
         {
@@ -985,8 +833,8 @@
           tap: createOfficialTap({ municipios: '78 municípios (ES)', orcamento: 'R$ 145.000', duracao: '8 meses' }),
           drive: createDefaultDrive('PRJ-002'),
           tasks: [
-            { id: 21, title: 'Validar fluxo offline com representantes municipais', owner: 'Lucas Oliveira', team: ['Lucas Oliveira'], due: '14/12', status: 'doing', paused: false, desc: 'Testar sincronização em campo sem internet.', files: [{ label: '📁 02. Planejamento', path: ['02. Planejamento e Orçamento'] }] },
-            { id: 22, title: 'Revisar indicadores de cobertura por município', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira'], due: '11/12', status: 'todo', paused: false, desc: 'Conferir metas de municípios previstos no TAP.', files: [{ label: '📄 Cronograma_Entregaveis.xlsx', path: ['02. Planejamento e Orçamento'] }] }
+            { id: 21, title: 'Validar fluxo offline com representantes', owner: 'Lucas Oliveira', team: ['Lucas Oliveira', 'Mariana Costa'], due: '14/12', startPct: 15, widthPct: 45, quad: 'q1', status: 'doing', paused: false, desc: 'Testar sincronização em campo sem internet.', files: [{ label: '📁 02. Planejamento e Orçamento', path: ['02. Planejamento e Orçamento'] }], comments: [] },
+            { id: 22, title: 'Revisar indicadores de cobertura municipal', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Lucas Oliveira'], due: '11/12', startPct: 30, widthPct: 32, quad: 'q1', status: 'todo', paused: false, desc: 'Conferir metas de municípios previstos no TAP.', files: [{ label: '📄 Cronograma_Entregaveis.xlsx', path: ['02. Planejamento e Orçamento'] }], comments: [] }
           ]
         },
         {
@@ -995,26 +843,16 @@
           tap: createOfficialTap({ municipios: 'Corporativo IEA', orcamento: 'R$ 18.000', duracao: '4 meses' }),
           drive: createDefaultDrive('PRJ-003'),
           tasks: [
-            { id: 31, title: 'Publicar Playbook híbrido PMBOK', owner: 'Mariana Costa', team: ['Mariana Costa'], due: '20/12', status: 'review', paused: false, desc: 'Disponibilizar guia resumido das 5 fases.', files: [{ label: '📁 04. Entregáveis', path: ['04. Entregáveis'] }] }
+            { id: 31, title: 'Publicar Playbook híbrido PMBOK', owner: 'Mariana Costa', team: ['Mariana Costa', 'Ana Paula'], due: '20/12', startPct: 50, widthPct: 35, quad: 'q2', status: 'review', paused: false, desc: 'Disponibilizar guia resumido das 5 fases.', files: [{ label: '📁 04. Entregáveis', path: ['04. Entregáveis'] }], comments: [] }
           ]
         },
         {
           id: 4, code: 'PRJ-004', color: '#d97706', name: 'Painel Público Agroambiental', area: 'Tecnologia',
           gp: 'Rafael Souza', okr: 'OKR 3', phase: 0, health: 'ok', deadline: '30/04/2027', tapApproved: false,
-          tap: createOfficialTap({
-            municipios: 'SP e ES', orcamento: 'R$ 64.000', duracao: '6 meses',
-            aprovacoes: [
-              { papel: 'Diretoria Institucional', nome: 'Pendente', ok: false },
-              { papel: 'Gestão do Projeto / PMO', nome: 'Pendente', ok: false },
-              { papel: 'Líder Técnico', nome: 'Rafael Souza', ok: true },
-              { papel: 'Líder de TI', nome: 'Lucas Oliveira', ok: true },
-              { papel: 'Administrativo / Financeiro', nome: 'Pendente', ok: false },
-              { papel: 'Patrocinador', nome: 'Pendente', ok: false }
-            ]
-          }),
+          tap: createOfficialTap({ municipios: 'SP e ES', orcamento: 'R$ 64.000', duracao: '6 meses', aprovacoes: [{ papel: 'Diretoria Institucional', nome: 'Pendente', ok: false }, { papel: 'Gestão do Projeto / PMO', nome: 'Pendente', ok: false }, { papel: 'Líder Técnico', nome: 'Rafael Souza', ok: true }, { papel: 'Líder de TI', nome: 'Lucas Oliveira', ok: true }, { papel: 'Administrativo / Financeiro', nome: 'Pendente', ok: false }, { papel: 'Patrocinador', nome: 'Pendente', ok: false }] }),
           drive: createDefaultDrive('PRJ-004'),
           tasks: [
-            { id: 41, title: 'Revisar TAP LIEA para aprovação da Diretoria', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Rafael Souza'], due: '09/12', status: 'todo', paused: false, desc: 'Conferir escopo, orçamento e aprovações.', files: [{ label: '📄 TAP_LIEA_PRJ-004.docx', path: ['01. TAP e Governança'] }] }
+            { id: 41, title: 'Revisar TAP LIEA para aprovação', owner: 'Matheus Fernandes', team: ['Matheus Fernandes', 'Rafael Souza'], due: '09/12', startPct: 5, widthPct: 28, quad: 'q1', status: 'todo', paused: false, desc: 'Conferir escopo, orçamento e aprovações.', files: [{ label: '📄 TAP_LIEA_PRJ-004.docx', path: ['01. TAP e Governança'], isTap: true }], comments: [] }
           ]
         },
         {
@@ -1022,7 +860,7 @@
           gp: 'Carla Mendes', okr: 'OKR 2', phase: 4, health: 'ok', deadline: '01/12/2026', tapApproved: true,
           tap: createOfficialTap({ municipios: 'Sede IEA', orcamento: 'R$ 12.000', duracao: '2 meses' }),
           drive: createDefaultDrive('PRJ-005'),
-          tasks: [{ id: 51, title: 'Registrar lições aprendidas', owner: 'Carla Mendes', team: ['Carla Mendes'], due: '01/12', status: 'done', paused: false, desc: 'Documentar aprendizados.', files: [] }]
+          tasks: [{ id: 51, title: 'Registrar lições aprendidas', owner: 'Carla Mendes', team: ['Carla Mendes'], due: '01/12', startPct: 0, widthPct: 25, quad: 'q4', status: 'done', paused: false, desc: 'Documentar aprendizados.', files: [], comments: [] }]
         },
         {
           id: 6, code: 'PRJ-006', color: '#dc2626', name: 'Levantamento de Campo — Safra 2027', area: 'Operações',
@@ -1030,13 +868,13 @@
           tap: createOfficialTap({ municipios: '42 municípios', orcamento: 'R$ 92.000', duracao: '5 meses' }),
           drive: createDefaultDrive('PRJ-006'),
           tasks: [
-            { id: 61, title: 'Aprovar logística de deslocamento', owner: 'Rafael Souza', team: ['Rafael Souza'], due: '06/12', status: 'doing', paused: true, pauseReason: 'Aguardando liberação de diárias', desc: 'Fechar roteiro de visitas técnicas.', files: [{ label: '📄 Planilha_Deslocamentos.xlsx', path: ['02. Planejamento e Orçamento'] }] }
+            { id: 61, title: 'Aprovar logística de deslocamento', owner: 'Rafael Souza', team: ['Rafael Souza', 'Mariana Costa'], due: '06/12', startPct: 10, widthPct: 40, quad: 'q1', status: 'doing', paused: true, pauseReason: 'Aguardando liberação de diárias', desc: 'Fechar roteiro de visitas técnicas.', files: [{ label: '📄 Planilha_Deslocamentos.xlsx', path: ['02. Planejamento e Orçamento'] }], comments: [] }
           ]
         }
       ],
       initiatives: [
-        { id: 1, title: 'Resumo semanal automático de tarefas', area: 'PMO', author: 'Matheus Fernandes', impact: 'Alto', effort: 'Baixo', status: 'Pronta p/ TAP', desc: 'Enviar resumo automático das tarefas da semana para manter o uso constante.' },
-        { id: 2, title: 'Trilha de Onboarding no Institucional', area: 'Pessoas', author: 'Mariana Costa', impact: 'Médio', effort: 'Baixo', status: 'Ação rápida', desc: 'Apresentar o Espaço LIEA e o padrão de projetos no primeiro dia.' },
+        { id: 1, title: 'Resumo semanal automático de tarefas', area: 'PMO', author: 'Matheus Fernandes', impact: 'Alto', effort: 'Baixo', status: 'Pronta p/ TAP', desc: 'Enviar resumo automático das tarefas da semana.' },
+        { id: 2, title: 'Trilha de Onboarding no Institucional', area: 'Pessoas', author: 'Mariana Costa', impact: 'Médio', effort: 'Baixo', status: 'Ação rápida', desc: 'Apresentar o Espaço LIEA no primeiro dia.' },
         { id: 3, title: 'Mapa de carga e deslocamento por equipe', area: 'Operações', author: 'PMO', impact: 'Alto', effort: 'Alto', status: 'Em triagem', desc: 'Cruzar alocação de equipe e deslocamentos previstos no TAP.' }
       ],
       okrs: [
@@ -1051,7 +889,7 @@
     };
 
     // =========================================================================
-    // CONTROLES DE PROTÓTIPO & SWOT
+    // PROTÓTIPOS, SWOT & HELPERS
     // =========================================================================
     function setPrototype(num, autoSwot = false) {
       state.proto = num;
@@ -1061,94 +899,85 @@
       document.getElementById('pTab-2').classList.toggle('active', num === 2);
       if (state.mainMode !== 'workspace') setMainMode('workspace');
       else renderWorkspace();
-
-      if (autoSwot && !state.seenSwot[num]) {
-        state.seenSwot[num] = true;
-        openSwotModal();
-      }
+      if (autoSwot && !state.seenSwot[num]) { state.seenSwot[num] = true; openSwotModal(); }
     }
 
     function openSwotModal() {
-      const p = PROTOTYPES[state.proto];
-      const other = state.proto === 1 ? 2 : 1;
-      const otherLabel = other === 1 ? 'Guias + Abas' : 'Dupla Guia';
+      const p = PROTOTYPES[state.proto], other = state.proto === 1 ? 2 : 1;
       document.getElementById('swotBody').innerHTML = `
         <div class="section-head" style="margin-bottom:8px;">
-          <div>
-            <span class="pill primary" style="margin-bottom:6px;">ANÁLISE DO LAYOUT</span>
-            <h2 style="font-size:18.5px; font-weight:800;">${p.name}</h2>
-          </div>
+          <div><span class="pill primary" style="margin-bottom:6px;">ANÁLISE DO LAYOUT</span><h2 style="font-size:18.5px; font-weight:800;">${p.name}</h2></div>
           <button class="btn btn-text btn-sm" onclick="closeModal('swotModal')">✕</button>
         </div>
-        <div style="padding:12px 15px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); font-size:13px; line-height:1.55; margin-top:8px;">
-          <strong>Justificativa:</strong> ${p.justification}
-        </div>
+        <div style="padding:12px 15px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); font-size:13px; line-height:1.55;"><strong>Justificativa:</strong> ${p.justification}</div>
         <div class="swot-grid">
-          <div class="swot-box swot-s"><h4>💪 Pontos Fortes</h4><ul>${p.strengths.map(x => `<li>${x}</li>`).join('')}</ul></div>
-          <div class="swot-box swot-w"><h4>⚠️ Pontos Fracos</h4><ul>${p.weaknesses.map(x => `<li>${x}</li>`).join('')}</ul></div>
-          <div class="swot-box swot-o"><h4>🚀 Oportunidades</h4><ul>${p.opportunities.map(x => `<li>${x}</li>`).join('')}</ul></div>
-          <div class="swot-box swot-t"><h4>🛡️ Ameaças</h4><ul>${p.threat.map(x => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-s"><h4>💪 Pontos Fortes</h4><ul>${p.strengths.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-w"><h4>⚠️ Pontos Fracos</h4><ul>${p.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-o"><h4>🚀 Oportunidades</h4><ul>${p.opportunities.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+          <div class="swot-box swot-t"><h4>🛡️ Ameaças</h4><ul>${p.threat.map(x=>`<li>${x}</li>`).join('')}</ul></div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-text btn-sm" onclick="closeModal('swotModal'); setPrototype(${other}, true);">Comparar ${otherLabel} →</button>
-          <button class="btn btn-primary" onclick="closeModal('swotModal')">Explorar este protótipo</button>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="btn btn-text btn-sm" onclick="closeModal('swotModal'); setPrototype(${other}, true);">Comparar ${other===1?'Guias + Abas':'Dupla Guia'} →</button>
+          <button class="btn btn-primary" onclick="closeModal('swotModal')">Explorar</button>
         </div>
       `;
       openModal('swotModal');
     }
 
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-    function notify(msg) {
-      const el = document.getElementById('snackbar');
-      el.textContent = msg; el.classList.add('show');
-      clearTimeout(window._snk);
-      window._snk = setTimeout(() => el.classList.remove('show'), 2200);
-    }
+    function notify(msg) { const el = document.getElementById('snackbar'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._snk); window._snk = setTimeout(() => el.classList.remove('show'), 2300); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function toggleTheme() {
-      const isDark = document.body.classList.toggle('dark');
-      document.body.classList.toggle('light', !isDark);
-      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
-      if (state.mainMode === 'flow') renderFlowPage();
-    }
-    function setMainMode(mode) {
-      state.mainMode = mode;
-      document.getElementById('tabMainWorkspace').classList.toggle('active', mode === 'workspace');
-      document.getElementById('tabMainFlow').classList.toggle('active', mode === 'flow');
-      document.getElementById('viewWorkspace').classList.toggle('hidden', mode !== 'workspace');
-      document.getElementById('viewFlow').classList.toggle('hidden', mode !== 'flow');
-      if (mode === 'flow') renderFlowPage(); else renderWorkspace();
-    }
-    function changeRole(role) {
-      state.role = role;
-      document.getElementById('roleSelect').value = role;
-      renderWorkspace();
-      notify(`Perfil: ${role === 'pmo' ? 'PMO / Diretoria' : role === 'gp' ? 'Gerente de Projeto' : 'Colaborador'}`);
+    function toggleTheme() { const d = document.body.classList.toggle('dark'); document.body.classList.toggle('light', !d); document.getElementById('themeBtn').textContent = d ? '☀️' : '🌙'; if (state.mainMode === 'flow') renderFlowPage(); }
+    function setMainMode(m) { state.mainMode = m; document.getElementById('tabMainWorkspace').classList.toggle('active', m==='workspace'); document.getElementById('tabMainFlow').classList.toggle('active', m==='flow'); document.getElementById('viewWorkspace').classList.toggle('hidden', m!=='workspace'); document.getElementById('viewFlow').classList.toggle('hidden', m!=='flow'); if (m==='flow') renderFlowPage(); else renderWorkspace(); }
+    function changeRole(r) { state.role = r; document.getElementById('roleSelect').value = r; renderWorkspace(); notify(`Perfil: ${r==='pmo'?'PMO / Diretoria':r==='gp'?'Gerente':'Colaborador'}`); }
+
+    function selectSpace(space) { state.space = space; if (space === 'projetos') state.activeProjectId = null; renderWorkspace(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openProject(projId, tab = 'sobre', drivePath = []) {
+      state.space = 'projetos'; state.activeProjectId = projId; state.projectTab = tab; state.drivePath = drivePath; state.projectsExpanded = true;
+      renderWorkspace(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function selectSpace(space) {
-      state.space = space;
-      if (space === 'projetos') state.activeProjectId = null;
-      renderWorkspace();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function openProject(projId, tab = 'sobre', drivePath = []) {
+    // ABRIR TAREFA EM NOVA ABA (E FICAR AMARELINHA NO ROL DE TAREFAS!)
+    function openTaskInTab(projId, taskId) {
+      const p = db.projects.find(x => x.id === projId);
+      const t = p && p.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      const tabs = getOpenTabs(projId);
+      if (!tabs.some(x => x.type === 'task' && x.id === taskId)) {
+        tabs.push({ type: 'task', id: taskId, label: t.title });
+      }
       state.space = 'projetos';
       state.activeProjectId = projId;
-      state.projectTab = tab;
-      state.drivePath = drivePath;
+      state.projectTab = 'task:' + taskId;
       state.projectsExpanded = true;
       renderWorkspace();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function visibleProjects() {
-      if (state.role === 'equipe') {
-        return db.projects.filter(p => p.gp === 'Matheus Fernandes' || p.tasks.some(t => t.owner === 'Matheus Fernandes'));
+    // ABRIR ARQUIVO/PASTA EM NOVA ABA
+    function openResourceInTab(projId, label, path, isTap = false) {
+      const tabs = getOpenTabs(projId);
+      const key = (isTap ? 'tap:' : 'res:') + label;
+      if (!tabs.some(x => x.type === 'file' && x.key === key)) {
+        tabs.push({ type: 'file', key, label, path: path || [], isTap });
       }
+      state.space = 'projetos';
+      state.activeProjectId = projId;
+      state.projectTab = 'file:' + key;
+      renderWorkspace();
+    }
+
+    function closeDynamicTab(projId, tabKey, e) {
+      if (e) e.stopPropagation();
+      const tabs = getOpenTabs(projId);
+      const idx = tabs.findIndex(x => (x.type === 'task' ? 'task:' + x.id : 'file:' + x.key) === tabKey);
+      if (idx >= 0) tabs.splice(idx, 1);
+      if (state.projectTab === tabKey) state.projectTab = 'tarefas';
+      renderWorkspace();
+    }
+
+    function visibleProjects() {
+      if (state.role === 'equipe') return db.projects.filter(p => p.gp === 'Matheus Fernandes' || p.tasks.some(t => t.team.includes('Matheus Fernandes')));
       return db.projects;
     }
     function healthDot(h) {
@@ -1157,115 +986,43 @@
       return '<span class="status-dot"><span class="dot" style="background:var(--error)"></span>Atrasado</span>';
     }
     function renderMiniPhase(phaseIdx) {
-      return `<div class="phase-rail">${PHASES_SHORT.map((lbl, i) => `
-        <div class="phase-seg ${i < phaseIdx ? 'done' : i === phaseIdx ? 'curr' : ''}">
-          <div class="phase-bar"></div><div class="phase-lbl">${lbl}</div>
-        </div>`).join('')}</div>`;
+      return `<div class="phase-rail">${PHASES_SHORT.map((lbl, i) => `<div class="phase-seg ${i<phaseIdx?'done':i===phaseIdx?'curr':''}"><div class="phase-bar"></div><div class="phase-lbl">${lbl}</div></div>`).join('')}</div>`;
     }
 
     // =========================================================================
-    // NAVEGAÇÃO (GUIAS + ABAS vs DUPLA GUIA)
+    // NAVEGAÇÃO & CABEÇALHO FIXO DO PROJETO
     // =========================================================================
     function renderNavigation() {
       const projs = visibleProjects();
-      const openMine = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status !== 'done').length;
-
+      const openMine = db.projects.flatMap(p => p.tasks).filter(t => t.team.includes('Matheus Fernandes') && t.status !== 'done').length;
       ['meu-espaco', 'projetos', 'iniciativas', 'institucional'].forEach(sp => {
-        const b = document.getElementById('sr-' + sp);
-        if (b) b.classList.toggle('active', state.space === sp);
+        const b = document.getElementById('sr-' + sp); if (b) b.classList.toggle('active', state.space === sp);
       });
 
       const side = document.getElementById('contextSidebar');
-      const hbar = document.getElementById('horizSubbar');
+      const sticky = document.getElementById('stickyHead');
 
       if (state.proto === 1) {
-        // =====================================================================
-        // PROTÓTIPO 1 — GUIAS + ABAS
-        // =====================================================================
         side.classList.remove('collapsed-empty');
         side.innerHTML = `
           <div class="side-title">Espaços LIEA</div>
-          <button class="side-item ${state.space==='meu-espaco'?'active':''}" onclick="selectSpace('meu-espaco')">
-            <span>🏠</span><span class="s-name">Meu Espaço</span><span class="side-count">${openMine}</span>
-          </button>
-
+          <button class="side-item ${state.space==='meu-espaco'?'active':''}" onclick="selectSpace('meu-espaco')"><span>🏠</span><span class="s-name">Meu Espaço</span><span class="side-count">${openMine}</span></button>
           <div class="expand-row">
-            <button class="side-item ${state.space==='projetos' && !state.activeProjectId ?'active':''}" style="flex:1;" onclick="selectSpace('projetos'); state.projectsExpanded=true; renderNavigation();">
-              <span>📁</span><span class="s-name">Projetos</span><span class="side-count">${projs.length}</span>
-            </button>
-            <button class="expand-caret" onclick="state.projectsExpanded=!state.projectsExpanded; renderNavigation();" title="Expandir/Recolher">
-              ${state.projectsExpanded ? '▾' : '▸'}
-            </button>
+            <button class="side-item ${state.space==='projetos' && !state.activeProjectId ?'active':''}" style="flex:1;" onclick="selectSpace('projetos'); state.projectsExpanded=true; renderNavigation();"><span>📁</span><span class="s-name">Projetos</span><span class="side-count">${projs.length}</span></button>
+            <button class="expand-caret" onclick="state.projectsExpanded=!state.projectsExpanded; renderNavigation();">${state.projectsExpanded ? '▾' : '▸'}</button>
           </div>
-          ${state.projectsExpanded ? `
-            <div class="sub-tree">
-              ${projs.map(p => `
-                <button class="sub-tree-item ${state.space==='projetos' && state.activeProjectId===p.id ? 'active' : ''}" onclick="openProject(${p.id})">
-                  <span class="proj-color-bar" style="background:${p.color};"></span>
-                  <span class="s-name">${p.name}</span>
-                </button>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          <button class="side-item ${state.space==='iniciativas'?'active':''}" onclick="selectSpace('iniciativas')">
-            <span>💡</span><span class="s-name">Iniciativas</span><span class="side-count">${db.initiatives.length}</span>
-          </button>
-          <button class="side-item ${state.space==='institucional'?'active':''}" onclick="selectSpace('institucional')">
-            <span>🏛️</span><span class="s-name">Institucional</span>
-          </button>
+          ${state.projectsExpanded ? `<div class="sub-tree">${projs.map(p => `<button class="sub-tree-item ${state.space==='projetos' && state.activeProjectId===p.id ? 'active' : ''}" onclick="openProject(${p.id})"><span class="proj-color-bar" style="background:${p.color};"></span><span class="s-name">${p.name}</span></button>`).join('')}</div>` : ''}
+          <button class="side-item ${state.space==='iniciativas'?'active':''}" onclick="selectSpace('iniciativas')"><span>💡</span><span class="s-name">Iniciativas</span><span class="side-count">${db.initiatives.length}</span></button>
+          <button class="side-item ${state.space==='institucional'?'active':''}" onclick="selectSpace('institucional')"><span>🏛️</span><span class="s-name">Institucional</span></button>
         `;
-
-        // BARRA HORIZONTAL: SÓ APARECE QUANDO A PÁGINA TEM ABAS (DENTRO DE UM PROJETO OU INSTITUCIONAL)!
-        if (state.space === 'projetos' && state.activeProjectId) {
-          const p = db.projects.find(x => x.id === state.activeProjectId);
-          hbar.classList.add('visible');
-          hbar.innerHTML = `
-            <div class="horiz-tabs">
-              <button class="horiz-tab ${state.projectTab==='sobre'?'active':''}" onclick="state.projectTab='sobre'; renderWorkspace();">📊 Sobre</button>
-              <button class="horiz-tab ${state.projectTab==='tarefas'?'active':''}" onclick="state.projectTab='tarefas'; renderWorkspace();">✅ Tarefas (${p ? p.tasks.length : 0})</button>
-              <button class="horiz-tab ${state.projectTab==='docs'?'active':''}" onclick="state.projectTab='docs'; renderWorkspace();">📂 Arquivos</button>
-            </div>
-            ${p ? `<div style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--on-surface-variant);"><span class="proj-color-bar" style="background:${p.color};"></span><strong>${p.name}</strong></div>` : ''}
-          `;
-        } else if (state.space === 'institucional') {
-          hbar.classList.add('visible');
-          hbar.innerHTML = `
-            <div class="horiz-tabs">
-              <button class="horiz-tab ${state.instTab==='okrs'?'active':''}" onclick="state.instTab='okrs'; renderWorkspace();">🎯 OKRs</button>
-              <button class="horiz-tab ${state.instTab==='playbook'?'active':''}" onclick="state.instTab='playbook'; renderWorkspace();">📘 Playbook PMO</button>
-              <button class="horiz-tab ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderWorkspace();">🧠 Lições Aprendidas</button>
-            </div>
-          `;
-        } else {
-          // Meu Espaço, Tabela Geral de Projetos e Iniciativas = páginas limpas SEM barra de abas!
-          hbar.classList.remove('visible');
-          hbar.innerHTML = '';
-        }
       } else {
-        // =====================================================================
-        // PROTÓTIPO 2 — DUPLA GUIA
-        // REGRA: A 2ª barra só aparece se o espaço tiver MAIS DE UMA PÁGINA!
-        // =====================================================================
-        hbar.classList.remove('visible');
-        hbar.innerHTML = '';
-
         if (state.space === 'projetos') {
           side.classList.remove('collapsed-empty');
           side.innerHTML = `
             <div class="side-title">Projetos</div>
-            <button class="side-item ${!state.activeProjectId?'active':''}" onclick="selectSpace('projetos')">
-              <span>📊</span><span class="s-name">Tabela Geral</span><span class="side-count">${projs.length}</span>
-            </button>
+            <button class="side-item ${!state.activeProjectId?'active':''}" onclick="selectSpace('projetos')"><span>📊</span><span class="s-name">Tabela Geral</span><span class="side-count">${projs.length}</span></button>
             <div class="side-divider"></div>
-            <div style="display:flex; flex-direction:column; gap:2px; overflow-y:auto;">
-              ${projs.map(p => `
-                <button class="side-item ${state.activeProjectId===p.id ? 'active' : ''}" style="padding:7px 10px; font-size:12.5px;" onclick="openProject(${p.id})">
-                  <span class="proj-color-bar" style="background:${p.color};"></span>
-                  <span class="s-name">${p.name}</span>
-                </button>
-              `).join('')}
-            </div>
+            <div style="display:flex; flex-direction:column; gap:2px; overflow-y:auto;">${projs.map(p => `<button class="side-item ${state.activeProjectId===p.id ? 'active' : ''}" style="padding:7px 10px; font-size:12.5px;" onclick="openProject(${p.id})"><span class="proj-color-bar" style="background:${p.color};"></span><span class="s-name">${p.name}</span></button>`).join('')}</div>
             ${state.role !== 'equipe' ? `<button class="btn btn-tonal btn-sm" style="margin-top:auto;" onclick="openTapModal()">＋ Novo Projeto</button>` : ''}
           `;
         } else if (state.space === 'institucional') {
@@ -1277,36 +1034,75 @@
             <button class="side-item ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderWorkspace();"><span>🧠</span><span class="s-name">Lições Aprendidas</span></button>
           `;
         } else {
-          // Meu Espaço e Iniciativas são páginas únicas -> elimina a 2ª barra!
           side.classList.add('collapsed-empty');
           side.innerHTML = '';
         }
       }
+
+      // CABEÇALHO FIXO ACIMA DAS ABAS (NOME DO PROJETO FIXO + ABAS FIXAS E DINÂMICAS DE TAREFAS/ARQUIVOS!)
+      if (state.space === 'projetos' && state.activeProjectId) {
+        const p = db.projects.find(x => x.id === state.activeProjectId);
+        const dynTabs = getOpenTabs(p.id);
+        sticky.classList.add('visible');
+        sticky.innerHTML = `
+          <div class="project-sticky-title-row">
+            <div class="project-sticky-name">
+              <span class="proj-color-bar" style="background:${p.color}; width:12px; height:12px;"></span>
+              <span>${p.name}</span>
+              <span class="pill">${p.code}</span>
+            </div>
+            ${healthDot(p.health)}
+          </div>
+          <div class="horiz-tabs">
+            <button class="horiz-tab ${state.projectTab==='sobre'?'active':''}" onclick="state.projectTab='sobre'; renderWorkspace();">📊 Sobre</button>
+            <button class="horiz-tab ${state.projectTab==='tarefas'?'active':''}" onclick="state.projectTab='tarefas'; renderWorkspace();">✅ Tarefas</button>
+            <button class="horiz-tab ${state.projectTab==='docs'?'active':''}" onclick="state.projectTab='docs'; renderWorkspace();">📂 Arquivos</button>
+            ${dynTabs.map(dt => {
+              const key = dt.type === 'task' ? 'task:' + dt.id : 'file:' + dt.key;
+              const cls = dt.type === 'task' ? 'task-tab' : 'file-tab';
+              const icon = dt.type === 'task' ? '🟡' : '';
+              return `<button class="horiz-tab ${cls} ${state.projectTab===key?'active':''}" onclick="state.projectTab='${key.replace(/'/g,"\\'")}'; renderWorkspace();" title="${dt.label}">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${icon} ${dt.label}</span>
+                <span class="tab-close" onclick="closeDynamicTab(${p.id}, '${key.replace(/'/g,"\\'")}', event)">✕</span>
+              </button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.proto === 1 && state.space === 'institucional') {
+        sticky.classList.add('visible');
+        sticky.innerHTML = `
+          <div class="project-sticky-title-row" style="margin-bottom:6px;"><div class="project-sticky-name">Institucional</div></div>
+          <div class="horiz-tabs">
+            <button class="horiz-tab ${state.instTab==='okrs'?'active':''}" onclick="state.instTab='okrs'; renderWorkspace();">🎯 OKRs</button>
+            <button class="horiz-tab ${state.instTab==='playbook'?'active':''}" onclick="state.instTab='playbook'; renderWorkspace();">📘 Playbook PMO</button>
+            <button class="horiz-tab ${state.instTab==='licoes'?'active':''}" onclick="state.instTab='licoes'; renderWorkspace();">🧠 Lições Aprendidas</button>
+          </div>
+        `;
+      } else {
+        sticky.classList.remove('visible');
+        sticky.innerHTML = '';
+      }
     }
 
-    // =========================================================================
-    // RENDER WORKSPACE
-    // =========================================================================
     function renderWorkspace() {
       renderNavigation();
       if (state.space === 'meu-espaco') renderMeuEspacoHome();
-      else if (state.space === 'projetos' && state.activeProjectId) renderProjetoDetalhe();
+      else if (state.space === 'projetos' && state.activeProjectId) renderProjetoConteudo();
       else if (state.space === 'projetos') renderProjetosTabela();
       else if (state.space === 'iniciativas') renderIniciativas();
       else renderInstitucional();
     }
 
-    // 1. MEU ESPAÇO — HOME COESA (CARROSSEL AVISOS+ENQUETE | PAINEL UNIFICADO DE TAREFAS | TIMELINE OUTLOOK)
+    // =========================================================================
+    // 1. MEU ESPAÇO — ULTRA SIMPLES (CARROSSEL + FOCO DO DIA LIMPO + OUTLOOK)
+    // =========================================================================
     function renderMeuEspacoHome() {
-      const showDone = state.homeTaskTab === 'done';
-      const groupedTasks = db.projects
-        .map(p => ({
-          project: p,
-          tasks: p.tasks.filter(t => t.owner === 'Matheus Fernandes' && (showDone ? t.status === 'done' : t.status !== 'done'))
-        }))
-        .filter(g => g.tasks.length > 0);
-      const openTotal = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status !== 'done').length;
-      const doneTotal = db.projects.flatMap(p => p.tasks).filter(t => t.owner === 'Matheus Fernandes' && t.status === 'done').length;
+      const myOpen = [];
+      db.projects.forEach(p => {
+        p.tasks.filter(t => t.team.includes('Matheus Fernandes') && t.status !== 'done').forEach(t => {
+          myOpen.push({ proj: p, task: t });
+        });
+      });
       const pendingTaps = db.projects.filter(p => !p.tapApproved);
       const activeNotice = db.notices[state.noticeIdx % db.notices.length] || db.notices[0];
 
@@ -1319,64 +1115,48 @@
           ${state.role === 'pmo' ? `<button class="btn btn-tonal btn-sm" onclick="openModal('noticeModal')">＋ Novo Aviso</button>` : ''}
         </div>
 
-        <!-- CARROSSEL DE AVISOS & ENQUETES -->
+        <!-- CARROSSEL DE AVISOS & ENQUETE -->
         <div class="notice-carousel" onclick="openNoticeDetail(${activeNotice.id})">
           ${NOTICE_BANNERS[activeNotice.theme] || NOTICE_BANNERS.pmo}
           <div class="notice-scrim"></div>
           <div class="notice-overlay">
-            <div class="notice-meta-row">
-              <span class="notice-badge">${activeNotice.tag}</span>
-              <span>${activeNotice.date}</span>
-            </div>
+            <div class="notice-meta-row"><span class="notice-badge">${activeNotice.tag}</span><span>${activeNotice.date}</span></div>
             <div class="notice-title">${activeNotice.title}</div>
             <div class="notice-teaser">${activeNotice.teaser}</div>
           </div>
           <div class="carousel-controls" onclick="event.stopPropagation()">
-            <div class="carousel-dots">
-              ${db.notices.map((n, i) => `<button class="carousel-dot ${i === (state.noticeIdx % db.notices.length) ? 'active' : ''}" onclick="state.noticeIdx=${i}; renderMeuEspacoHome();"></button>`).join('')}
-            </div>
-            <button class="carousel-arrow" onclick="stepNotice(-1)" title="Anterior">‹</button>
-            <button class="carousel-arrow" onclick="stepNotice(1)" title="Próximo">›</button>
+            <div class="carousel-dots">${db.notices.map((n, i) => `<button class="carousel-dot ${i === (state.noticeIdx % db.notices.length) ? 'active' : ''}" onclick="state.noticeIdx=${i}; renderMeuEspacoHome();"></button>`).join('')}</div>
+            <button class="carousel-arrow" onclick="stepNotice(-1)">‹</button>
+            <button class="carousel-arrow" onclick="stepNotice(1)">›</button>
           </div>
         </div>
 
-        <!-- CORPO EM 2 PAINÉIS COESOS: MINHAS TAREFAS (ESQUERDA) + AGENDA OUTLOOK (DIREITA) -->
         <div class="home-grid">
+          <!-- FOCO DO DIA: ZERO POLUIÇÃO, SÓ TÍTULO + PROJETO + PRAZO + AVATARES -->
           <div class="home-panel">
             <div class="home-panel-head">
-              <div class="home-panel-title">Minhas Tarefas</div>
-              <div class="seg-mini">
-                <button class="seg-mini-btn ${!showDone?'active':''}" onclick="state.homeTaskTab='open'; renderMeuEspacoHome();">Abertas (${openTotal})</button>
-                <button class="seg-mini-btn ${showDone?'active':''}" onclick="state.homeTaskTab='done'; renderMeuEspacoHome();">Concluídas (${doneTotal})</button>
-              </div>
+              <div class="home-panel-title">Foco do Dia</div>
+              <span style="font-size:12px; color:var(--on-surface-variant);">${myOpen.length} pendentes</span>
             </div>
-            ${groupedTasks.length ? groupedTasks.map(g => `
-              <div>
-                <div class="task-group-bar" onclick="openProject(${g.project.id})">
-                  <span style="display:inline-flex; align-items:center; gap:8px;">
-                    <span class="proj-color-bar" style="background:${g.project.color};"></span>
-                    <span>${g.project.name}</span>
-                  </span>
-                  <span style="font-size:11.5px; color:var(--on-surface-variant); font-weight:600;">${PHASES[g.project.phase]} · Abrir →</span>
-                </div>
-                ${g.tasks.map(t => `
-                  <div class="task-row ${t.status === 'done' ? 'is-done' : ''}" style="padding:12px 20px;" onclick="openTaskDetail(${g.project.id}, ${t.id})">
-                    <input type="checkbox" class="task-chk" ${t.status === 'done' ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleTaskDone(${g.project.id}, ${t.id})">
-                    <div style="flex:1; min-width:0;">
-                      <div class="task-row-title">${t.title}</div>
-                      <div class="task-row-meta">
-                        <span>Prazo ${t.due}</span>
-                        ${t.files && t.files.length ? `<span>· 📎 ${t.files.length}</span>` : ''}
-                        ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : ''}
-                      </div>
-                    </div>
-                    <span class="pill">${TASK_COLS.find(c => c.k === t.status).lbl}</span>
+            ${myOpen.length ? myOpen.map(({ proj, task }) => `
+              <div class="focus-row ${isTaskOpenInTab(proj.id, task.id) ? 'is-open-tab' : ''}" onclick="openTaskInTab(${proj.id}, ${task.id})">
+                <div style="min-width:0; flex:1;">
+                  <div class="focus-proj-tag">
+                    <span class="proj-color-bar" style="background:${proj.color};"></span>
+                    <span>${proj.name}</span>
+                    ${task.paused ? `<span class="pill pause" style="padding:1px 7px; font-size:10.5px;">⏸</span>` : ''}
                   </div>
-                `).join('')}
+                  <div class="focus-task-title">${task.title}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+                  <span style="font-size:12px; color:var(--on-surface-variant); font-weight:600;">${task.due}</span>
+                  ${renderAvatarStack(task.team)}
+                </div>
               </div>
-            `).join('') : `<div style="padding:36px 20px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Nenhuma tarefa nesta aba.</div>`}
+            `).join('') : `<div style="padding:36px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Tudo em dia por hoje!</div>`}
           </div>
 
+          <!-- AGENDA OUTLOOK + PENDÊNCIA PMO -->
           <div style="display:flex; flex-direction:column; gap:16px;">
             ${state.role === 'pmo' && pendingTaps.length ? `
               <div class="tap-alert-strip" onclick="openTapDocumentModal(${pendingTaps[0].id})">
@@ -1400,19 +1180,14 @@
                 ${db.agenda.filter(a => a.state === 'past').map(a => `
                   <div class="cal-event past">
                     <div class="cal-time-col">${a.start}<div style="font-weight:500; opacity:0.7;">${a.end}</div></div>
-                    <div style="flex:1; min-width:0;">
-                      <div style="font-size:13px; font-weight:600;">${a.title}</div>
-                      <div style="font-size:11.5px; color:var(--on-surface-variant);">${a.place}</div>
-                    </div>
+                    <div style="flex:1;"><div style="font-size:13px; font-weight:600;">${a.title}</div><div style="font-size:11.5px; color:var(--on-surface-variant);">${a.place}</div></div>
                   </div>
                 `).join('')}
-
-                <div class="cal-now-line">● 15:15 Agora</div>
-
+                <div class="cal-now-line">● 15:45 Agora</div>
                 ${db.agenda.filter(a => a.state === 'next').map(a => `
                   <div class="cal-event next">
                     <div class="cal-time-col">${a.start}<div style="font-weight:500; opacity:0.8;">${a.end}</div></div>
-                    <div style="flex:1; min-width:0;">
+                    <div style="flex:1;">
                       <div style="font-size:13px; font-weight:700;">${a.title}</div>
                       <div style="font-size:11.5px; color:var(--on-surface-variant); margin-bottom:8px;">${a.place}</div>
                       <button class="btn btn-sm" style="background:var(--outlook); color:#fff;" onclick="notify('Abrindo reunião no Microsoft Teams...')">Entrar no Teams</button>
@@ -1426,87 +1201,50 @@
       `;
     }
 
-    function stepNotice(delta) {
-      state.noticeIdx = (state.noticeIdx + delta + db.notices.length) % db.notices.length;
-      renderMeuEspacoHome();
-    }
-
+    function stepNotice(d) { state.noticeIdx = (state.noticeIdx + d + db.notices.length) % db.notices.length; renderMeuEspacoHome(); }
     function openNoticeDetail(id) {
-      const n = db.notices.find(x => x.id === id);
-      if (!n) return;
+      const n = db.notices.find(x => x.id === id); if (!n) return;
       const totalVotes = db.poll.options.reduce((s, o) => s + o.votes, 0);
-
-      const pollBody = n.isPoll ? `
-        <div style="margin:14px 0 18px;">
-          <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:10px;">${totalVotes} votos registrados</div>
+      const body = n.isPoll ? `
+        <div style="margin:12px 0 16px;">
+          <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:10px;">${totalVotes} votos</div>
           ${db.poll.options.map((o, idx) => {
             const pct = totalVotes ? Math.round((o.votes / totalVotes) * 100) : 0;
             const voted = db.poll.votedIdx === idx;
-            return `
-              <button class="poll-opt ${voted ? 'voted' : ''}" onclick="votePoll(${idx}, ${n.id})">
-                ${db.poll.votedIdx !== null ? `<div class="poll-fill" style="width:${pct}%;"></div>` : ''}
-                <div class="poll-content">
-                  <span>${voted ? '✓ ' : ''}${o.label}</span>
-                  ${db.poll.votedIdx !== null ? `<strong>${pct}%</strong>` : ''}
-                </div>
-              </button>
-            `;
+            return `<button class="poll-opt ${voted?'voted':''}" onclick="votePoll(${idx}, ${n.id})">${db.poll.votedIdx!==null?`<div class="poll-fill" style="width:${pct}%;"></div>`:''}<div class="poll-content"><span>${voted?'✓ ':''}${o.label}</span>${db.poll.votedIdx!==null?`<strong>${pct}%</strong>`:''}</div></button>`;
           }).join('')}
         </div>
-      ` : `
-        <div style="font-size:13.5px; line-height:1.68; color:var(--on-surface); white-space:pre-line; margin-bottom:20px;">${n.fullText}</div>
-        <div style="display:flex; justify-content:flex-end;">
-          <button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Ciência registrada ✓');">Ciente ✓</button>
-        </div>
-      `;
-
+      ` : `<div style="font-size:13.5px; line-height:1.68; white-space:pre-line; margin-bottom:18px;">${n.fullText}</div><div style="text-align:right;"><button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Ciência registrada ✓');">Ciente ✓</button></div>`;
       document.getElementById('filePreviewBody').innerHTML = `
         <div style="position:relative; border-radius:12px; overflow:hidden; height:148px; margin:-4px 0 16px;">
-          ${NOTICE_BANNERS[n.theme] || NOTICE_BANNERS.pmo}
-          <div class="notice-scrim"></div>
+          ${NOTICE_BANNERS[n.theme]||NOTICE_BANNERS.pmo}<div class="notice-scrim"></div>
           <button class="carousel-arrow" style="position:absolute; top:12px; right:12px; z-index:4;" onclick="closeModal('filePreviewModal')">✕</button>
           <div style="position:relative; z-index:2; height:100%; padding:18px 20px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff;">
             <div class="notice-meta-row" style="margin-bottom:5px;"><span class="notice-badge">${n.tag}</span><span>${n.date}</span></div>
-            <div style="font-size:18px; font-weight:800; line-height:1.25;">${n.title}</div>
+            <div style="font-size:18px; font-weight:800;">${n.title}</div>
           </div>
         </div>
         <div style="font-size:12px; color:var(--on-surface-variant); margin-bottom:10px;">Publicado por <strong>${n.author}</strong></div>
-        ${pollBody}
+        ${body}
       `;
       openModal('filePreviewModal');
     }
-
-    function votePoll(idx, noticeId) {
-      if (db.poll.votedIdx !== null) db.poll.options[db.poll.votedIdx].votes--;
-      db.poll.votedIdx = idx;
-      db.poll.options[idx].votes++;
-      if (noticeId) openNoticeDetail(noticeId);
-      notify('Voto registrado');
-    }
-
+    function votePoll(idx, nid) { if (db.poll.votedIdx!==null) db.poll.options[db.poll.votedIdx].votes--; db.poll.votedIdx=idx; db.poll.options[idx].votes++; if (nid) openNoticeDetail(nid); notify('Voto registrado'); }
     function saveNotice() {
-      const title = document.getElementById('noticeTitle').value.trim();
-      const text = document.getElementById('noticeText').value.trim();
+      const title = document.getElementById('noticeTitle').value.trim(), text = document.getElementById('noticeText').value.trim();
       if (!title || !text) { notify('Preencha título e mensagem'); return; }
       const tag = document.getElementById('noticeTag').value;
-      const theme = tag === 'PMO' ? 'pmo' : tag === 'Administrativo' ? 'adm' : 'agro';
-      db.notices.unshift({ id: Date.now(), theme, tag, author: 'Coordenação LIEA', date: 'Agora', title, teaser: text, fullText: text });
-      state.noticeIdx = 0;
-      document.getElementById('noticeTitle').value = '';
-      document.getElementById('noticeText').value = '';
-      closeModal('noticeModal');
-      renderWorkspace();
-      notify('Aviso publicado no carrossel');
+      db.notices.unshift({ id: Date.now(), theme: tag==='PMO'?'pmo':tag==='Administrativo'?'adm':'agro', tag, author: 'Coordenação LIEA', date: 'Agora', title, teaser: text, fullText: text });
+      state.noticeIdx = 0; document.getElementById('noticeTitle').value=''; document.getElementById('noticeText').value='';
+      closeModal('noticeModal'); renderWorkspace(); notify('Aviso publicado');
     }
 
-    // 2. TABELA GERAL DE PROJETOS (PÁGINA LIMPA SEM ABAS)
+    // =========================================================================
+    // 2. PROJETOS — TABELA GERAL & CONTEÚDO DO PROJETO (COM ABAS DINÂMICAS!)
+    // =========================================================================
     function renderProjetosTabela() {
       const list = visibleProjects();
-      const filtered = list.filter(p => {
-        const okQ = !state.search || (p.name + ' ' + p.code + ' ' + p.gp).toLowerCase().includes(state.search.toLowerCase());
-        const okPh = state.phaseFilter === 'all' || String(p.phase) === state.phaseFilter;
-        return okQ && okPh;
-      });
+      const filtered = list.filter(p => (!state.search || (p.name+' '+p.code+' '+p.gp).toLowerCase().includes(state.search.toLowerCase())) && (state.phaseFilter==='all' || String(p.phase)===state.phaseFilter));
       document.getElementById('workspaceContent').innerHTML = `
         <div class="page-head">
           <h1 class="page-title">Projetos</h1>
@@ -1531,19 +1269,9 @@
             <tbody>
               ${filtered.map(p => `
                 <tr class="row-click" onclick="openProject(${p.id})">
-                  <td>
-                    <div style="display:flex; align-items:center; gap:9px;">
-                      <span class="proj-color-bar" style="background:${p.color};"></span>
-                      <div>
-                        <div style="font-weight:700;">${p.name} ${!p.tapApproved ? '<span class="pill warn" style="margin-left:6px;">TAP pendente</span>' : ''}</div>
-                        <div style="font-size:12px; color:var(--on-surface-variant); margin-top:2px;">${p.code} · ${p.area}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td>${p.gp}</td>
-                  <td>${renderMiniPhase(p.phase)}</td>
-                  <td>${healthDot(p.health)}</td>
-                  <td style="color:var(--on-surface-variant); white-space:nowrap;">${p.deadline}</td>
+                  <td><div style="display:flex; align-items:center; gap:9px;"><span class="proj-color-bar" style="background:${p.color};"></span><div><div style="font-weight:700;">${p.name} ${!p.tapApproved?'<span class="pill warn" style="margin-left:6px;">TAP pendente</span>':''}</div><div style="font-size:12px; color:var(--on-surface-variant);">${p.code} · ${p.area}</div></div></div></td>
+                  <td>${p.gp}</td><td>${renderMiniPhase(p.phase)}</td><td>${healthDot(p.health)}</td>
+                  <td style="color:var(--on-surface-variant);">${p.deadline}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -1552,254 +1280,427 @@
       `;
     }
 
-    // 2B. PROJETO DETALHE (SOBRE [DASHBOARD + ANDAMENTO + TAP RESUMIDO] | TAREFAS | ARQUIVOS)
-    function renderProjetoDetalhe() {
+    function renderProjetoConteudo() {
       const p = db.projects.find(x => x.id === state.activeProjectId);
       if (!p) { selectSpace('projetos'); return; }
-      const canManage = state.role !== 'equipe';
+      const box = document.getElementById('workspaceContent');
 
-      const inlineTabs = state.proto === 2 ? `
-        <div class="clean-tabs">
-          <button class="clean-tab ${state.projectTab==='sobre'?'active':''}" onclick="state.projectTab='sobre'; renderWorkspace();">📊 Sobre</button>
-          <button class="clean-tab ${state.projectTab==='tarefas'?'active':''}" onclick="state.projectTab='tarefas'; renderWorkspace();">✅ Tarefas (${p.tasks.length})</button>
-          <button class="clean-tab ${state.projectTab==='docs'?'active':''}" onclick="state.projectTab='docs'; renderWorkspace();">📂 Arquivos</button>
-        </div>
-      ` : '';
-
-      let body = '';
       if (state.projectTab === 'sobre') {
-        const doneT = p.tasks.filter(t => t.status === 'done').length;
-        const doingT = p.tasks.filter(t => t.status === 'doing' || t.status === 'review').length;
-        const todoT = p.tasks.filter(t => t.status === 'todo').length;
-        const pausedT = p.tasks.filter(t => t.paused).length;
+        const canManage = state.role !== 'equipe';
+        const doneT = p.tasks.filter(t=>t.status==='done').length, doingT = p.tasks.filter(t=>t.status==='doing'||t.status==='review').length, todoT = p.tasks.filter(t=>t.status==='todo').length, pausedT = p.tasks.filter(t=>t.paused).length;
         const tp = p.tap;
-
-        body = `
+        box.innerHTML = `
           <div class="surface-card" style="margin-bottom:18px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="section-title">Andamento do Projeto</span>
-                ${healthDot(p.health)}
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-size:12px; color:var(--on-surface-variant);">${p.code} · Entrega ${p.deadline}</span>
-                ${canManage && p.phase < 4 ? `<button class="btn btn-primary btn-sm" onclick="advancePhase(${p.id})">Avançar para ${PHASES[p.phase + 1]} →</button>` : ''}
+              <span class="section-title">Andamento do Projeto</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:12px; color:var(--on-surface-variant);">Entrega ${p.deadline}</span>
+                ${canManage && p.phase < 4 ? `<button class="btn btn-primary btn-sm" onclick="advancePhase(${p.id})">Avançar para ${PHASES[p.phase+1]} →</button>` : ''}
               </div>
             </div>
-            <div class="project-phases">
-              ${PHASES.map((ph, i) => `
-                <button class="p-phase-btn ${i < p.phase ? 'done' : i === p.phase ? 'curr' : ''}" onclick="${canManage ? `setPhase(${p.id}, ${i})` : ''}" style="${!canManage ? 'cursor:default;' : ''}">
-                  <div class="p-phase-num">${i < p.phase ? '✓' : i + 1}</div>
-                  <div class="p-phase-name">${ph}</div>
-                </button>
-              `).join('')}
-            </div>
+            <div class="project-phases">${PHASES.map((ph, i) => `<button class="p-phase-btn ${i<p.phase?'done':i===p.phase?'curr':''}" onclick="${canManage?`setPhase(${p.id},${i})`:''}" style="${!canManage?'cursor:default;':''}"><div class="p-phase-num">${i<p.phase?'✓':i+1}</div><div class="p-phase-name">${ph}</div></button>`).join('')}</div>
           </div>
-
           <div class="dash-stats">
             <div class="stat-box"><div class="stat-num">${todoT}</div><div class="stat-lbl">A Fazer</div></div>
             <div class="stat-box"><div class="stat-num" style="color:var(--primary);">${doingT}</div><div class="stat-lbl">Em Andamento / Revisão</div></div>
             <div class="stat-box"><div class="stat-num" style="color:var(--ok);">${doneT}</div><div class="stat-lbl">Concluídas</div></div>
             <div class="stat-box"><div class="stat-num" style="color:var(--pause);">${pausedT}</div><div class="stat-lbl">Paralisadas</div></div>
           </div>
-
           <div class="surface-card">
             <div class="section-head">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <div class="section-title">Resumo do TAP</div>
-                <span class="pill ${p.tapApproved ? 'ok' : 'warn'}">${p.tapApproved ? 'Aprovado' : 'Pendente'}</span>
-              </div>
-              <button class="btn btn-tonal btn-sm" onclick="openTapDocumentModal(${p.id})">📄 Abrir arquivo TAP completo</button>
+              <div style="display:flex; align-items:center; gap:10px;"><div class="section-title">Resumo do TAP</div><span class="pill ${p.tapApproved?'ok':'warn'}">${p.tapApproved?'Aprovado':'Pendente'}</span></div>
+              <button class="btn btn-tonal btn-sm" onclick="openResourceInTab(${p.id}, '📄 TAP_LIEA_${p.code}.docx', ['01. TAP e Governança'], true)">📄 Abrir TAP em nova aba</button>
             </div>
-            <div class="tap-kv-grid" style="font-size:13px; line-height:1.55; margin-bottom:14px;">
+            <div class="tap-kv-grid" style="font-size:13px; margin-bottom:14px;">
               <div><div class="tap-kv-lbl">Patrocinador</div>${tp.patrocinador}</div>
               <div><div class="tap-kv-lbl">Responsável / PMO</div>${p.gp} · ${tp.pmo}</div>
               <div><div class="tap-kv-lbl">Municípios Previstos</div>${tp.municipios}</div>
               <div><div class="tap-kv-lbl">Orçamento Estimado</div><strong>${tp.orcamento}</strong></div>
             </div>
-            <div style="display:grid; gap:12px; font-size:13px; line-height:1.55; padding-top:12px; border-top:1px solid var(--outline);">
+            <div style="display:grid; gap:12px; font-size:13px; padding-top:12px; border-top:1px solid var(--outline);">
               <div><div class="tap-kv-lbl">Objetivo Geral</div>${tp.objetivoGeral}</div>
-              <div class="tap-kv-grid">
-                <div><div class="tap-kv-lbl">Escopo Incluído</div>${tp.escopoIncluido}</div>
-                <div><div class="tap-kv-lbl">Fora do Escopo</div>${tp.escopoExcluido}</div>
-              </div>
+              <div class="tap-kv-grid"><div><div class="tap-kv-lbl">Escopo Incluído</div>${tp.escopoIncluido}</div><div><div class="tap-kv-lbl">Fora do Escopo</div>${tp.escopoExcluido}</div></div>
             </div>
           </div>
         `;
       } else if (state.projectTab === 'tarefas') {
-        body = `
-          <div class="section-head">
-            <div class="section-title">Tarefas</div>
-            ${canManage ? `<button class="btn btn-tonal btn-sm" onclick="openModal('taskModal')">＋ Nova Tarefa</button>` : ''}
-          </div>
-          <div class="kanban">
-            ${TASK_COLS.map((c, colIdx) => {
-              const items = p.tasks.filter(t => t.status === c.k);
-              return `<div class="k-col">
-                <div class="k-head"><span>${c.lbl}</span><span>${items.length}</span></div>
-                ${items.length ? items.map(t => `
-                  <div class="k-card ${t.paused ? 'is-paused' : ''}" onclick="openTaskDetail(${p.id}, ${t.id})">
-                    <div class="k-title">${t.title}</div>
-                    ${(t.paused || (t.files && t.files.length)) ? `
-                      <div class="k-tags">
-                        ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : ''}
-                        ${t.files && t.files.length ? `<span class="pill">📎 ${t.files.length}</span>` : ''}
-                      </div>
-                    ` : ''}
-                    <div class="k-foot" onclick="event.stopPropagation()">
-                      <span>${t.owner.split(' ')[0]} · ${t.due}</span>
-                      <div class="k-actions">
-                        <button class="btn-icon ${t.paused ? 'paused' : ''}" title="${t.paused ? 'Retomar' : 'Paralisar'}" onclick="toggleTaskPause(${p.id}, ${t.id})">⏸</button>
-                        ${colIdx > 0 ? `<button class="btn-icon" title="Voltar" onclick="stepTaskStatus(${p.id}, ${t.id}, -1)">←</button>` : ''}
-                        ${colIdx < TASK_COLS.length - 1 ? `<button class="btn-icon" title="Avançar" onclick="stepTaskStatus(${p.id}, ${t.id}, 1)">→</button>` : ''}
-                      </div>
-                    </div>
-                  </div>
-                `).join('') : `<div style="font-size:12px; color:var(--on-surface-variant); padding:10px 0; text-align:center;">—</div>`}
-              </div>`;
-            }).join('')}
-          </div>
-        `;
-      } else {
-        body = renderProjectDrive(p);
+        renderProjectTasksSection(p, box);
+      } else if (state.projectTab === 'docs') {
+        box.innerHTML = renderProjectDrive(p);
+      } else if (state.projectTab.startsWith('task:')) {
+        const tid = Number(state.projectTab.split(':')[1]);
+        renderTaskTabView(p, tid, box);
+      } else if (state.projectTab.startsWith('file:')) {
+        const key = state.projectTab.slice(5);
+        const tabObj = getOpenTabs(p.id).find(x => x.type === 'file' && x.key === key);
+        renderResourceTabView(p, tabObj, box);
       }
+    }
 
-      document.getElementById('workspaceContent').innerHTML = `
-        <div class="page-head" style="margin-bottom:14px;">
-          <div style="display:flex; align-items:center; gap:9px;">
-            <span class="proj-color-bar" style="background:${p.color}; width:12px; height:12px;"></span>
-            <h1 class="page-title">${p.name}</h1>
+    // =========================================================================
+    // 4 MÉTODOS DE GESTÃO DE TAREFAS (KANBAN | LISTA | GANTT | EISENHOWER)
+    // =========================================================================
+    function renderCleanCard(p, t) {
+      const openCls = isTaskOpenInTab(p.id, t.id) ? 'is-open-tab' : '';
+      const stLbl = TASK_COLS.find(c => c.k === t.status).lbl;
+      return `
+        <div class="k-card ${t.paused ? 'is-paused' : ''} ${openCls}" onclick="openTaskInTab(${p.id}, ${t.id})">
+          <div class="k-title">${t.title}</div>
+          <div style="margin-bottom:10px; display:flex; gap:5px; flex-wrap:wrap;">
+            ${t.paused ? `<span class="pill pause">⏸ Paralisado</span>` : `<span class="pill">${stLbl}</span>`}
+          </div>
+          <div class="k-foot">
+            <span>${t.due}</span>
+            ${renderAvatarStack(t.team)}
           </div>
         </div>
-        ${inlineTabs}
-        ${body}
       `;
     }
 
-    // VISUALIZADOR DO ARQUIVO TAP LIEA (ABERTO A PARTIR DA ABA ARQUIVOS OU DO RESUMO EM SOBRE)
-    function openTapDocumentModal(pid) {
-      const p = db.projects.find(x => x.id === pid);
-      if (!p) return;
-      const tp = p.tap;
-      document.getElementById('filePreviewBody').innerHTML = `
-        <div class="section-head" style="margin-bottom:12px;">
-          <div>
-            <div style="font-size:11px; font-weight:700; color:var(--on-surface-variant);">DOCUMENTO OFICIAL · IEA / LIEA</div>
-            <div class="section-title" style="font-size:16.5px;">📄 TAP_LIEA_${p.code}.docx</div>
+    function renderProjectTasksSection(p, box) {
+      const canManage = state.role !== 'equipe';
+      let viewHtml = '';
+
+      if (state.taskMethod === 'kanban') {
+        viewHtml = `<div class="kanban">${TASK_COLS.map(c => {
+          const items = p.tasks.filter(t => t.status === c.k);
+          return `<div class="k-col"><div class="k-head"><span>${c.lbl}</span><span>${items.length}</span></div>${items.length ? items.map(t => renderCleanCard(p, t)).join('') : `<div style="font-size:12px; color:var(--on-surface-variant); padding:10px 0; text-align:center;">—</div>`}</div>`;
+        }).join('')}</div>`;
+      } else if (state.taskMethod === 'lista') {
+        viewHtml = `<div class="table-card"><table>
+          <thead><tr><th>Tarefa</th><th>Status</th><th>Prazo</th><th>Envolvidos</th></tr></thead>
+          <tbody>${p.tasks.map(t => `
+            <tr class="row-click ${isTaskOpenInTab(p.id, t.id) ? 'is-open-tab' : ''}" onclick="openTaskInTab(${p.id}, ${t.id})">
+              <td><strong>${t.title}</strong></td>
+              <td>${t.paused ? '<span class="pill pause">⏸ Paralisado</span>' : `<span class="pill">${TASK_COLS.find(c=>c.k===t.status).lbl}</span>`}</td>
+              <td style="color:var(--on-surface-variant);">${t.due}</td>
+              <td>${renderAvatarStack(t.team)}</td>
+            </tr>`).join('')}</tbody>
+        </table></div>`;
+      } else if (state.taskMethod === 'gantt') {
+        viewHtml = `<div class="gantt-wrap">
+          <div class="gantt-row" style="background:var(--surface-dim); cursor:default;">
+            <div class="gantt-left" style="font-size:11.5px; color:var(--on-surface-variant);">TAREFA</div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); padding:10px 16px; font-size:11.5px; font-weight:700; color:var(--on-surface-variant);"><span>Sem 1 (Dez)</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span></div>
           </div>
-          <button class="btn btn-text btn-sm" onclick="closeModal('filePreviewModal')">✕</button>
+          ${p.tasks.map(t => {
+            const bg = t.paused ? 'var(--pause)' : (t.status==='done' ? 'var(--ok)' : p.color);
+            return `<div class="gantt-row ${isTaskOpenInTab(p.id, t.id)?'is-open-tab':''}" onclick="openTaskInTab(${p.id}, ${t.id})">
+              <div class="gantt-left" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</span>
+                ${renderAvatarStack(t.team)}
+              </div>
+              <div class="gantt-track">
+                <div class="gantt-bar" style="left:${t.startPct || 10}%; width:${t.widthPct || 30}%; background:${bg};">${t.paused ? '⏸ ' : ''}${t.due}</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      } else {
+        const quads = [
+          { k: 'q1', title: '🔥 Urgente e Importante · Fazer Agora' },
+          { k: 'q2', title: '📅 Importante · Agendar' },
+          { k: 'q3', title: '🤝 Urgente · Delegar' },
+          { k: 'q4', title: '🗂️ Baixa Prioridade · Monitorar' }
+        ];
+        viewHtml = `<div class="eisen-grid">${quads.map(q => {
+          const items = p.tasks.filter(t => (t.quad || 'q2') === q.k);
+          return `<div class="eisen-quad"><div class="eisen-head"><span>${q.title}</span><span class="pill">${items.length}</span></div>${items.length ? items.map(t => renderCleanCard(p, t)).join('') : `<div style="font-size:12px; color:var(--on-surface-variant); padding:12px 0;">Nenhuma tarefa</div>`}</div>`;
+        }).join('')}</div>`;
+      }
+
+      box.innerHTML = `
+        <div class="method-bar">
+          <div class="method-tabs">
+            <button class="method-tab ${state.taskMethod==='kanban'?'active':''}" onclick="state.taskMethod='kanban'; renderWorkspace();">Kanban</button>
+            <button class="method-tab ${state.taskMethod==='lista'?'active':''}" onclick="state.taskMethod='lista'; renderWorkspace();">Lista</button>
+            <button class="method-tab ${state.taskMethod==='gantt'?'active':''}" onclick="state.taskMethod='gantt'; renderWorkspace();">Cronograma (Gantt)</button>
+            <button class="method-tab ${state.taskMethod==='eisenhower'?'active':''}" onclick="state.taskMethod='eisenhower'; renderWorkspace();">Matriz Eisenhower</button>
+          </div>
+          ${canManage ? `<button class="btn btn-primary btn-sm" onclick="openModal('taskModal')">＋ Nova Tarefa</button>` : ''}
         </div>
-        <div style="display:grid; gap:14px; font-size:13px; line-height:1.55;">
-          <div class="tap-kv-grid" style="padding:12px; border-radius:10px; background:var(--surface-dim); border:1px solid var(--outline);">
-            <div><div class="tap-kv-lbl">Instituição Executora</div>${tp.executora}</div>
-            <div><div class="tap-kv-lbl">Patrocinador</div>${tp.patrocinador}</div>
-            <div><div class="tap-kv-lbl">Municípios Previstos</div>${tp.municipios}</div>
-            <div><div class="tap-kv-lbl">Orçamento / Prazo</div>${tp.orcamento} · ${tp.duracao}</div>
+        ${viewHtml}
+      `;
+    }
+
+    // =========================================================================
+    // PÁGINA DA TAREFA (NOVA ABA — STATUS LADO A LADO + INFO ESQ + CHAT DIR)
+    // =========================================================================
+    function renderTaskTabView(p, tid, box) {
+      const t = p.tasks.find(x => x.id === tid);
+      if (!t) { state.projectTab = 'tarefas'; renderWorkspace(); return; }
+      const stIdx = TASK_COLS.findIndex(c => c.k === t.status);
+
+      box.innerHTML = `
+        <div class="task-page-top">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+                ${t.paused ? '<span class="pill pause">⏸ Paralisada</span>' : ''}
+                <span class="pill">${PHASES[p.phase]}</span>
+                <span style="font-size:12px; color:var(--on-surface-variant);">Prazo ${t.due}</span>
+              </div>
+              <h2 style="font-size:19px; font-weight:800;">${t.title}</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${t.paused
+                ? `<button class="btn btn-tonal btn-sm" onclick="resumeTask(${p.id}, ${t.id})">▶ Retomar Tarefa</button>`
+                : (t.status !== 'done' ? `<button class="btn btn-pause btn-sm" onclick="openPauseModal(${p.id}, ${t.id})">⏸ Paralisar Tarefa</button>` : '')}
+              ${t.status !== 'done'
+                ? `<button class="btn btn-ok btn-sm" onclick="openConcludeModal(${p.id}, ${t.id})">✓ Concluir Tarefa</button>`
+                : '<span class="pill ok" style="padding:6px 12px;">✓ Concluída</span>'}
+            </div>
           </div>
-          <div><div class="tap-kv-lbl">Justificativa &amp; Objetivo Geral</div>${tp.justificativa} ${tp.objetivoGeral}</div>
-          <div class="tap-kv-grid">
-            <div><div class="tap-kv-lbl">4.1 Incluído</div>${tp.escopoIncluido}</div>
-            <div><div class="tap-kv-lbl">4.2 Fora do Escopo</div>${tp.escopoExcluido}</div>
+
+          ${t.paused ? `<div style="margin-top:12px; padding:10px 14px; border-radius:10px; background:var(--pause-bg); color:var(--pause); font-size:12.5px; font-weight:600;">⏸ Justificativa da paralisação: ${t.pauseReason}</div>` : ''}
+
+          <!-- STATUS LADO A LADO (IGUAL ÀS FASES DO PROJETO!) -->
+          <div class="task-status-stepper">
+            ${TASK_COLS.map((c, i) => `
+              <button class="t-step-btn ${i < stIdx ? 'done' : i === stIdx ? 'curr' : ''}" onclick="${c.k === 'done' ? `openConcludeModal(${p.id}, ${t.id})` : `setTaskStatus(${p.id}, ${t.id}, '${c.k}')`}">
+                <div class="p-phase-num">${i < stIdx ? '✓' : i + 1}</div>
+                <div class="p-phase-name">${c.lbl}</div>
+              </button>
+            `).join('')}
           </div>
-          <div><div class="tap-kv-lbl">6. Metodologia (PMBOK Híbrido)</div>${tp.metodologia}</div>
-          <div>
-            <div class="tap-kv-lbl" style="margin-bottom:6px;">13. Aprovação do TAP</div>
-            <div class="table-card">
-              <table>
-                <thead><tr><th>Papel</th><th>Responsável</th><th>Status</th></tr></thead>
-                <tbody>
-                  ${tp.aprovacoes.map((a, idx) => `
-                    <tr>
-                      <td><strong>${a.papel}</strong></td>
-                      <td>${a.nome}</td>
-                      <td>${a.ok ? '<span class="pill ok">✓ Assinado</span>' : (state.role==='pmo' ? `<button class="btn btn-tonal btn-sm" onclick="signTapRole(${p.id}, ${idx})">Assinar</button>` : '<span class="pill warn">Pendente</span>')}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
+        </div>
+
+        <div class="task-workspace">
+          <!-- ESQUERDA: INFORMAÇÕES DA TAREFA E PROJETO -->
+          <div class="surface-card" style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <div class="tap-kv-lbl">Responsável</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">${renderAvatarStack([t.owner])}<strong style="font-size:13px;">${t.owner}</strong></div>
+            </div>
+            <div>
+              <div class="tap-kv-lbl">Envolvidos (${t.team.length})</div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                ${renderAvatarStack(t.team)}
+                <span style="font-size:12px; color:var(--on-surface-variant);">${t.team.join(', ')}</span>
+              </div>
+            </div>
+            <div class="tap-kv-grid">
+              <div><div class="tap-kv-lbl">Prazo</div><strong style="font-size:13px;">${t.due}</strong></div>
+              <div><div class="tap-kv-lbl">Fase do Projeto</div><span style="font-size:13px;">${PHASES[p.phase]}</span></div>
+            </div>
+            <div>
+              <div class="tap-kv-lbl">Descrição</div>
+              <p style="font-size:13px; line-height:1.6; color:var(--on-surface); margin-top:4px;">${t.desc || '—'}</p>
+            </div>
+            <div>
+              <div class="tap-kv-lbl" style="margin-bottom:6px;">Arquivos &amp; Pastas Envolvidos</div>
+              ${(t.files && t.files.length) ? t.files.map(f => `
+                <span class="task-file-chip" onclick="openResourceInTab(${p.id}, '${f.label.replace(/'/g,"\\'")}', ${JSON.stringify(f.path||[]).replace(/"/g,'&quot;')}, ${!!f.isTap})">${f.label}</span>
+              `).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum arquivo vinculado.</span>'}
+            </div>
+          </div>
+
+          <!-- DIREITA (MAIOR PARTE): COMENTÁRIOS, ANEXOS E @MENÇÃO -->
+          <div class="task-chat-card">
+            <div class="home-panel-head" style="padding:13px 18px;">
+              <div class="home-panel-title" style="font-size:14px;">💬 Comentários e Registro</div>
+              <span style="font-size:12px; color:var(--on-surface-variant);">${(t.comments || []).length} registros</span>
+            </div>
+            <div class="chat-feed" id="taskChatFeed">
+              ${(t.comments && t.comments.length) ? t.comments.map(m => {
+                if (m.type === 'sys') return `<div class="chat-msg sys">${m.text}</div>`;
+                if (m.type === 'pause') return `<div class="chat-msg pause-log">${m.text}</div>`;
+                return `<div class="chat-msg">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <div style="display:flex; align-items:center; gap:7px;">${renderAvatarStack([m.author])}<strong style="font-size:12.5px;">${m.author}</strong></div>
+                    <span style="font-size:11px; color:var(--on-surface-variant);">${m.time}</span>
+                  </div>
+                  <div style="font-size:13px; line-height:1.55;">${m.text}</div>
+                </div>`;
+              }).join('') : `<div style="margin:auto; text-align:center; font-size:13px; color:var(--on-surface-variant);">Nenhum comentário ainda. Use <strong>@</strong> para mencionar e atribuir colegas.</div>`}
+            </div>
+            <div class="chat-composer">
+              <div class="mention-popover" id="mentionPopover">
+                ${TEAM_DIRECTORY.map(m => {
+                  const already = t.team.includes(m.name);
+                  return `<button class="mention-opt" onclick="insertMention('${m.name}')">
+                    <span class="av-circle" style="background:${m.color}; width:22px; height:22px; font-size:9px; margin:0;">${m.initials}</span>
+                    <span style="flex:1;">${m.name}</span>
+                    ${!already ? '<span class="pill primary" style="font-size:10px;">＋ atribuir</span>' : ''}
+                  </button>`;
+                }).join('')}
+              </div>
+              <div class="attach-row">
+                <button class="attach-chip" onclick="toggleMentionMenu()">@ Mencionar</button>
+                <button class="attach-chip" onclick="sendTaskAttach(${p.id}, ${t.id}, '📷 Foto anexada: Evidencia_Campo.jpg')">📷 Foto</button>
+                <button class="attach-chip" onclick="sendTaskAttach(${p.id}, ${t.id}, '🎥 Vídeo anexado: Demonstracao_01.mp4')">🎥 Vídeo</button>
+                <button class="attach-chip" onclick="sendTaskAttach(${p.id}, ${t.id}, '🎙️ Áudio anexado (0:32)')">🎙️ Áudio</button>
+                <button class="attach-chip" onclick="sendTaskAttach(${p.id}, ${t.id}, '🔗 Link anexado: https://iea.sp.gov.br/relatorio')">🔗 Link</button>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <input class="input" id="taskCommentInput" style="flex:1;" placeholder="Escreva um comentário ou digite @ para mencionar..." oninput="handleMentionTyping(this.value)" onkeydown="if(event.key==='Enter') sendTaskComment(${p.id}, ${t.id})">
+                <button class="btn btn-primary btn-sm" onclick="sendTaskComment(${p.id}, ${t.id})">Enviar</button>
+              </div>
             </div>
           </div>
         </div>
       `;
-      openModal('filePreviewModal');
+      const feed = document.getElementById('taskChatFeed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+    }
+
+    function toggleMentionMenu() { document.getElementById('mentionPopover').classList.toggle('open'); }
+    function handleMentionTyping(val) {
+      const pop = document.getElementById('mentionPopover');
+      if (pop) pop.classList.toggle('open', val.endsWith('@'));
+    }
+    function insertMention(name) {
+      const inp = document.getElementById('taskCommentInput');
+      if (!inp) return;
+      inp.value = inp.value.replace(/@$/, '') + '@' + name + ' ';
+      document.getElementById('mentionPopover').classList.remove('open');
+      inp.focus();
+    }
+    function sendTaskComment(pid, tid) {
+      const inp = document.getElementById('taskCommentInput');
+      const txt = inp ? inp.value.trim() : '';
+      if (!txt) return;
+      const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
+      if (!t) return;
+      t.comments = t.comments || [];
+      t.comments.push({ author: 'Matheus Fernandes', time: 'Agora', text: txt });
+
+      // AUTO-ATRIBUIÇÃO AO MENCIONAR COM @ ALGUÉM NÃO PRESENTE NA TAREFA!
+      TEAM_DIRECTORY.forEach(m => {
+        if (txt.includes('@' + m.name) && !t.team.includes(m.name)) {
+          t.team.push(m.name);
+          t.comments.push({ type: 'sys', text: `✨ ${m.name} foi atribuído(a) automaticamente à tarefa via menção.` });
+          notify(`${m.name} atribuído(a) à tarefa`);
+        }
+      });
+      renderWorkspace();
+    }
+    function sendTaskAttach(pid, tid, label) {
+      const p = db.projects.find(x => x.id === pid), t = p && p.tasks.find(x => x.id === tid);
+      if (!t) return;
+      t.comments = t.comments || [];
+      t.comments.push({ author: 'Matheus Fernandes', time: 'Agora', text: label });
+      renderWorkspace();
+    }
+
+    // POP-UPS DE PARALISAR (EXIGE JUSTIFICATIVA) E CONCLUIR (EXIGE DIGITAR "CONCLUIR")
+    function openPauseModal(pid, tid) {
+      document.getElementById('actionConfirmBody').innerHTML = `
+        <div class="section-head"><div class="section-title">⏸ Paralisar Tarefa</div><button class="btn btn-text btn-sm" onclick="closeModal('actionConfirmModal')">✕</button></div>
+        <div class="form-group">
+          <label>Justificativa obrigatória *</label>
+          <textarea class="textarea" id="pauseReasonInput" rows="3" placeholder="Explique por que esta tarefa está paralisada nesta fase..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-text" onclick="closeModal('actionConfirmModal')">Cancelar</button>
+          <button class="btn btn-pause" onclick="confirmPauseTask(${pid}, ${tid})">Confirmar Paralisação</button>
+        </div>
+      `;
+      openModal('actionConfirmModal');
+    }
+    function confirmPauseTask(pid, tid) {
+      const reason = document.getElementById('pauseReasonInput').value.trim();
+      if (!reason) { notify('Informe a justificativa para paralisar'); return; }
+      const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
+      t.paused = true; t.pauseReason = reason;
+      t.comments = t.comments || [];
+      t.comments.push({ type: 'pause', text: `⏸ Paralisada em ${TASK_COLS.find(c=>c.k===t.status).lbl}: ${reason}` });
+      closeModal('actionConfirmModal');
+      renderWorkspace();
+      notify('Tarefa paralisada');
+    }
+    function resumeTask(pid, tid) {
+      const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
+      t.paused = false;
+      t.comments = t.comments || [];
+      t.comments.push({ type: 'sys', text: '▶ Tarefa retomada por Matheus Fernandes' });
+      renderWorkspace();
+      notify('Tarefa retomada');
+    }
+
+    function openConcludeModal(pid, tid) {
+      document.getElementById('actionConfirmBody').innerHTML = `
+        <div class="section-head"><div class="section-title">✓ Concluir Tarefa</div><button class="btn btn-text btn-sm" onclick="closeModal('actionConfirmModal')">✕</button></div>
+        <p style="font-size:13px; color:var(--on-surface-variant); margin-bottom:12px;">Para evitar encerramentos acidentais, digite <strong>CONCLUIR</strong> abaixo:</p>
+        <div class="form-group"><input class="input" id="concludeWordInput" placeholder="Digite CONCLUIR" style="font-family:'JetBrains Mono', monospace; text-transform:uppercase;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-text" onclick="closeModal('actionConfirmModal')">Cancelar</button>
+          <button class="btn btn-ok" onclick="confirmConcludeTask(${pid}, ${tid})">Confirmar Conclusão</button>
+        </div>
+      `;
+      openModal('actionConfirmModal');
+    }
+    function confirmConcludeTask(pid, tid) {
+      const word = (document.getElementById('concludeWordInput').value || '').trim().toUpperCase();
+      if (word !== 'CONCLUIR') { notify('Digite exatamente CONCLUIR para confirmar'); return; }
+      const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
+      t.status = 'done'; t.paused = false;
+      t.comments = t.comments || [];
+      t.comments.push({ type: 'sys', text: '✓ Tarefa concluída oficialmente por Matheus Fernandes' });
+      closeModal('actionConfirmModal');
+      renderWorkspace();
+      notify('Tarefa concluída!');
+    }
+
+    function setTaskStatus(pid, tid, s) {
+      const p = db.projects.find(x=>x.id===pid), t = p.tasks.find(x=>x.id===tid);
+      t.status = s;
+      t.comments = t.comments || [];
+      t.comments.push({ type: 'sys', text: `Status alterado para ${TASK_COLS.find(c=>c.k===s).lbl}` });
+      renderWorkspace();
+    }
+
+    // VISUALIZADOR EM NOVA ABA DE ARQUIVO / PASTA (INCLUINDO TAP)
+    function renderResourceTabView(p, tabObj, box) {
+      if (!tabObj) { state.projectTab = 'docs'; renderWorkspace(); return; }
+      if (tabObj.isTap) {
+        const tp = p.tap;
+        box.innerHTML = `<div class="surface-card" style="max-width:860px;">
+          <div class="section-head"><div class="section-title">📄 TAP_LIEA_${p.code}.docx</div><span class="pill ${p.tapApproved?'ok':'warn'}">${p.tapApproved?'Aprovado':'Pendente'}</span></div>
+          <div style="display:grid; gap:14px; font-size:13px; line-height:1.55;">
+            <div class="tap-kv-grid" style="padding:12px; border-radius:10px; background:var(--surface-dim); border:1px solid var(--outline);">
+              <div><div class="tap-kv-lbl">Instituição Executora</div>${tp.executora}</div>
+              <div><div class="tap-kv-lbl">Patrocinador</div>${tp.patrocinador}</div>
+              <div><div class="tap-kv-lbl">Municípios Previstos</div>${tp.municipios}</div>
+              <div><div class="tap-kv-lbl">Orçamento / Prazo</div>${tp.orcamento} · ${tp.duracao}</div>
+            </div>
+            <div><div class="tap-kv-lbl">Justificativa &amp; Objetivo</div>${tp.justificativa} ${tp.objetivoGeral}</div>
+            <div class="tap-kv-grid"><div><div class="tap-kv-lbl">4.1 Incluído</div>${tp.escopoIncluido}</div><div><div class="tap-kv-lbl">4.2 Fora do Escopo</div>${tp.escopoExcluido}</div></div>
+            <div><div class="tap-kv-lbl">6. Metodologia</div>${tp.metodologia}</div>
+            <div class="table-card"><table><thead><tr><th>Papel</th><th>Responsável</th><th>Status</th></tr></thead><tbody>
+              ${tp.aprovacoes.map((a, idx) => `<tr><td><strong>${a.papel}</strong></td><td>${a.nome}</td><td>${a.ok?'<span class="pill ok">✓ Assinado</span>':(state.role==='pmo'?`<button class="btn btn-tonal btn-sm" onclick="signTapRole(${p.id},${idx})">Assinar</button>`:'<span class="pill warn">Pendente</span>')}</td></tr>`).join('')}
+            </tbody></table></div>
+          </div>
+        </div>`;
+      } else {
+        state.drivePath = [...(tabObj.path || [])];
+        box.innerHTML = renderProjectDrive(p);
+      }
+    }
+
+    function openTapDocumentModal(pid) {
+      openProject(pid, 'sobre');
+      const p = db.projects.find(x => x.id === pid);
+      if (p) openResourceInTab(pid, `📄 TAP_LIEA_${p.code}.docx`, ['01. TAP e Governança'], true);
     }
 
     function signTapRole(pid, idx) {
       const p = db.projects.find(x => x.id === pid); if (!p) return;
       p.tap.aprovacoes[idx].ok = true; p.tap.aprovacoes[idx].nome = 'Matheus Fernandes';
       if (p.tap.aprovacoes.every(a => a.ok)) { p.tapApproved = true; if (p.phase === 0) p.phase = 1; }
-      openTapDocumentModal(pid);
-      renderWorkspace();
-      notify('Assinatura registrada no TAP');
+      renderWorkspace(); notify('Assinatura registrada');
     }
 
-    // CARD DA TAREFA
-    function openTaskDetail(pid, tid) {
-      const p = db.projects.find(x => x.id === pid);
-      const t = p && p.tasks.find(x => x.id === tid);
-      if (!t) return;
-      document.getElementById('taskDetailBody').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span onclick="closeModal('taskDetailModal'); openProject(${p.id});" style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--primary); cursor:pointer;">
-            <span class="proj-color-bar" style="background:${p.color};"></span>${p.code} · ${p.name}
-          </span>
-          <button class="btn btn-text btn-sm" onclick="closeModal('taskDetailModal')">✕</button>
-        </div>
-        <h2 style="font-size:17.5px; font-weight:800; line-height:1.3; margin-bottom:12px;">${t.title}</h2>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <select class="select" style="padding:6px 11px; font-weight:600;" onchange="setTaskStatus(${p.id}, ${t.id}, this.value); openTaskDetail(${p.id}, ${t.id});">
-            ${TASK_COLS.map(c => `<option value="${c.k}" ${t.status === c.k ? 'selected' : ''}>${c.lbl}</option>`).join('')}
-          </select>
-          <button class="btn btn-sm ${t.paused ? 'btn-primary' : 'btn-text'}" style="${t.paused ? 'background:var(--pause); color:#fff;' : ''}" onclick="toggleTaskPause(${p.id}, ${t.id}, true)">
-            ${t.paused ? '⏸ Paralisado' : '⏸ Paralisar'}
-          </button>
-        </div>
-        ${t.paused ? `<div style="margin-top:10px; padding:9px 12px; border-radius:9px; background:var(--pause-bg); color:var(--pause); font-size:12.5px; font-weight:600;">⏸ ${t.pauseReason || 'Tarefa paralisada'}</div>` : ''}
-        <div class="task-detail-meta">
-          <div><div class="tap-kv-lbl">Responsável</div><strong>${t.owner}</strong></div>
-          <div><div class="tap-kv-lbl">Prazo</div><strong>${t.due}</strong></div>
-          <div><div class="tap-kv-lbl">Envolvidos</div><span>${(t.team || [t.owner]).join(', ')}</span></div>
-          <div><div class="tap-kv-lbl">Fase</div><span>${PHASES[p.phase]}</span></div>
-        </div>
-        <div style="margin-bottom:16px;">
-          <div class="tap-kv-lbl" style="margin-bottom:5px;">Descrição</div>
-          <p style="font-size:13.5px; line-height:1.6;">${t.desc || '—'}</p>
-        </div>
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="tap-kv-lbl">Arquivos e Pastas</span>
-            <button class="btn btn-text btn-sm" onclick="addTaskFileLink(${p.id}, ${t.id})">＋ Anexar</button>
-          </div>
-          <div>
-            ${(t.files && t.files.length) ? t.files.map(f => `
-              <span class="task-file-chip" onclick="closeModal('taskDetailModal'); openProject(${p.id}, 'docs', ${JSON.stringify(f.path || []).replace(/"/g, '&quot;')});">${f.label}</span>
-            `).join('') : '<span style="font-size:12.5px; color:var(--on-surface-variant);">Nenhum anexo.</span>'}
-          </div>
-        </div>
-      `;
-      openModal('taskDetailModal');
-    }
-
-    function addTaskFileLink(pid, tid) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.files.push({ label: '📄 Anexo_Novo.pdf', path: ['02. Planejamento e Orçamento'] }); openTaskDetail(pid, tid); renderWorkspace(); }
-    function toggleTaskDone(pid, tid) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.status = t.status==='done'?'doing':'done'; if (t.status==='done') t.paused=false; renderWorkspace(); }
-    function setTaskStatus(pid, tid, s) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.status = s; if (s==='done') t.paused=false; renderWorkspace(); }
-    function stepTaskStatus(pid, tid, d) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); const i = TASK_COLS.findIndex(c=>c.k===t.status)+d; if (i<0||i>=TASK_COLS.length) return; t.status = TASK_COLS[i].k; if (t.status==='done') t.paused=false; renderWorkspace(); }
-    function toggleTaskPause(pid, tid, reopen=false) { const t = db.projects.find(x=>x.id===pid).tasks.find(x=>x.id===tid); t.paused=!t.paused; renderWorkspace(); if (reopen) openTaskDetail(pid, tid); }
-
-    // DRIVE NAVEGÁVEL
+    // DRIVE
     function getCurrentDriveNode(project) {
       let node = project.drive;
-      for (const name of state.drivePath) {
-        const next = (node.folders || []).find(f => f.name === name);
-        if (!next) break;
-        node = next;
-      }
+      for (const name of state.drivePath) { const next = (node.folders || []).find(f => f.name === name); if (!next) break; node = next; }
       return node;
     }
     function renderProjectDrive(p) {
       const node = getCurrentDriveNode(p);
       const crumbs = [
-        `<button class="crumb-btn ${state.drivePath.length===0?'current':''}" onclick="state.drivePath=[]; renderWorkspace();">📁 Drive</button>`,
+        `<button class="crumb-btn ${state.drivePath.length===0?'current':''}" onclick="state.drivePath=[]; state.projectTab='docs'; renderWorkspace();">📁 Drive</button>`,
         ...state.drivePath.map((seg, i) => `<span>/</span><button class="crumb-btn ${i===state.drivePath.length-1?'current':''}" onclick="state.drivePath=state.drivePath.slice(0,${i+1}); renderWorkspace();">${seg}</button>`)
       ].join('');
       return `
@@ -1810,99 +1711,36 @@
             <button class="btn btn-tonal btn-sm" onclick="driveUploadFile(${p.id})">⬆️ Enviar</button>
           </div>
         </div>
-        ${(node.folders && node.folders.length) ? `<div class="drive-grid">${node.folders.map(fl => `
-          <div class="drive-folder" onclick="state.drivePath.push('${fl.name.replace(/'/g,"\\'")}'); renderWorkspace();">
-            <span style="font-size:20px;">📁</span>
-            <div style="min-width:0;"><div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${fl.name}</div><div style="font-size:11.5px; color:var(--on-surface-variant);">${(fl.folders?fl.folders.length:0)+(fl.files?fl.files.length:0)} itens</div></div>
-          </div>`).join('')}</div>` : ''}
-        <div class="table-card">
-          ${(node.files && node.files.length) ? node.files.map(f => `
-            <div class="drive-file-row" onclick="${f.isTap ? `openTapDocumentModal(${p.id})` : `openFilePreview('${f.name}','${f.author}','${f.date}','${f.size}')`}">
-              <div style="display:flex; align-items:center; gap:9px;">
-                <span>📄</span>
-                <strong style="font-size:13px;">${f.name}</strong>
-                ${f.isTap ? '<span class="pill primary">TAP Oficial</span>' : ''}
-              </div>
-              <div style="display:flex; gap:16px; font-size:12px; color:var(--on-surface-variant);"><span>${f.author}</span><span>${f.date}</span><span>${f.size}</span></div>
-            </div>`).join('') : `<div style="padding:26px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Pasta vazia</div>`}
-        </div>
+        ${(node.folders && node.folders.length) ? `<div class="drive-grid">${node.folders.map(fl => `<div class="drive-folder" onclick="state.drivePath.push('${fl.name.replace(/'/g,"\\'")}'); renderWorkspace();"><span style="font-size:20px;">📁</span><div style="min-width:0;"><div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${fl.name}</div><div style="font-size:11.5px; color:var(--on-surface-variant);">${(fl.folders?fl.folders.length:0)+(fl.files?fl.files.length:0)} itens</div></div></div>`).join('')}</div>` : ''}
+        <div class="table-card">${(node.files && node.files.length) ? node.files.map(f => `<div class="drive-file-row" onclick="${f.isTap ? `openResourceInTab(${p.id}, '📄 ${f.name}', ['01. TAP e Governança'], true)` : `openFilePreview('${f.name}','${f.author}','${f.date}','${f.size}')`}"><div style="display:flex; align-items:center; gap:9px;"><span>📄</span><strong style="font-size:13px;">${f.name}</strong>${f.isTap?'<span class="pill primary">TAP Oficial</span>':''}</div><div style="display:flex; gap:16px; font-size:12px; color:var(--on-surface-variant);"><span>${f.author}</span><span>${f.date}</span><span>${f.size}</span></div></div>`).join('') : `<div style="padding:26px; text-align:center; font-size:13px; color:var(--on-surface-variant);">Pasta vazia</div>`}</div>
       `;
     }
-    function driveNewFolder(pid) { const n = prompt('Nome da pasta:'); if (!n||!n.trim()) return; const nd = getCurrentDriveNode(db.projects.find(x=>x.id===pid)); nd.folders.push({ name: n.trim(), folders: [], files: [] }); renderWorkspace(); }
-    function driveUploadFile(pid) { const n = prompt('Nome do arquivo:', 'Relatorio_v1.pdf'); if (!n||!n.trim()) return; const nd = getCurrentDriveNode(db.projects.find(x=>x.id===pid)); nd.files.unshift({ name: n.trim(), date: 'Hoje', author: 'Matheus', size: '240 KB' }); renderWorkspace(); }
+    function driveNewFolder(pid) { const n = prompt('Nome da pasta:'); if (!n||!n.trim()) return; getCurrentDriveNode(db.projects.find(x=>x.id===pid)).folders.push({ name: n.trim(), folders: [], files: [] }); renderWorkspace(); }
+    function driveUploadFile(pid) { const n = prompt('Nome do arquivo:', 'Relatorio_v1.pdf'); if (!n||!n.trim()) return; getCurrentDriveNode(db.projects.find(x=>x.id===pid)).files.unshift({ name: n.trim(), date: 'Hoje', author: 'Matheus', size: '240 KB' }); renderWorkspace(); }
     function openFilePreview(name, author, date, size) {
-      document.getElementById('filePreviewBody').innerHTML = `
-        <div class="section-head"><div class="section-title">📄 ${name}</div><button class="btn btn-text btn-sm" onclick="closeModal('filePreviewModal')">✕</button></div>
-        <div style="padding:32px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); text-align:center; margin-bottom:14px;">
-          <div style="font-size:34px; margin-bottom:6px;">📄</div>
-          <div style="font-size:12.5px; color:var(--on-surface-variant);">${size} · ${author} (${date})</div>
-        </div>
-        <div style="text-align:right;"><button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Download iniciado');">Baixar</button></div>
-      `;
+      document.getElementById('filePreviewBody').innerHTML = `<div class="section-head"><div class="section-title">📄 ${name}</div><button class="btn btn-text btn-sm" onclick="closeModal('filePreviewModal')">✕</button></div><div style="padding:32px; border-radius:11px; background:var(--surface-dim); border:1px solid var(--outline); text-align:center; margin-bottom:14px;"><div style="font-size:34px; margin-bottom:6px;">📄</div><div style="font-size:12.5px; color:var(--on-surface-variant);">${size} · ${author} (${date})</div></div><div style="text-align:right;"><button class="btn btn-primary btn-sm" onclick="closeModal('filePreviewModal'); notify('Download iniciado');">Baixar</button></div>`;
       openModal('filePreviewModal');
     }
 
     function setPhase(pid, idx) { const p = db.projects.find(x=>x.id===pid); p.phase=idx; if (idx>0) p.tapApproved=true; renderWorkspace(); }
     function advancePhase(pid) { const p = db.projects.find(x=>x.id===pid); if (p.phase<4){ p.phase++; p.tapApproved=true; renderWorkspace(); } }
-    function approveTap(pid) { const p = db.projects.find(x=>x.id===pid); p.tapApproved=true; if (p.phase===0) p.phase=1; renderWorkspace(); notify(`TAP de ${p.code} aprovado`); }
 
-    // 3. INICIATIVAS (PÁGINA ÚNICA LIMPA)
+    // INICIATIVAS & INSTITUCIONAL
     function renderIniciativas() {
       const canPromote = state.role === 'pmo';
       document.getElementById('workspaceContent').innerHTML = `
-        <div class="page-head">
-          <h1 class="page-title">Iniciativas</h1>
-          <button class="btn btn-primary" onclick="openModal('initModal')">＋ Nova Iniciativa</button>
-        </div>
+        <div class="page-head"><h1 class="page-title">Iniciativas</h1><button class="btn btn-primary" onclick="openModal('initModal')">＋ Nova Iniciativa</button></div>
         <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:16px;">
-          ${db.initiatives.map(i => `
-            <div class="surface-card" style="display:flex; flex-direction:column; gap:10px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="pill ${i.status==='Pronta p/ TAP'?'ok':'primary'}">${i.status}</span>
-                <span style="font-size:12px; color:var(--on-surface-variant);">${i.area}</span>
-              </div>
-              <div style="font-size:14.5px; font-weight:700;">${i.title}</div>
-              <p style="font-size:13px; color:var(--on-surface-variant); line-height:1.5; flex:1;">${i.desc}</p>
-              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--outline);">
-                <span style="font-size:12px; color:var(--on-surface-variant);">Impacto ${i.impact} · Esforço ${i.effort}</span>
-                ${canPromote ? `<button class="btn btn-tonal btn-sm" onclick="promoteInit(${i.id})">Gerar TAP →</button>` : ''}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    // 4. INSTITUCIONAL
-    function renderInstitucional() {
-      let body = '';
-      if (state.instTab === 'okrs') {
-        body = db.okrs.map(o => `
-          <div class="surface-card" style="margin-bottom:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <div><span class="pill primary" style="margin-bottom:5px;">${o.code}</span><div style="font-size:15px; font-weight:700;">${o.title}</div></div>
-              <strong style="font-size:19px; color:var(--primary);">${o.pct}%</strong>
-            </div>
-            <ul style="padding-left:18px; font-size:13px; color:var(--on-surface-variant); line-height:1.8;">${o.krs.map(k => `<li>${k}</li>`).join('')}</ul>
-          </div>
-        `).join('');
-      } else if (state.instTab === 'playbook') {
-        body = `<div class="surface-card" style="max-width:700px; font-size:13.5px; line-height:1.75; color:var(--on-surface-variant);">
-          <strong style="color:var(--on-surface); display:block; margin-bottom:6px;">Metodologia Híbrida LIEA / PMO</strong>
-          Planejamento preditivo para escopo, cronograma, orçamento e governança via TAP; ciclos iterativos para entregas e validação por marcos de aceite.
+          ${db.initiatives.map(i => `<div class="surface-card" style="display:flex; flex-direction:column; gap:10px;"><div style="display:flex; justify-content:space-between;"><span class="pill ${i.status==='Pronta p/ TAP'?'ok':'primary'}">${i.status}</span><span style="font-size:12px; color:var(--on-surface-variant);">${i.area}</span></div><div style="font-size:14.5px; font-weight:700;">${i.title}</div><p style="font-size:13px; color:var(--on-surface-variant); flex:1;">${i.desc}</p><div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--outline);"><span style="font-size:12px; color:var(--on-surface-variant);">Impacto ${i.impact} · Esforço ${i.effort}</span>${canPromote?`<button class="btn btn-tonal btn-sm" onclick="promoteInit(${i.id})">Gerar TAP →</button>`:''}</div></div>`).join('')}
         </div>`;
-      } else {
-        body = db.lessons.map(l => `
-          <div class="surface-card" style="margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><strong style="font-size:13.5px;">${l.title}</strong><span class="pill ${l.tag==='Deu certo'?'ok':'warn'}">${l.tag}</span></div>
-            <p style="font-size:13px; color:var(--on-surface-variant);">${l.text}</p>
-          </div>
-        `).join('');
-      }
-      document.getElementById('workspaceContent').innerHTML = `
-        <div class="page-head"><h1 class="page-title">${state.instTab==='okrs'?'OKRs':state.instTab==='playbook'?'Playbook PMO':'Lições Aprendidas'}</h1></div>
-        ${body}
-      `;
+    }
+    function renderInstitucional() {
+      let body = state.instTab === 'okrs'
+        ? db.okrs.map(o => `<div class="surface-card" style="margin-bottom:14px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><div><span class="pill primary" style="margin-bottom:5px;">${o.code}</span><div style="font-size:15px; font-weight:700;">${o.title}</div></div><strong style="font-size:19px; color:var(--primary);">${o.pct}%</strong></div><ul style="padding-left:18px; font-size:13px; color:var(--on-surface-variant); line-height:1.8;">${o.krs.map(k=>`<li>${k}</li>`).join('')}</ul></div>`).join('')
+        : state.instTab === 'playbook'
+          ? `<div class="surface-card" style="max-width:700px; font-size:13.5px; line-height:1.75; color:var(--on-surface-variant);"><strong style="color:var(--on-surface); display:block; margin-bottom:6px;">Metodologia Híbrida LIEA / PMO</strong>Planejamento preditivo para escopo, cronograma, orçamento e governança via TAP; ciclos iterativos para entregas e validação por marcos de aceite.</div>`
+          : db.lessons.map(l => `<div class="surface-card" style="margin-bottom:12px;"><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><strong style="font-size:13.5px;">${l.title}</strong><span class="pill ${l.tag==='Deu certo'?'ok':'warn'}">${l.tag}</span></div><p style="font-size:13px; color:var(--on-surface-variant);">${l.text}</p></div>`).join('');
+      document.getElementById('workspaceContent').innerHTML = `${state.proto===2?`<div class="page-head"><h1 class="page-title">${state.instTab==='okrs'?'OKRs':state.instTab==='playbook'?'Playbook PMO':'Lições Aprendidas'}</h1></div>`:''}${body}`;
     }
 
     // MODALS SAVE
@@ -1913,12 +1751,10 @@
       if (!name || !obj) { notify('Preencha nome e objetivo'); return; }
       const code = `PRJ-${String(db.projects.length+1).padStart(3,'0')}`;
       db.projects.unshift({
-        id: Date.now(), code, color: '#5b46e8', name, area: 'LIEA',
-        gp: document.getElementById('tapGp').value.trim() || 'Matheus Fernandes', okr: 'OKR 1',
-        phase: 0, health: 'ok', deadline: '30/06/2027', tapApproved: false,
-        tap: createOfficialTap({ patrocinador: document.getElementById('tapSponsor').value.trim() || 'Diretoria IEA', municipios: document.getElementById('tapMunis').value.trim() || 'A definir', orcamento: document.getElementById('tapBudget').value.trim() || 'A definir', justificativa: obj, objetivoGeral: obj, escopoIncluido: document.getElementById('tapScope').value.trim() || 'A detalhar', escopoExcluido: document.getElementById('tapOut').value.trim() || 'Fora do escopo' }),
+        id: Date.now(), code, color: '#5b46e8', name, area: 'LIEA', gp: document.getElementById('tapGp').value.trim()||'Matheus Fernandes', okr: 'OKR 1', phase: 0, health: 'ok', deadline: '30/06/2027', tapApproved: false,
+        tap: createOfficialTap({ patrocinador: document.getElementById('tapSponsor').value.trim()||'Diretoria IEA', municipios: document.getElementById('tapMunis').value.trim()||'A definir', orcamento: document.getElementById('tapBudget').value.trim()||'A definir', justificativa: obj, objetivoGeral: obj, escopoIncluido: document.getElementById('tapScope').value.trim()||'A detalhar', escopoExcluido: document.getElementById('tapOut').value.trim()||'Fora do escopo' }),
         drive: createDefaultDrive(code),
-        tasks: [{ id: Date.now()+1, title: 'Aprovar TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes'], due: '12/12', status: 'todo', paused: false, desc: 'Coletar aprovações.', files: [{ label: `📄 TAP_LIEA_${code}.docx`, path: ['01. TAP e Governança'] }] }]
+        tasks: [{ id: Date.now()+1, title: 'Aprovar TAP LIEA', owner: 'Matheus Fernandes', team: ['Matheus Fernandes'], due: '12/12', startPct: 5, widthPct: 25, quad: 'q1', status: 'todo', paused: false, desc: 'Coletar aprovações.', files: [{ label: `📄 TAP_LIEA_${code}.docx`, path: ['01. TAP e Governança'], isTap: true }], comments: [] }]
       });
       const fromId = document.getElementById('tapFromInitId').value;
       if (fromId) { const idx = db.initiatives.findIndex(x=>String(x.id)===String(fromId)); if (idx>=0) db.initiatives.splice(idx,1); }
@@ -1933,8 +1769,8 @@
     function saveTask() {
       const p = db.projects.find(x=>x.id===state.activeProjectId), title = document.getElementById('taskTitle').value.trim();
       if (!p || !title) { notify('Digite o título'); return; }
-      const d = document.getElementById('taskDue').value;
-      p.tasks.unshift({ id: Date.now(), title, desc: document.getElementById('taskDesc').value.trim(), owner: document.getElementById('taskOwner').value.trim()||'Matheus Fernandes', team: [document.getElementById('taskOwner').value.trim()||'Matheus Fernandes'], due: d?d.slice(5).split('-').reverse().join('/'):'18/12', status: 'todo', paused: false, files: [] });
+      const d = document.getElementById('taskDue').value, ow = document.getElementById('taskOwner').value;
+      p.tasks.unshift({ id: Date.now(), title, desc: document.getElementById('taskDesc').value.trim(), owner: ow, team: [ow], due: d?d.slice(5).split('-').reverse().join('/'):'18/12', startPct: 20, widthPct: 30, quad: 'q2', status: 'todo', paused: false, files: [], comments: [] });
       document.getElementById('taskTitle').value=''; document.getElementById('taskDesc').value='';
       closeModal('taskModal'); renderWorkspace();
     }
@@ -1942,13 +1778,13 @@
     // FLUXO DO SISTEMA
     const FLOW_NODES = {
       login:   { x: 24,  y: 170, w: 164, h: 76, icon: '🔐', title: 'Acesso & Perfil', sub: '3 níveis', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Adapta o que cada perfil visualiza, cria ou aprova.' },
-      myspace: { x: 248, y: 52,  w: 176, h: 76, icon: '🏠', title: 'Meu Espaço', sub: 'Home da Intranet', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Tela única com mural de avisos, agenda Outlook, enquetes, tarefas por projeto e meus projetos.' },
-      inits:   { x: 248, y: 286, w: 176, h: 76, icon: '💡', title: 'Iniciativas', sub: 'Funil de ideias', roles: ['Todos sugerem', 'PMO promove'], desc: 'Entrada de melhorias; ideias aprovadas geram um novo projeto com TAP.' },
-      portf:   { x: 486, y: 170, w: 184, h: 76, icon: '📁', title: 'Projetos', sub: 'Tabela & Sobre', roles: ['Colaborador (seus)', 'Gerente', 'PMO'], desc: 'Tabela geral com fases; cada projeto abre o painel Sobre, Tarefas e Arquivos.' },
-      board:   { x: 734, y: 52,  w: 172, h: 76, icon: '✅', title: 'Tarefas & Card', sub: 'Kanban reversível', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Avanço/retorno livre, tag Paralisado e card completo com descrição e arquivos.' },
+      myspace: { x: 248, y: 52,  w: 176, h: 76, icon: '🏠', title: 'Meu Espaço', sub: 'Foco do Dia + Outlook', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Carrossel de avisos/enquetes, tarefas pendentes do dia e timeline do Outlook.' },
+      inits:   { x: 248, y: 286, w: 176, h: 76, icon: '💡', title: 'Iniciativas', sub: 'Funil de ideias', roles: ['Todos sugerem', 'PMO promove'], desc: 'Ideias aprovadas geram um novo projeto com TAP.' },
+      portf:   { x: 486, y: 170, w: 184, h: 76, icon: '📁', title: 'Projetos', sub: 'Tabela & Sobre', roles: ['Colaborador (seus)', 'Gerente', 'PMO'], desc: 'Tabela geral com fases; cada projeto abre Sobre, Tarefas e Arquivos.' },
+      board:   { x: 734, y: 52,  w: 172, h: 76, icon: '✅', title: 'Tarefas & Abas', sub: '4 métodos + Chat', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Kanban, Lista, Gantt e Eisenhower. Cada tarefa abre em nova aba com chat e @menção.' },
       drive:   { x: 734, y: 170, w: 172, h: 76, icon: '📂', title: 'Arquivos (Drive)', sub: 'Pastas + TAP', roles: ['Colaborador', 'Gerente', 'PMO'], desc: 'Pastas navegáveis do projeto incluindo o arquivo oficial do TAP LIEA.' },
-      inst:    { x: 950, y: 170, w: 146, h: 76, icon: '🏛️', title: 'Institucional', sub: 'OKRs & Playbook', roles: ['Todos (leitura)', 'PMO (edita)'], desc: 'Conecta projetos aos OKRs, Playbook híbrido PMBOK e Lições Aprendidas.' },
-      bank:    { x: 486, y: 296, w: 184, h: 68, icon: '🗄️', title: 'Banco & Outlook', sub: 'Integrações', roles: ['Automático'], desc: 'Sincroniza agenda diária do Outlook e dados financeiros/orçamento do banco central.' }
+      inst:    { x: 950, y: 170, w: 146, h: 76, icon: '🏛️', title: 'Institucional', sub: 'OKRs & Playbook', roles: ['Todos (leitura)', 'PMO (edita)'], desc: 'Conecta projetos aos OKRs, Playbook PMBOK e Lições Aprendidas.' },
+      bank:    { x: 486, y: 296, w: 184, h: 68, icon: '🗄️', title: 'Banco & Outlook', sub: 'Integrações', roles: ['Automático'], desc: 'Sincroniza agenda do Outlook e dados financeiros do banco central.' }
     };
     const FLOW_EDGES = [
       { id: 'login-myspace', d: 'M 188 196 L 218 196 L 218 90 L 240 90' },
@@ -1982,31 +1818,11 @@
       const isDark = document.body.classList.contains('dark');
       const fill = isDark?'#1e293b':'#ffffff', stroke = isDark?'#334155':'#cbd5e1', actCol = isDark?'#a594ff':'#5b46e8', tCol = isDark?'#f1f5f9':'#0f172a', sCol = isDark?'#94a3b8':'#64748b';
       const svgEl = document.getElementById('flowSvg');
-      svgEl.innerHTML = `
-        <defs>
-          <marker id="fArr" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 8 5 L 0 9 z" fill="${stroke}"/></marker>
-          <marker id="fArrAct" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 8 5 L 0 9 z" fill="${actCol}"/></marker>
-        </defs>
-        ${FLOW_EDGES.map(e => `<path class="${isAll?'f-edge all':`f-edge ${path.edges.includes(e.id)?'in-path':''} ${activeEdges.has(e.id)?'active':''}`}" d="${e.d}" marker-end="${activeEdges.has(e.id)?'url(#fArrAct)':'url(#fArr)'}"/>`).join('')}
-        ${Object.entries(FLOW_NODES).map(([id, n]) => {
-          const isCurr = id===activeNode;
-          const cls = isAll ? `f-node all ${isCurr?'current':''}` : `f-node ${path.steps.includes(id)?'in-path':''} ${visited.has(id)?'visited':''} ${isCurr?'current':''}`;
-          return `<g class="${cls}" onclick="inspectFlowNode('${id}')"><rect class="f-node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${isCurr?actCol:stroke}"/><text x="${n.x+n.w/2}" y="${n.y+32}" font-size="13.5" font-weight="700" fill="${tCol}" text-anchor="middle">${n.icon} ${n.title}</text><text x="${n.x+n.w/2}" y="${n.y+52}" font-size="11" font-weight="500" fill="${sCol}" text-anchor="middle">${n.sub}</text></g>`;
-        }).join('')}
-      `;
+      svgEl.innerHTML = `<defs><marker id="fArr" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 8 5 L 0 9 z" fill="${stroke}"/></marker><marker id="fArrAct" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 8 5 L 0 9 z" fill="${actCol}"/></marker></defs>${FLOW_EDGES.map(e => `<path class="${isAll?'f-edge all':`f-edge ${path.edges.includes(e.id)?'in-path':''} ${activeEdges.has(e.id)?'active':''}`}" d="${e.d}" marker-end="${activeEdges.has(e.id)?'url(#fArrAct)':'url(#fArr)'}"/>`).join('')}${Object.entries(FLOW_NODES).map(([id, n]) => { const isCurr = id===activeNode; const cls = isAll ? `f-node all ${isCurr?'current':''}` : `f-node ${path.steps.includes(id)?'in-path':''} ${visited.has(id)?'visited':''} ${isCurr?'current':''}`; return `<g class="${cls}" onclick="inspectFlowNode('${id}')"><rect class="f-node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${isCurr?actCol:stroke}"/><text x="${n.x+n.w/2}" y="${n.y+32}" font-size="13.5" font-weight="700" fill="${tCol}" text-anchor="middle">${n.icon} ${n.title}</text><text x="${n.x+n.w/2}" y="${n.y+52}" font-size="11" font-weight="500" fill="${sCol}" text-anchor="middle">${n.sub}</text></g>`; }).join('')}`;
       const pop = document.getElementById('flowPopover');
       if (!activeNode || !FLOW_NODES[activeNode]) { pop.classList.remove('open'); return; }
       const n = FLOW_NODES[activeNode];
-      pop.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:800; margin-bottom:6px;">
-          <span>${n.icon} ${n.title}</span><button class="btn-icon" style="width:24px; height:24px;" onclick="closeFlowPopover()">✕</button>
-        </div>
-        <div style="font-size:12.5px; color:var(--on-surface-variant); line-height:1.5; margin-bottom:10px;">${n.desc}</div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px;">${n.roles.map(r=>`<span class="pill primary">${r}</span>`).join('')}</div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          ${isAll ? `<span style="font-size:11px; color:var(--on-surface-variant);">Clique em outra caixa</span>` : `<span style="font-size:11.5px; font-weight:700; color:var(--primary);">${state.flowStepIdx+1} / ${path.steps.length}</span><div style="display:flex; gap:6px;"><button class="btn btn-text btn-sm" onclick="prevFlowStep()">◀</button><button class="btn btn-primary btn-sm" onclick="nextFlowStep()">Próximo ▶</button></div>`}
-        </div>
-      `;
+      pop.innerHTML = `<div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; margin-bottom:6px;"><span>${n.icon} ${n.title}</span><button class="btn btn-text btn-sm" style="padding:2px 7px;" onclick="closeFlowPopover()">✕</button></div><div style="font-size:12.5px; color:var(--on-surface-variant); line-height:1.5; margin-bottom:10px;">${n.desc}</div><div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px;">${n.roles.map(r=>`<span class="pill primary">${r}</span>`).join('')}</div><div style="display:flex; justify-content:space-between; align-items:center;">${isAll?`<span style="font-size:11px; color:var(--on-surface-variant);">Clique em outra caixa</span>`:`<span style="font-size:11.5px; font-weight:700; color:var(--primary);">${state.flowStepIdx+1} / ${path.steps.length}</span><div style="display:flex; gap:6px;"><button class="btn btn-text btn-sm" onclick="prevFlowStep()">◀</button><button class="btn btn-primary btn-sm" onclick="nextFlowStep()">Próximo ▶</button></div>`}</div>`;
       pop.classList.add('open');
       const wr = document.getElementById('flowCanvasWrap').getBoundingClientRect(), sr = svgEl.getBoundingClientRect();
       const sx = sr.width/1120, sy = sr.height/430, ox = sr.left-wr.left, oy = sr.top-wr.top;
