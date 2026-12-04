@@ -1191,9 +1191,8 @@
             ${dynTabs.map(dt => {
               const key = dt.type === 'task' ? 'task:' + dt.id : 'file:' + dt.key;
               const cls = dt.type === 'task' ? 'task-tab' : 'file-tab';
-              const icon = dt.type === 'task' ? '🟡' : '';
               return `<button class="horiz-tab ${cls} ${state.projectTab===key?'active':''}" onclick="state.projectTab='${key.replace(/'/g,"\\'")}'; renderWorkspace();" title="${dt.label}">
-                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${icon} ${dt.label}</span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${dt.label}</span>
                 <span class="tab-close" onclick="closeDynamicTab(${p.id}, '${key.replace(/'/g,"\\'")}', event)">✕</span>
               </button>`;
             }).join('')}
